@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дорожные знаки</title>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.js"></script>
+    <style>
+        .tooltip {
+            position: relative;
+        }
+        .tooltip .ui-tooltip {
+            position: absolute;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 5px;
+            z-index: 1;
+        }
+        img {
+            margin: 8px;
+        }
+    </style>
+    <script>
+        $(function () {
+            $(document).tooltip({
+                items: "img",
+                content: function () {
+                    var $element = $(this);
+                    if ($element.is("img")) {
+                        return $element.data('hint');
+                    }
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <p>
+        <img src="img/signs/1_1.svg" alt="Железнодорожный переезд со шлагбаумом" class="tooltip" data-hint="1.1 Железнодорожный переезд со шлагбаумом">
+        <img src="img/signs/2_1.svg" alt="Главная дорога" class="tooltip" data-hint="2.1 Главная дорога">
+        <img src="img/signs/2_4.svg" alt="Уступите дорогу" class="tooltip" data-hint="2.4 Уступите дорогу">
+        <img src="img/signs/2_5.svg" alt="Движение без остановки запрещено" class="tooltip" data-hint="2.5 Движение без остановки запрещено">
+        <img src="img/signs/3_1.svg" alt="Въезд запрещён" class="tooltip" data-hint="3.1 Въезд запрещён">
+    </p>
+    <p>
+        <img src="img/signs/3_24.svg" alt="Ограничение максимальной скорости" class="tooltip" data-hint="3.24 Ограничение максимальной скорости">
+        <img src="img/signs/3_27.svg" alt="Остановка запрещена" class="tooltip" data-hint="3.27 Остановка запрещена">
+        <img src="img/signs/4_1_1.gif" alt="Движение прямо" class="tooltip" data-hint="4.1.1 Движение прямо">
+        <img src="img/signs/5_19_1.gif" alt="Пешеходный переход" class="tooltip" data-hint="5.19.1 Пешеходный переход">
+        <img src="img/signs/6_4.gif" alt="Парковка (парковочное место)" class="tooltip" data-hint="6.4 Парковка (парковочное место)">
+    </p>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Горизонт — независимое новостное издание. Главные события, аналитика и мнения экспертов.">
+  <meta name="theme-color" content="#10263d">
+  <title>Горизонт — новости и события</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topline">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span>Понедельник, 14 декабря 2026</span>
+      <span class="topline-note">Независимое новостное издание · События в контексте</span>
+      <a href="#newsletter" class="topline-link">Получать дайджест <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="container py-3 py-lg-4">
+      <div class="d-flex align-items-center justify-content-between gap-3">
+        <a class="brand" href="#top" aria-label="Горизонт — на главную">
+          <span class="brand-mark">Г<span>.</span></span>
+          <span class="brand-copy"><strong>ГОРИЗОНТ</strong><small>НОВОСТИ · АНАЛИТИКА · ЛЮДИ</small></span>
+        </a>
+        <div class="masthead-right d-none d-lg-flex align-items-center gap-4">
+          <div class="edition-note"><span class="edition-dot"></span> Редакция на связи <small>Круглосуточно</small></div>
+          <form class="search-form" role="search" action="#latest" method="get">
+            <label class="visually-hidden" for="desktopSearch">Поиск по сайту</label>
+            <input id="desktopSearch" class="form-control" type="search" name="q" placeholder="Поиск по новостям">
+            <button class="search-button" type="submit" aria-label="Найти">⌕</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="navbar navbar-expand-lg section-nav" aria-label="Основная навигация">
+    <div class="container">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <span class="nav-mobile-label d-lg-none">Разделы издания</span>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#top">Главное</a></li>
+          <li class="nav-item"><a class="nav-link" href="#politics">Политика</a></li>
+          <li class="nav-item"><a class="nav-link" href="#society">Общество</a></li>
+          <li class="nav-item"><a class="nav-link" href="#technology">Технологии</a></li>
+          <li class="nav-item"><a class="nav-link" href="#economy">Экономика</a></li>
+          <li class="nav-item"><a class="nav-link" href="#culture">Культура</a></li>
+          <li class="nav-item"><a class="nav-link" href="#authors">Авторы</a></li>
+        </ul>
+        <form class="search-form search-form-mobile d-lg-none mt-3 mb-2" role="search" action="#latest" method="get">
+          <label class="visually-hidden" for="mobileSearch">Поиск по сайту</label>
+          <input id="mobileSearch" class="form-control" type="search" name="q" placeholder="Поиск по новостям">
+          <button class="search-button" type="submit" aria-label="Найти">⌕</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <div class="breaking-strip container-fluid px-0">
+    <div class="container d-flex align-items-center gap-3 py-2">
+      <span class="breaking-label">СЕЙЧАС</span>
+      <p class="mb-0 breaking-text">Главные события дня — коротко, точно и без лишнего шума</p>
+      <span class="breaking-date ms-auto d-none d-sm-inline">14.12.2026</span>
+    </div>
+  </div>
+
+  <main id="top" class="container page-content">
+    <div class="section-heading d-flex align-items-end justify-content-between mb-3">
+      <div><p class="eyebrow mb-1">ПОВЕСТКА ДНЯ</p><h1 class="section-title mb-0">Главное сегодня</h1></div>
+      <span class="section-side-note">Понедельник, 14 декабря</span>
+    </div>
+
+    <section aria-label="Главные материалы">
+      <div id="leadCarousel" class="carousel slide lead-carousel" data-bs-ride="carousel" data-bs-interval="6500">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#leadCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Материал 1"></button>
+          <button type="button" data-bs-target="#leadCarousel" data-bs-slide-to="1" aria-label="Материал 2"></button>
+          <button type="button" data-bs-target="#leadCarousel" data-bs-slide-to="2" aria-label="Материал 3"></button>
+        </div>
+        <div class="carousel-inner">
+          <article class="carousel-item active">
+            <img src="images/hero-city.svg" class="d-block w-100 lead-image" alt="Городской пейзаж на фоне вечернего неба">
+            <div class="lead-overlay"></div>
+            <div class="lead-caption">
+              <span class="badge category-badge category-main mb-3">ГЛАВНАЯ ТЕМА</span>
+              <p class="lead-meta">14 декабря 2026 <span>·</span> 09:40 <span>·</span> Мария Волкова</p>
+              <h2>Города будущего: как меняется привычная городская среда</h2>
+              <p class="lead-summary">Новые общественные пространства, экологичный транспорт и цифровые сервисы становятся частью повседневной жизни.</p>
+              <a class="btn btn-light btn-sm rounded-pill px-4" href="#latest">Читать материал <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="lead-number">01 <span>/ 03</span></div>
+          </article>
+          <article class="carousel-item">
+            <img src="images/technology.svg" class="d-block w-100 lead-image" alt="Абстрактная иллюстрация цифровых технологий">
+            <div class="lead-overlay"></div>
+            <div class="lead-caption">
+              <span class="badge category-badge category-tech mb-3">ТЕХНОЛОГИИ</span>
+              <p class="lead-meta">14 декабря 2026 <span>·</span> 08:15 <span>·</span> Алексей Миронов</p>
+              <h2>Цифровые помощники становятся частью городской инфраструктуры</h2>
+              <p class="lead-summary">Эксперты обсуждают, как автоматизация повлияет на транспорт, коммунальные службы и качество городских услуг.</p>
+              <a class="btn btn-light btn-sm rounded-pill px-4" href="#technology">Читать материал <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="lead-number">02 <span>/ 03</span></div>
+          </article>
+          <article class="carousel-item">
+            <img src="images/environment.svg" class="d-block w-100 lead-image" alt="Зелёные холмы и ветрогенератор">
+            <div class="lead-overlay"></div>
+            <div class="lead-caption">
+              <span class="badge category-badge category-society mb-3">ОБЩЕСТВО</span>
+              <p class="lead-meta">13 декабря 2026 <span>·</span> 18:20 <span>·</span> Елена Белова</p>
+              <h2>Энергия перемен: регионы пересматривают подход к устойчивому развитию</h2>
+              <p class="lead-summary">Муниципальные проекты всё чаще объединяют энергосбережение, комфорт жителей и заботу об окружающей среде.</p>
+              <a class="btn btn-light btn-sm rounded-pill px-4" href="#society">Читать материал <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="lead-number">03 <span>/ 03</span></div>
+          </article>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#leadCarousel" data-bs-slide="prev" aria-label="Предыдущий материал"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#leadCarousel" data-bs-slide="next" aria-label="Следующий материал"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
+      </div>
+    </section>
+
+    <section class="focus-section mt-5" aria-labelledby="focusTitle">
+      <div class="section-heading mb-3"><p class="eyebrow mb-1">ВЫБОР РЕДАКЦИИ</p><h2 class="section-title" id="focusTitle">В фокусе</h2></div>
+      <div class="row g-3 g-lg-4">
+        <div class="col-md-4">
+          <article class="focus-card h-100">
+            <a href="#politics" class="image-link"><img src="images/politics.svg" alt="Здание парламента" class="focus-image"></a>
+            <div class="focus-copy"><span class="category-label">ПОЛИТИКА</span><h3><a href="#politics">Диалог регионов: какие решения выходят на первый план</a></h3><p>Ключевые темы повестки и позиции участников дискуссии.</p><div class="article-byline">Игорь Соколов <span>·</span> 12:10</div></div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="focus-card h-100">
+            <a href="#technology" class="image-link"><img src="images/technology.svg" alt="Цифровая технология" class="focus-image"></a>
+            <div class="focus-copy"><span class="category-label category-blue">ТЕХНОЛОГИИ</span><h3><a href="#technology">Научные лаборатории открывают новые исследовательские центры</a></h3><p>Что изменится для молодых исследователей и инженеров.</p><div class="article-byline">Алексей Миронов <span>·</span> 11:35</div></div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="focus-card h-100">
+            <a href="#culture" class="image-link"><img src="images/culture.svg" alt="Театральная сцена и свет рампы" class="focus-image"></a>
+            <div class="focus-copy"><span class="category-label category-violet">КУЛЬТУРА</span><h3><a href="#culture">Городской фестиваль объединит музыку, театр и современное искусство</a></h3><p>В программе — открытые площадки и встречи с авторами.</p><div class="article-byline">Дарья Климова <span>·</span> 10:50</div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="row g-4 g-xl-5 main-columns mt-4">
+      <div class="col-lg-8" id="latest">
+        <section aria-labelledby="latestTitle">
+          <div class="section-heading d-flex align-items-end justify-content-between mb-3">
+            <div><p class="eyebrow mb-1">ЛЕНТА ИЗДАНИЯ</p><h2 class="section-title" id="latestTitle">Последние публикации</h2></div>
+            <a class="text-link d-none d-sm-inline" href="#pagination">Все материалы <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="row g-3 g-md-4">
+            <div class="col-sm-6 col-md-6">
+              <article class="card news-card h-100">
+                <a href="#society" class="news-image-wrap"><img src="images/environment.svg" class="card-img-top news-image" alt="Пейзаж с ветрогенератором"><span class="badge card-category category-society">Общество</span></a>
+                <div class="card-body"><p class="card-date">14 декабря 2026 <span>·</span> 10:22</p><h3 class="card-title"><a href="#society">Регионы запускают новые программы поддержки экологичных инициатив</a></h3><p class="card-text">Местные проекты делают ставку на доступные решения и участие жителей.</p><div class="card-author"><span class="author-avatar avatar-green">ЕБ</span><span>Елена Белова</span><span class="ms-auto read-time">4 мин</span></div></div>
+              </article>
+            </div>
+            <div class="col-sm-6 col-md-6" id="technology">
+              <article class="card news-card h-100">
+                <a href="#technology" class="news-image-wrap"><img src="images/technology.svg" class="card-img-top news-image" alt="Иллюстрация цифровых технологий"><span class="badge card-category category-tech">Технологии</span></a>
+                <div class="card-body"><p class="card-date">14 декабря 2026 <span>·</span> 09:58</p><h3 class="card-title"><a href="#technology">Университетские команды представили проекты в области искусственного интеллекта</a></h3><p class="card-text">Разработки охватывают образование, городские сервисы и промышленность.</p><div class="card-author"><span class="author-avatar avatar-blue">АМ</span><span>Алексей Миронов</span><span class="ms-auto read-time">5 мин</span></div></div>
+              </article>
+            </div>
+            <div class="col-sm-6 col-md-6" id="economy">
+              <article class="card news-card h-100">
+                <a href="#economy" class="news-image-wrap"><img src="images/economy.svg" class="card-img-top news-image" alt="Современный деловой квартал"><span class="badge card-category category-economy">Экономика</span></a>
+                <div class="card-body"><p class="card-date">14 декабря 2026 <span>·</span> 09:16</p><h3 class="card-title"><a href="#economy">Малый бизнес адаптируется к новым форматам городской торговли</a></h3><p class="card-text">Предприниматели объединяют онлайн-инструменты и локальные сообщества.</p><div class="card-author"><span class="author-avatar avatar-orange">ИС</span><span>Игорь Соколов</span><span class="ms-auto read-time">3 мин</span></div></div>
+              </article>
+            </div>
+            <div class="col-sm-6 col-md-6" id="culture">
+              <article class="card news-card h-100">
+                <a href="#culture" class="news-image-wrap"><img src="images/culture.svg" class="card-img-top news-image" alt="Свет на театральной сцене"><span class="badge card-category category-culture">Культура</span></a>
+                <div class="card-body"><p class="card-date">14 декабря 2026 <span>·</span> 08:42</p><h3 class="card-title"><a href="#culture">Музеи готовят совместную программу к зимнему культурному сезону</a></h3><p class="card-text">Посетителей ждут специальные экскурсии, лекции и вечерние показы.</p><div class="card-author"><span class="author-avatar avatar-violet">ДК</span><span>Дарья Климова</span><span class="ms-auto read-time">4 мин</span></div></div>
+              </article>
+            </div>
+            <div class="col-sm-6 col-md-6" id="politics">
+              <article class="card news-card h-100">
+                <a href="#politics" class="news-image-wrap"><img src="images/politics.svg" class="card-img-top news-image" alt="Здание государственного учреждения"><span class="badge card-category category-politics">Политика</span></a>
+                <div class="card-body"><p class="card-date">13 декабря 2026 <span>·</span> 19:35</p><h3 class="card-title"><a href="#politics">Экспертная площадка обсудила развитие общественных пространств</a></h3><p class="card-text">В центре внимания оказались доступность среды и обратная связь с горожанами.</p><div class="card-author"><span class="author-avatar avatar-blue">ИС</span><span>Игорь Соколов</span><span class="ms-auto read-time">6 мин</span></div></div>
+              </article>
+            </div>
+            <div class="col-sm-6 col-md-6" id="society">
+              <article class="card news-card h-100">
+                <a href="#society" class="news-image-wrap"><img src="images/education.svg" class="card-img-top news-image" alt="Здание образовательного учреждения"><span class="badge card-category category-society">Общество</span></a>
+                <div class="card-body"><p class="card-date">13 декабря 2026 <span>·</span> 18:50</p><h3 class="card-title"><a href="#society">Образовательные площадки расширяют программы открытых лекций</a></h3><p class="card-text">Новые форматы помогают связать университетские знания с практикой.</p><div class="card-author"><span class="author-avatar avatar-green">МВ</span><span>Мария Волкова</span><span class="ms-auto read-time">4 мин</span></div></div>
+              </article>
+            </div>
+          </div>
+          <nav id="pagination" class="mt-4" aria-label="Навигация по страницам новостей">
+            <ul class="pagination justify-content-center justify-content-md-start mb-0">
+              <li class="page-item disabled"><span class="page-link" aria-hidden="true">←</span></li>
+              <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
+              <li class="page-item"><a class="page-link" href="#latest">2</a></li>
+              <li class="page-item"><a class="page-link" href="#latest">3</a></li>
+              <li class="page-item"><a class="page-link" href="#latest">4</a></li>
+              <li class="page-item"><span class="page-link border-0">…</span></li>
+              <li class="page-item"><a class="page-link" href="#latest">12</a></li>
+              <li class="page-item"><a class="page-link" href="#latest" aria-label="Следующая страница">→</a></li>
+            </ul>
+          </nav>
+          <p class="demo-note mt-3 mb-0">Показаны демонстрационные публикации. Переходы между страницами представлены для демонстрации интерфейса.</p>
+        </section>
+      </div>
+
+      <aside class="col-lg-4" aria-label="Дополнительные материалы">
+        <section class="sidebar-block mb-4" aria-labelledby="latestSideTitle">
+          <div class="sidebar-heading"><h2 id="latestSideTitle">Последние новости</h2><span class="live-dot"></span></div>
+          <div class="list-group list-group-flush latest-list">
+            <a href="#latest" class="list-group-item list-group-item-action"><span class="news-time">12:42</span><span class="list-news-title">В городе открылась новая общественная площадка</span><span class="list-news-tag">Общество</span></a>
+            <a href="#technology" class="list-group-item list-group-item-action"><span class="news-time">12:18</span><span class="list-news-title">Исследовательская команда представила технологическую разработку</span><span class="list-news-tag">Технологии</span></a>
+            <a href="#economy" class="list-group-item list-group-item-action"><span class="news-time">11:56</span><span class="list-news-title">Опубликован обзор деловой активности за месяц</span><span class="list-news-tag">Экономика</span></a>
+            <a href="#culture" class="list-group-item list-group-item-action"><span class="news-time">11:20</span><span class="list-news-title">Стартовала программа зимних культурных событий</span><span class="list-news-tag">Культура</span></a>
+            <a href="#politics" class="list-group-item list-group-item-action"><span class="news-time">10:48</span><span class="list-news-title">Эксперты обсудили развитие городской инфраструктуры</span><span class="list-news-tag">Политика</span></a>
+          </div>
+        </section>
+
+        <section class="sidebar-block mb-4" aria-labelledby="popularTitle">
+          <div class="sidebar-heading"><h2 id="popularTitle">Самое читаемое</h2><span class="sidebar-kicker">ЗА НЕДЕЛЮ</span></div>
+          <div class="popular-list">
+            <a href="#latest" class="popular-item"><span class="popular-number">01</span><span><strong>Как меняется рынок труда: пять тенденций года</strong><small>Экономика · 8 мин чтения</small></span></a>
+            <a href="#latest" class="popular-item"><span class="popular-number">02</span><span><strong>Город для людей: каким должен быть современный район</strong><small>Общество · 6 мин чтения</small></span></a>
+            <a href="#latest" class="popular-item"><span class="popular-number">03</span><span><strong>Искусственный интеллект в повседневной жизни</strong><small>Технологии · 7 мин чтения</small></span></a>
+            <a href="#latest" class="popular-item"><span class="popular-number">04</span><span><strong>Книги, которые обсуждали этой осенью</strong><small>Культура · 5 мин чтения</small></span></a>
+          </div>
+        </section>
+
+        <section class="quote-card mb-4">
+          <span class="quote-mark">“</span>
+          <p>Хорошая журналистика не просто сообщает, что произошло. Она помогает понять, почему это важно.</p>
+          <span class="quote-author">Редакционный принцип «Горизонта»</span>
+        </section>
+
+        <section class="rubrics-block" aria-labelledby="rubricsTitle">
+          <div class="sidebar-heading"><h2 id="rubricsTitle">Рубрики</h2></div>
+          <div class="rubric-tags">
+            <a href="#politics" class="badge">Политика <span>24</span></a>
+            <a href="#society" class="badge">Общество <span>38</span></a>
+            <a href="#technology" class="badge">Технологии <span>19</span></a>
+            <a href="#economy" class="badge">Экономика <span>16</span></a>
+            <a href="#culture" class="badge">Культура <span>27</span></a>
+            <a href="#latest" class="badge">Мир <span>31</span></a>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <section id="authors" class="authors-section mt-5 pt-4" aria-labelledby="authorsTitle">
+      <div class="section-heading d-flex align-items-end justify-content-between mb-3">
+        <div><p class="eyebrow mb-1">КОМАНДА ИЗДАНИЯ</p><h2 class="section-title" id="authorsTitle">Авторы «Горизонта»</h2></div>
+        <a href="#footer" class="text-link d-none d-sm-inline">О редакции <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="row g-3">
+        <div class="col-6 col-sm-6 col-md-3 col-xl-3"><article class="author-profile"><div class="profile-avatar profile-one">МВ</div><h3>Мария Волкова</h3><p>Общество, городская среда</p><span>12 публикаций</span></article></div>
+        <div class="col-6 col-sm-6 col-md-3 col-xl-3"><article class="author-profile"><div class="profile-avatar profile-two">АМ</div><h3>Алексей Миронов</h3><p>Технологии, наука</p><span>9 публикаций</span></article></div>
+        <div class="col-6 col-sm-6 col-md-3 col-xl-3"><article class="author-profile"><div class="profile-avatar profile-three">ИС</div><h3>Игорь Соколов</h3><p>Экономика, политика</p><span>15 публикаций</span></article></div>
+        <div class="col-6 col-sm-6 col-md-3 col-xl-3"><article class="author-profile"><div class="profile-avatar profile-four">ДК</div><h3>Дарья Климова</h3><p>Культура, события</p><span>11 публикаций</span></article></div>
+      </div>
+    </section>
+
+    <section id="newsletter" class="newsletter-section mt-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <p class="eyebrow eyebrow-light mb-2">ПИСЬМО ОТ РЕДАКЦИИ</p>
+          <h2>Главное за неделю —<br>у вас в почте</h2>
+          <p class="newsletter-copy mb-0">Подпишитесь на редакционный дайджест: важные события, объяснения и материалы, которые стоит прочитать.</p>
+        </div>
+        <div class="col-lg-6">
+          <form class="newsletter-form" action="#newsletter" method="get">
+            <label for="emailSubscribe" class="form-label">Ваш адрес электронной почты</label>
+            <div class="input-group input-group-lg">
+              <input id="emailSubscribe" class="form-control" type="email" name="email" placeholder="name@example.com" required>
+              <button class="btn btn-accent" type="submit">Подписаться <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="form-check mt-3">
+              <input class="form-check-input" type="checkbox" value="yes" id="consent" required>
+              <label class="form-check-label" for="consent">Согласен(на) на получение информационной рассылки.</label>
+            </div>
+            <p class="newsletter-hint mt-2 mb-0">Демонстрационная форма: отправка данных на сервер не выполняется.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col col-lg-4">
+          <a class="brand brand-footer" href="#top"><span class="brand-mark">Г<span>.</span></span><span class="brand-copy"><strong>ГОРИЗОНТ</strong><small>НОВОСТИ · АНАЛИТИКА · ЛЮДИ</small></span></a>
+          <p class="footer-about mt-3">Независимое информационное издание. Рассказываем о событиях, объясняем контекст и даём слово экспертам.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="footer-title">Рубрики</h2>
+          <ul class="footer-links"><li><a href="#politics">Политика</a></li><li><a href="#society">Общество</a></li><li><a href="#technology">Технологии</a></li><li><a href="#economy">Экономика</a></li><li><a href="#culture">Культура</a></li></ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h2 class="footer-title">Издание</h2>
+          <ul class="footer-links"><li><a href="#authors">Авторы</a></li><li><a href="#footer">О редакции</a></li><li><a href="#newsletter">Подписка</a></li><li><a href="#footer">Контакты</a></li></ul>
+        </div>
+        <div class="col-lg-4">
+          <h2 class="footer-title">Связаться с редакцией</h2>
+          <p class="footer-contact">По вопросам материалов и сотрудничества</p>
+          <a class="footer-email" href="mailto:editor@gorizont.example">editor@gorizont.example</a>
+          <div class="footer-social mt-3"><a href="#footer" aria-label="Сообщество ВКонтакте">VK</a><a href="#footer" aria-label="Telegram">TG</a><a href="#footer" aria-label="Видео">▶</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2 mt-4 pt-3"><span>© 2026 «Горизонт». Демонстрационный учебный проект.</span><span>Материалы сайта представлены в учебных целях.</span></div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="MORO — демонстрационный интернет-магазин с интерактивным каталогом и корзиной.">
+  <title>MORO — вещи на каждый день</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span>Новая коллекция уже здесь</span>
+      <span class="announcement-divider" aria-hidden="true">·</span>
+      <span>Бесплатная доставка от 5 000 ₽</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="MORO — на главную">
+        <span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">moro<span>.</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link active" href="#catalog">Каталог</a>
+        <a class="nav-link" href="#benefits">О магазине</a>
+        <a class="nav-link" href="#delivery">Доставка</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="header-note">Простые вещи. Хороший выбор.</span>
+        <button class="header-cart-button" type="button" id="go-to-cart" aria-label="Перейти к корзине">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
+          <span>Корзина</span>
+          <span class="cart-count" id="header-cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <noscript><div class="container" style="padding:16px;background:#fff2e9;color:#8f493b">Для работы каталога и корзины включите JavaScript в браузере.</div></noscript>
+
+  <main id="top">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> МАГАЗИН ПОВСЕДНЕВНЫХ ВЕЩЕЙ</span>
+        <h1 id="hero-title">Меньше лишнего.<br><em>Больше любимого.</em></h1>
+        <p>Подобрали вещи, которые делают каждый день немного удобнее, красивее и проще.</p>
+        <a class="primary-button hero-button" href="#catalog">Выбрать товары <span aria-hidden="true">↗</span></a>
+        <div class="hero-footnote"><span class="hero-stars" aria-hidden="true">★★★★★</span> Выбор покупателей · 4,9 из 5</div>
+      </div>
+      <div class="hero-art" aria-label="Подборка товаров магазина">
+        <div class="hero-art-glow"></div>
+        <div class="hero-art-card hero-art-card-back">
+          <img src="images/speaker.svg" alt="Компактная акустическая колонка">
+          <span>ЗВУК ВОКРУГ</span>
+        </div>
+        <div class="hero-art-card hero-art-card-front">
+          <img src="images/bag.svg" alt="Городской рюкзак">
+          <span>ГОРОДСКОЙ РИТМ</span>
+        </div>
+        <div class="hero-sticker"><strong>−15%</strong><span>на избранное<br>этой недели</span></div>
+        <div class="hero-art-caption">ПОДБОРКА № 08 <span>·</span> EVERYDAY EDIT</div>
+      </div>
+    </section>
+
+    <section class="benefit-strip container" id="benefits" aria-label="Преимущества магазина">
+      <div class="benefit-item"><span class="benefit-icon">✳</span><div><strong>Только нужное</strong><small>Проверенный ассортимент</small></div></div>
+      <div class="benefit-item"><span class="benefit-icon">↗</span><div><strong>Быстрая доставка</strong><small>Отправим за 1–2 дня</small></div></div>
+      <div class="benefit-item"><span class="benefit-icon">♡</span><div><strong>Забота о выборе</strong><small>Поможем с вопросами</small></div></div>
+    </section>
+
+    <div class="section-rule container"></div>
+
+    <section class="container shop-layout" id="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-column">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">НАШ АССОРТИМЕНТ</span>
+            <h2 id="catalog-title">Найди своё</h2>
+          </div>
+          <span class="catalog-count" id="catalog-count">8 товаров</span>
+        </div>
+
+        <div class="catalog-toolbar">
+          <label class="search-box" for="search-input">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <input id="search-input" type="search" placeholder="Найти что-то конкретное..." autocomplete="off">
+            <kbd>Ctrl K</kbd>
+          </label>
+          <label class="sort-control" for="sort-select">
+            <span>Сортировка</span>
+            <select id="sort-select">
+              <option value="popular">Сначала популярные</option>
+              <option value="price-asc">Сначала дешевле</option>
+              <option value="price-desc">Сначала дороже</option>
+              <option value="name">По названию</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="category-filters" id="category-filters" role="group" aria-label="Фильтр по категориям">
+          <button class="filter-chip active" type="button" data-category="all" aria-pressed="true">Все товары <span>08</span></button>
+          <button class="filter-chip" type="button" data-category="Техника" aria-pressed="false">Техника</button>
+          <button class="filter-chip" type="button" data-category="Для дома" aria-pressed="false">Для дома</button>
+          <button class="filter-chip" type="button" data-category="Аксессуары" aria-pressed="false">Аксессуары</button>
+          <button class="filter-chip" type="button" data-category="Одежда" aria-pressed="false">Одежда</button>
+        </div>
+
+        <p class="results-message" id="results-message" aria-live="polite">Показываем все товары</p>
+        <div class="products-grid" id="product-grid" aria-live="polite"></div>
+        <div class="no-results" id="no-results" hidden>
+          <span class="no-results-icon">⌕</span>
+          <h3>Ничего не нашлось</h3>
+          <p>Попробуйте изменить запрос или выбрать другую категорию.</p>
+          <button class="text-button" type="button" id="reset-filters">Сбросить фильтры <span>↗</span></button>
+        </div>
+      </div>
+
+      <aside class="cart-panel" id="cart-panel" aria-labelledby="cart-title">
+        <div class="cart-panel-heading">
+          <div>
+            <span class="eyebrow">ВАШ ВЫБОР</span>
+            <h2 id="cart-title">Корзина <span id="cart-heading-count">(0)</span></h2>
+          </div>
+          <span class="cart-bag-icon" aria-hidden="true">↗</span>
+        </div>
+
+        <div class="cart-empty" id="cart-empty">
+          <div class="empty-bag" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M11 17h26l2.5 24h-31L11 17Z"/><path d="M17 19v-5a7 7 0 0 1 14 0v5"/></svg>
+          </div>
+          <strong>Здесь пока пусто</strong>
+          <p>Добавьте что-нибудь из каталога — покупки появятся здесь.</p>
+          <a href="#catalog" class="text-button">Перейти к товарам <span>↓</span></a>
+        </div>
+
+        <div class="cart-content" id="cart-content" hidden>
+          <div class="cart-items" id="cart-items"></div>
+          <div class="shipping-progress" id="shipping-progress">
+            <div class="shipping-progress-top"><span>Доставка бесплатно от 5 000 ₽</span><strong id="shipping-progress-value">0%</strong></div>
+            <div class="progress-track"><span id="shipping-progress-bar"></span></div>
+            <p id="shipping-progress-text">Добавьте товары на 5 000 ₽ для бесплатной доставки</p>
+          </div>
+          <div class="cart-total-row"><span>Итого</span><strong id="cart-total">0 ₽</strong></div>
+          <button class="checkout-button" type="button" id="checkout-button">Перейти к оформлению <span>→</span></button>
+          <p class="checkout-note">Демонстрационный режим · заказ не отправляется</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="delivery-banner container" id="delivery">
+      <div class="delivery-mark">m<span>·</span></div>
+      <div><span class="eyebrow">БЕЗ ЛИШНИХ ХЛОПОТ</span><h2>Покупки должны радовать.<br><em>Доставку мы берём на себя.</em></h2></div>
+      <div class="delivery-detail"><strong>1–2 дня</strong><span>обычный срок отправки</span><a href="#footer">Подробнее о магазине ↗</a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-block"><a class="brand footer-brand" href="#top"><span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-name">moro<span>.</span></span></a><p>Хорошие вещи для обычных дней.</p></div>
+      <div class="footer-column"><strong>Магазин</strong><a href="#catalog">Каталог</a><a href="#benefits">О нас</a><a href="#delivery">Доставка и оплата</a></div>
+      <div class="footer-column"><strong>Связаться</strong><a href="mailto:hello@moro.example">hello@moro.example</a><span>Ежедневно, 10:00–20:00</span></div>
+      <div class="footer-bottom"><span>© 2026 MORO. Учебный демонстрационный проект.</span><span>Сделано с вниманием к деталям <b>✳</b></span></div>
+    </div>
+  </footer>
+
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="detail-title">
+    <div class="dialog-shell">
+      <div class="dialog-visual">
+        <img id="detail-image" src="images/headphones.svg" alt="" class="dialog-image">
+      </div>
+      <div class="dialog-content">
+        <button class="dialog-close" id="detail-close" type="button" aria-label="Закрыть подробности">×</button>
+        <span class="eyebrow" id="detail-category">КАТЕГОРИЯ</span>
+        <h2 id="detail-title">Название товара</h2>
+        <div class="dialog-rating" id="detail-rating"></div>
+        <p class="dialog-description" id="detail-description"></p>
+        <div class="dialog-stock" id="detail-stock"></div>
+        <div class="dialog-price-row">
+          <strong id="detail-price"></strong>
+          <span id="detail-old-price" hidden></span>
+        </div>
+        <button class="add-button dialog-add-button" id="detail-add-button" type="button" data-action="add">
+          <span class="plus" aria-hidden="true">+</span> В корзину
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="status-announcer" aria-live="polite"></div>
+</body>
+</html>

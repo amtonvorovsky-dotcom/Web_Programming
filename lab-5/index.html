@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Информационная панель ProjectFlow: статус проекта, задачи, сроки, команда и ключевые показатели.">
+    <title>ProjectFlow — информационная панель проекта</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar__inner">
+            <a class="brand" href="#overview" aria-label="ProjectFlow — на главную">
+                <span class="brand__mark" aria-hidden="true"><span></span></span>
+                <span class="brand__text"><strong>ProjectFlow</strong><small>Управление проектами</small></span>
+            </a>
+
+            <nav class="main-nav" aria-label="Основная навигация">
+                <a class="main-nav__link main-nav__link--active" href="#overview">Обзор</a>
+                <a class="main-nav__link" href="#tasks">Задачи</a>
+                <a class="main-nav__link" href="#team">Команда</a>
+                <a class="main-nav__link" href="#milestones">Этапы</a>
+                <a class="main-nav__link" href="#reports">Отчёты</a>
+                <a class="main-nav__link" href="#documents">Документы</a>
+            </nav>
+
+            <form class="topbar-search" action="#overview" method="get" role="search">
+                <label class="visually-hidden" for="site-search">Поиск по проекту</label>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="m16 16 4.2 4.2"></path></svg>
+                <input id="site-search" type="search" name="q" placeholder="Поиск по проекту">
+                <span class="search-shortcut" aria-hidden="true">⌘ K</span>
+            </form>
+
+            <a class="notification" href="#events" aria-label="Уведомления, 3 новых">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+                <span class="notification__dot"></span>
+            </a>
+
+            <a class="profile" href="#team" aria-label="Профиль руководителя проекта">
+                <img src="images/avatar-manager.svg" alt="">
+                <span class="profile__meta"><strong>Алексей Петров</strong><small>Руководитель проекта</small></span>
+                <span class="profile__chevron" aria-hidden="true">⌄</span>
+            </a>
+        </div>
+    </header>
+
+    <main id="overview" class="page-shell">
+        <section class="hero" aria-labelledby="page-title">
+            <div class="hero__content">
+                <p class="eyebrow">Проект <span class="eyebrow__line"></span> <span>PF-2025-014</span></p>
+                <h1 id="page-title">Запуск нового продукта</h1>
+                <p class="hero__description">Создание и продвижение нового продукта для цифровой работы команды. Вместе к большим результатам!</p>
+                <div class="hero__meta">
+                    <span class="status-pill"><span></span> В процессе</span>
+                    <span class="meta-divider" aria-hidden="true"></span>
+                    <span>Старт: <time datetime="2025-02-10">10 фев 2025</time></span>
+                    <span class="meta-divider" aria-hidden="true"></span>
+                    <span>Обновлено: сегодня</span>
+                </div>
+                <div class="hero__actions">
+                    <a class="button button--primary" href="#tasks">Перейти к задачам <span aria-hidden="true">→</span></a>
+                    <a class="button button--light" href="#reports">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4"></path><path d="M4 16v4h16v-4"></path></svg>
+                        Скачать отчёт
+                    </a>
+                </div>
+            </div>
+            <div class="hero__art">
+                <img src="images/project-laptop.svg" alt="Иллюстрация ноутбука с открытой панелью аналитики проекта">
+                <div class="hero-note"><span class="hero-note__spark">✦</span><strong>Большие цели</strong><small>начинаются с команды</small></div>
+            </div>
+        </section>
+
+        <section class="metrics" aria-label="Ключевые показатели проекта">
+            <article class="metric-card metric-card--progress">
+                <div class="metric-card__top"><span>Прогресс проекта</span><span class="metric-icon metric-icon--blue" aria-hidden="true">↗</span></div>
+                <div class="metric-card__body">
+                    <div class="progress-ring" aria-label="Выполнено 72 процента"><span>72<small>%</small></span></div>
+                    <div class="metric-card__detail"><strong>Выполнено</strong><small>План: 68%</small><em>+4% к плану</em></div>
+                </div>
+            </article>
+            <article class="metric-card">
+                <div class="metric-card__top"><span>Задачи</span><span class="metric-icon metric-icon--violet" aria-hidden="true">☷</span></div>
+                <div class="metric-number">38 <small>/ 52</small></div>
+                <div class="metric-card__foot"><span>выполнено</span><div class="mini-progress"><span style="width:73%"></span></div></div>
+            </article>
+            <article class="metric-card">
+                <div class="metric-card__top"><span>Дедлайн</span><span class="metric-icon metric-icon--orange" aria-hidden="true">▦</span></div>
+                <div class="metric-number metric-number--date"><time datetime="2025-06-24">24 июн 2025</time></div>
+                <div class="metric-card__foot"><span class="date-warning">Осталось 12 дней</span></div>
+            </article>
+            <article class="metric-card">
+                <div class="metric-card__top"><span>Команда</span><span class="metric-icon metric-icon--green" aria-hidden="true">♧</span></div>
+                <div class="metric-number">8 <small>человек</small></div>
+                <div class="avatar-stack" aria-label="Участники команды">
+                    <img src="images/avatar-1.svg" alt="Участник команды">
+                    <img src="images/avatar-2.svg" alt="Участник команды">
+                    <img src="images/avatar-3.svg" alt="Участник команды">
+                    <img src="images/avatar-4.svg" alt="Участник команды">
+                    <span>+4</span>
+                </div>
+            </article>
+        </section>
+
+        <div class="dashboard-grid">
+            <div class="content-column">
+                <section id="reports" class="panel progress-panel" aria-labelledby="progress-title">
+                    <div class="panel-heading">
+                        <div><p class="section-kicker">АНАЛИТИКА</p><h2 id="progress-title">Ход проекта</h2></div>
+                        <div class="chart-summary"><strong>72%</strong><span>общий прогресс</span></div>
+                    </div>
+                    <figure class="progress-chart">
+                        <svg viewBox="0 0 760 205" role="img" aria-labelledby="chart-title chart-desc" preserveAspectRatio="none">
+                            <title id="chart-title">График выполнения проекта</title>
+                            <desc id="chart-desc">Плавный рост выполнения задач с февраля по июнь до 72 процентов.</desc>
+                            <defs>
+                                <linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#377ff0" stop-opacity=".20"></stop><stop offset="1" stop-color="#377ff0" stop-opacity="0"></stop></linearGradient>
+                            </defs>
+                            <g class="chart-grid-lines"><path d="M45 25H742M45 65H742M45 105H742M45 145H742"></path></g>
+                            <g class="chart-y-labels"><text x="4" y="29">100%</text><text x="12" y="69">75%</text><text x="12" y="109">50%</text><text x="12" y="149">25%</text></g>
+                            <path class="chart-area" d="M45 164 C95 157 105 145 145 143 S205 131 245 126 S300 115 345 106 S405 101 445 88 S505 83 545 73 S610 66 650 57 S700 51 742 43 L742 180 L45 180Z"></path>
+                            <path class="chart-line" d="M45 164 C95 157 105 145 145 143 S205 131 245 126 S300 115 345 106 S405 101 445 88 S505 83 545 73 S610 66 650 57 S700 51 742 43"></path>
+                            <g class="chart-points"><circle cx="45" cy="164" r="4"></circle><circle cx="145" cy="143" r="4"></circle><circle cx="245" cy="126" r="4"></circle><circle cx="345" cy="106" r="4"></circle><circle cx="445" cy="88" r="4"></circle><circle cx="545" cy="73" r="4"></circle><circle cx="650" cy="57" r="4"></circle><circle cx="742" cy="43" r="5"></circle></g>
+                            <g class="chart-x-labels"><text x="45" y="199">Фев</text><text x="145" y="199">Мар</text><text x="245" y="199">Апр</text><text x="345" y="199">Май</text><text x="445" y="199">Июн</text><text x="545" y="199">Июл</text><text x="650" y="199">Авг</text><text x="742" y="199">Сен</text></g>
+                            <g class="chart-label"><rect x="684" y="10" width="58" height="25" rx="7"></rect><text x="713" y="27">72%</text></g>
+                        </svg>
+                    </figure>
+                    <div class="chart-legend"><span><i class="legend-dot legend-dot--blue"></i> Фактическое выполнение</span><span><i class="legend-dot legend-dot--gray"></i> Плановый график</span><span class="chart-period">Февраль — сентябрь 2025</span></div>
+                </section>
+
+                <div class="two-column-panels">
+                    <section id="tasks" class="panel tasks-panel" aria-labelledby="tasks-title">
+                        <div class="panel-heading panel-heading--compact">
+                            <div><p class="section-kicker">В РАБОТЕ</p><h2 id="tasks-title">Ближайшие задачи</h2></div>
+                            <a class="text-link" href="#tasks-list">Все задачи <span aria-hidden="true">→</span></a>
+                        </div>
+                        <div id="tasks-list" class="task-list">
+                            <article class="task-row"><span class="task-check task-check--done" aria-hidden="true">✓</span><div class="task-info"><strong>Подготовить требования продукта</strong><small>Документация · <time datetime="2025-06-10">10 июн</time></small></div><span class="task-status task-status--done">Готово</span></article>
+                            <article class="task-row"><span class="task-check" aria-hidden="true"></span><div class="task-info"><strong>Проверить пользовательский сценарий</strong><small>Тестирование · <time datetime="2025-06-15">15 июн</time></small></div><span class="task-status task-status--progress">В работе</span></article>
+                            <article class="task-row"><span class="task-check" aria-hidden="true"></span><div class="task-info"><strong>Подготовить рекламные материалы</strong><small>Маркетинг · <time datetime="2025-06-18">18 июн</time></small></div><span class="task-status task-status--review">Проверка</span></article>
+                            <article class="task-row"><span class="task-check" aria-hidden="true"></span><div class="task-info"><strong>Согласовать план запуска</strong><small>Управление · <time datetime="2025-06-20">20 июн</time></small></div><span class="task-status task-status--progress">В работе</span></article>
+                        </div>
+                    </section>
+
+                    <section id="milestones" class="panel milestones-panel" aria-labelledby="milestones-title">
+                        <div class="panel-heading panel-heading--compact">
+                            <div><p class="section-kicker">ПЛАН РЕАЛИЗАЦИИ</p><h2 id="milestones-title">Этапы проекта</h2></div>
+                            <span class="muted-label">4 из 6</span>
+                        </div>
+                        <ol class="milestone-list">
+                            <li class="milestone-item milestone-item--complete"><span class="milestone-marker">✓</span><div><strong>Аналитика</strong><small>Завершён · 10 марта</small></div></li>
+                            <li class="milestone-item milestone-item--complete"><span class="milestone-marker">✓</span><div><strong>Планирование</strong><small>Завершён · 28 марта</small></div></li>
+                            <li class="milestone-item milestone-item--active"><span class="milestone-marker">3</span><div><strong>Разработка</strong><small>Выполнено 80%</small></div></li>
+                            <li class="milestone-item"><span class="milestone-marker">4</span><div><strong>Тестирование</strong><small>Следующий этап</small></div></li>
+                            <li class="milestone-item"><span class="milestone-marker">5</span><div><strong>Подготовка запуска</strong><small>Запланировано</small></div></li>
+                            <li class="milestone-item"><span class="milestone-marker">6</span><div><strong>Запуск</strong><small>24 июня 2025</small></div></li>
+                        </ol>
+                    </section>
+                </div>
+
+                <div class="three-column-panels">
+                    <section id="team" class="panel team-panel" aria-labelledby="team-title">
+                        <div class="panel-heading panel-heading--compact"><div><p class="section-kicker">УЧАСТНИКИ</p><h2 id="team-title">Команда проекта</h2></div><a class="text-link" href="#team">Все <span aria-hidden="true">→</span></a></div>
+                        <div class="member-list">
+                            <article class="member"><img src="images/avatar-1.svg" alt=""><div><strong>Алексей Петров</strong><small>Руководитель</small></div><span class="member-online" aria-label="В сети"></span></article>
+                            <article class="member"><img src="images/avatar-2.svg" alt=""><div><strong>Мария Кузнецова</strong><small>Дизайнер</small></div><span class="member-online" aria-label="В сети"></span></article>
+                            <article class="member"><img src="images/avatar-3.svg" alt=""><div><strong>Иван Смирнов</strong><small>Разработчик</small></div><span class="member-online member-online--off" aria-label="Не в сети"></span></article>
+                        </div>
+                    </section>
+
+                    <section id="events" class="panel events-panel" aria-labelledby="events-title">
+                        <div class="panel-heading panel-heading--compact"><div><p class="section-kicker">АКТИВНОСТЬ</p><h2 id="events-title">Последние события</h2></div><a class="text-link" href="#events">Все <span aria-hidden="true">→</span></a></div>
+                        <ul class="event-list">
+                            <li><span class="event-dot event-dot--blue"></span><div><strong>Изменён план разработки</strong><small>Алексей Петров · 10:42</small></div></li>
+                            <li><span class="event-dot event-dot--green"></span><div><strong>Задача отмечена выполненной</strong><small>Мария Кузнецова · вчера</small></div></li>
+                            <li><span class="event-dot event-dot--violet"></span><div><strong>Добавлен новый документ</strong><small>Иван Смирнов · вчера</small></div></li>
+                        </ul>
+                    </section>
+
+                    <section id="documents" class="panel documents-panel" aria-labelledby="documents-title">
+                        <div class="panel-heading panel-heading--compact"><div><p class="section-kicker">ФАЙЛЫ ПРОЕКТА</p><h2 id="documents-title">Документы и отчёты</h2></div><a class="text-link" href="#documents">Все <span aria-hidden="true">→</span></a></div>
+                        <ul class="document-list">
+                            <li><span class="file-icon file-icon--pdf">PDF</span><div><strong>Техническое задание</strong><small>2,4 МБ · 12 июня</small></div><a href="#documents" aria-label="Открыть техническое задание">↗</a></li>
+                            <li><span class="file-icon file-icon--doc">DOC</span><div><strong>План разработки</strong><small>840 КБ · 10 июня</small></div><a href="#documents" aria-label="Открыть план разработки">↗</a></li>
+                            <li><span class="file-icon file-icon--xls">XLS</span><div><strong>Бюджет проекта</strong><small>560 КБ · 8 июня</small></div><a href="#documents" aria-label="Открыть бюджет проекта">↗</a></li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+
+            <aside class="sidebar" aria-label="Дополнительная информация о проекте">
+                <section class="panel status-panel" aria-labelledby="status-title">
+                    <div class="panel-heading panel-heading--compact"><div><p class="section-kicker">СВОДКА</p><h2 id="status-title">Статус проекта</h2></div><span class="status-indicator" aria-label="Проект в норме"></span></div>
+                    <div class="status-row"><span>Состояние</span><strong class="status-value"><i></i> В процессе</strong></div>
+                    <div class="status-row"><span>Приоритет</span><strong><span class="priority-dot"></span> Высокий</strong></div>
+                    <div class="status-row"><span>Бюджет</span><strong>1 200 000 ₽</strong></div>
+                    <div class="budget-bar"><span style="width:68%"></span></div>
+                    <div class="budget-caption"><span>Использовано 68%</span><strong>816 000 ₽</strong></div>
+                    <div class="status-separator"></div>
+                    <div class="status-row"><span>Заказчик</span><strong>ООО «Вектор»</strong></div>
+                    <div class="status-row"><span>Руководитель</span><strong>Алексей Петров</strong></div>
+                </section>
+
+                <section class="panel calendar-panel" aria-labelledby="calendar-title">
+                    <div class="panel-heading panel-heading--compact"><div><p class="section-kicker">РАСПИСАНИЕ</p><h2 id="calendar-title">Календарь</h2></div><div class="calendar-year">Июнь 2025</div></div>
+                    <div class="calendar-month"><a href="#calendar-title" aria-label="Предыдущий месяц">‹</a><strong>Июнь 2025</strong><a href="#calendar-title" aria-label="Следующий месяц">›</a></div>
+                    <table class="calendar-table" aria-label="Календарь на июнь 2025 года">
+                        <thead><tr><th scope="col">Пн</th><th scope="col">Вт</th><th scope="col">Ср</th><th scope="col">Чт</th><th scope="col">Пт</th><th scope="col">Сб</th><th scope="col">Вс</th></tr></thead>
+                        <tbody>
+                            <tr><td class="calendar-muted">26</td><td class="calendar-muted">27</td><td class="calendar-muted">28</td><td class="calendar-muted">29</td><td class="calendar-muted">30</td><td class="calendar-muted">31</td><td>1</td></tr>
+                            <tr><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+                            <tr><td>9</td><td>10</td><td>11</td><td class="calendar-event">12</td><td>13</td><td>14</td><td>15</td></tr>
+                            <tr><td>16</td><td>17</td><td class="calendar-event">18</td><td>19</td><td>20</td><td>21</td><td>22</td></tr>
+                            <tr><td>23</td><td class="calendar-current">24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td></tr>
+                            <tr><td>30</td><td class="calendar-muted">1</td><td class="calendar-muted">2</td><td class="calendar-muted">3</td><td class="calendar-muted">4</td><td class="calendar-muted">5</td><td class="calendar-muted">6</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="calendar-events"><span><i class="calendar-dot calendar-dot--blue"></i> 12 июня — Демонстрация</span><span><i class="calendar-dot calendar-dot--orange"></i> 18 июня — Проверка</span></div>
+                </section>
+
+                <section class="panel quick-actions" aria-labelledby="actions-title">
+                    <div class="panel-heading panel-heading--compact"><div><p class="section-kicker">БЫСТРЫЙ ДОСТУП</p><h2 id="actions-title">Быстрые действия</h2></div></div>
+                    <a class="quick-action" href="#tasks"><span class="quick-action__icon">＋</span> Создать задачу <span>→</span></a>
+                    <a class="quick-action" href="#documents"><span class="quick-action__icon">⇧</span> Загрузить файл <span>→</span></a>
+                    <a class="quick-action" href="#events"><span class="quick-action__icon">▦</span> Запланировать встречу <span>→</span></a>
+                    <a class="quick-action" href="#reports"><span class="quick-action__icon">▤</span> Создать отчёт <span>→</span></a>
+                </section>
+
+                <section class="help-card" aria-label="Подсказка">
+                    <span class="help-card__icon" aria-hidden="true">✦</span>
+                    <div><strong>Работа команды</strong><p>Все ключевые обновления проекта собраны в одном месте.</p></div>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <a class="brand brand--footer" href="#overview" aria-label="ProjectFlow — наверх">
+                <span class="brand__mark" aria-hidden="true"><span></span></span>
+                <span class="brand__text"><strong>ProjectFlow</strong><small>Управление проектами</small></span>
+            </a>
+            <p class="footer-copy">© 2025 ProjectFlow. Учебный проект.</p>
+            <nav class="footer-links" aria-label="Дополнительная навигация"><a href="#overview">О проекте</a><a href="#documents">Документы</a><a href="#events">Поддержка</a></nav>
+            <address class="footer-contact"><a href="mailto:team@projectflow.example">team@projectflow.example</a></address>
+            <div class="social-links" aria-label="Социальные сети"><a href="#overview" aria-label="ВКонтакте">вк</a><a href="#overview" aria-label="Telegram">tg</a><a href="#overview" aria-label="YouTube">▶</a><a href="#overview" aria-label="LinkedIn">in</a></div>
+        </div>
+    </footer>
+</body>
+</html>

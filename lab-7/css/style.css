@@ -746,3 +746,18 @@ body.force-mobile .footer__bottom { flex-direction: column; }
 
   body:not(.force-desktop) .footer__bottom { flex-direction: column; }
 }
+
+/* Ручной Mobile-режим на широком экране:
+   ограничиваем «страницу» телефонной шириной и центрируем */
+body.force-mobile {
+  max-width: 480px;
+  margin-inline: auto;
+  box-shadow: 0 0 0 1px #e5e7eb, 0 20px 60px rgba(15, 23, 42, .15);
+  min-height: 100vh;
+}
+
+/* Внутри этой «телефонной» страницы контейнеру 1200px уже неоткуда взяться,
+   но подстрахуемся */
+body.force-mobile .container {
+  width: min(100% - 24px, 480px);
+}

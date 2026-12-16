@@ -1,225 +1,381 @@
-<!doctype html>
-<html lang="ru" data-layout="desktop" data-view="auto">
+<!DOCTYPE html>
+<html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="TravelGo — туры, маршруты и яркие путешествия по всему миру.">
-  <meta name="theme-color" content="#f6f8f6">
-  <title>TravelGo — путешествия начинаются здесь</title>
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelGo — туристический сайт</title>
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Перейти к содержимому</a>
-
-  <header class="header" id="top">
+  <header class="header">
     <div class="container header__inner">
-      <a class="brand" href="#top" aria-label="TravelGo — на главную">
-        <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 40 40" role="img"><path d="M20 3 25 15 37 20 25 25 20 37 15 25 3 20 15 15Z"/><circle cx="20" cy="20" r="4"/></svg>
-        </span>
-        <span class="brand__text"><strong>TravelGo</strong><small>ПУТЕШЕСТВУЙ СВОБОДНО</small></span>
+      <a href="#" class="logo" aria-label="TravelGo">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M4 21.5 36 6 25.5 34 18 23.5 4 21.5Z" fill="currentColor"/>
+          <path d="M18 23.5 36 6 22 26.5 18 23.5Z" fill="#fff" opacity=".35"/>
+        </svg>
+        <span>TravelGo</span>
       </a>
 
-      <nav class="nav" id="primary-nav" aria-label="Основная навигация">
-        <a href="#services">Услуги</a>
-        <a href="#projects">Направления</a>
-        <a href="#technologies">Наш подход</a>
-        <a href="#team">Команда</a>
+      <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <a href="#tours">Туры</a>
+        <a href="#destinations">Направления</a>
+        <a href="#about">О нас</a>
+        <a href="#blog">Блог</a>
         <a href="#contacts">Контакты</a>
       </nav>
 
-      <div class="header__right">
-        <div class="view-controls" role="group" aria-label="Режим отображения страницы">
-          <button class="view-button is-active" type="button" data-view="auto" aria-pressed="true" title="Автоматическая адаптация по ширине окна">Авто</button>
-          <button class="view-button" type="button" data-view="desktop" aria-pressed="false">Desktop</button>
-          <button class="view-button" type="button" data-view="mobile" aria-pressed="false">Mobile</button>
+      <div class="header__actions">
+        <button class="icon-btn" type="button" aria-label="Поиск">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+          </svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="Избранное">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/>
+          </svg>
+        </button>
+        <button class="btn btn--outline" type="button">Войти</button>
+
+        <div class="view-switch" role="group" aria-label="Переключение представления">
+          <button type="button" class="view-switch__btn is-active" data-view="desktop">Desktop</button>
+          <button type="button" class="view-switch__btn" data-view="mobile">Mobile</button>
         </div>
-        <a class="button button--small header__cta" href="#contacts">Связаться</a>
-        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-controls="primary-nav" aria-expanded="false">
+
+        <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
-    <p class="sr-only" id="view-status" aria-live="polite">Включён автоматический режим отображения.</p>
   </header>
 
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <img class="hero__image" src="images/hero-landscape.svg" alt="Горные вершины и озеро в мягком свете заката">
-      <div class="hero__shade" aria-hidden="true"></div>
-      <div class="container hero__inner">
-        <div class="hero__copy">
-          <span class="eyebrow eyebrow--light"><span class="eyebrow__dot"></span> ОТКРЫВАЙТЕ МИР ВМЕСТЕ С НАМИ</span>
-          <h1 id="hero-title">Путешествия<br><em>начинаются здесь</em></h1>
-          <p class="hero__lead">Находим направления, в которые хочется возвращаться. Продумываем детали, чтобы вы наслаждались каждым моментом.</p>
-          <div class="hero__actions">
-            <a class="button button--accent" href="#projects">Выбрать направление <span aria-hidden="true">↗</span></a>
-            <a class="hero__text-link" href="#services">Узнать, как мы работаем <span aria-hidden="true">↓</span></a>
+  <main>
+    <section class="hero" id="tours">
+      <img class="hero__bg" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80" alt="" aria-hidden="true">
+      <div class="hero__overlay"></div>
+
+      <div class="container hero__content">
+        <div class="hero__text">
+          <span class="hero__eyebrow">ОТКРЫВАЙТЕ МИР</span>
+          <h1>Путешествия начинаются здесь</h1>
+          <p>Лучшие направления, выгодные туры и незабываемые впечатления в одном месте.</p>
+        </div>
+
+        <div class="hero__badge">
+          Новые горизонты
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21s-7-4.35-9.33-8.28C.8 9.5 3.4 5.5 7.2 5.5c2.04 0 3.6 1.1 4.8 2.8 1.2-1.7 2.76-2.8 4.8-2.8 3.8 0 6.4 4 4.53 7.22C19 16.65 12 21 12 21Z"/>
+          </svg>
+        </div>
+
+        <form class="search-form" action="#" method="get">
+          <div class="search-form__field">
+            <label for="destination">Куда хотите?</label>
+            <div class="search-form__control">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/>
+              </svg>
+              <input id="destination" name="destination" type="text" placeholder="Страна, город или отель">
+            </div>
           </div>
-          <div class="hero__proof">
-            <div class="avatar-stack" aria-hidden="true"><span>А</span><span>М</span><span>И</span></div>
-            <p><strong>12 000+</strong><span>счастливых путешественников</span></p>
+
+          <div class="search-form__field">
+            <label for="dates">Когда?</label>
+            <div class="search-form__control">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>
+              </svg>
+              <input id="dates" name="dates" type="text" placeholder="Выберите даты">
+            </div>
           </div>
-        </div>
 
-        <aside class="search-card" aria-label="Форма подбора путешествия">
-          <div class="search-card__heading">
-            <div><span class="search-card__kicker">ВАШЕ СЛЕДУЮЩЕЕ ПРИКЛЮЧЕНИЕ</span><h2>Куда отправимся?</h2></div>
-            <span class="search-card__spark" aria-hidden="true">✳</span>
+          <div class="search-form__field">
+            <label for="guests">Кто едет?</label>
+            <div class="search-form__control">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-4 4-5.5 7-5.5s5.5 1.5 7 5.5"/>
+              </svg>
+              <input id="guests" name="guests" type="text" placeholder="2 взрослых">
+            </div>
           </div>
-          <form id="tour-search" class="search-form">
-            <label class="field"><span>Направление</span><select id="destination" name="destination"><option value="Любое направление">Куда угодно</option><option>Италия</option><option>Таиланд</option><option>Грузия</option><option>Япония</option></select></label>
-            <label class="field"><span>Когда</span><select id="travel-month" name="month"><option>Не выбрано</option><option>Январь — март</option><option>Апрель — июнь</option><option>Июль — сентябрь</option><option>Октябрь — декабрь</option></select></label>
-            <label class="field"><span>Путешественники</span><select id="travelers" name="travelers"><option>2 человека</option><option>1 человек</option><option>3 человека</option><option>4 человека</option><option>5 и более</option></select></label>
-            <button class="button button--primary button--full" type="submit">Подобрать путешествие <span aria-hidden="true">→</span></button>
-            <p class="form-note" id="search-result" role="status" aria-live="polite">Подбор бесплатный и ни к чему не обязывает.</p>
-          </form>
-        </aside>
-      </div>
-      <div class="hero__bottom container"><span>01 / 04</span><span class="hero__bottom-line"></span><span>ПУТЕШЕСТВУЙТЕ С ЛЮБОПЫТСТВОМ</span></div>
-    </section>
 
-    <section class="trust-strip" aria-label="Преимущества TravelGo">
-      <div class="container trust-strip__inner">
-        <div class="trust-item"><span class="trust-item__icon" aria-hidden="true">✈</span><span><strong>1 000+</strong><small>маршрутов по миру</small></span></div>
-        <div class="trust-item"><span class="trust-item__icon" aria-hidden="true">◇</span><span><strong>Безопасно</strong><small>проверенные партнёры</small></span></div>
-        <div class="trust-item"><span class="trust-item__icon" aria-hidden="true">◷</span><span><strong>24/7</strong><small>поддержка в поездке</small></span></div>
-        <div class="trust-item"><span class="trust-item__icon" aria-hidden="true">☆</span><span><strong>4.9 из 5</strong><small>оценка путешественников</small></span></div>
-      </div>
-    </section>
-
-    <section class="section services-section" id="services" aria-labelledby="services-title">
-      <div class="container">
-        <div class="section-heading">
-          <div><span class="eyebrow">ЧТО МЫ ДЕЛАЕМ</span><h2 id="services-title">Путешествие под <em>вас</em></h2></div>
-          <p>Берём на себя организацию, чтобы у вас осталось больше времени на впечатления.</p>
-        </div>
-        <div class="services-grid">
-          <article class="service-card">
-            <span class="service-card__number">01</span><span class="service-card__icon" aria-hidden="true">⌕</span>
-            <h3>Подбор туров</h3><p>Сравним варианты и найдём путешествие под ваши интересы и бюджет.</p><a href="#contacts" class="card-link">Подробнее <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="service-card service-card--featured">
-            <span class="service-card__number">02</span><span class="service-card__icon" aria-hidden="true">⌁</span>
-            <h3>Личные маршруты</h3><p>Создадим маршрут с необычными местами, локальными открытиями и вашим ритмом.</p><a href="#contacts" class="card-link">Подробнее <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="service-card">
-            <span class="service-card__number">03</span><span class="service-card__icon" aria-hidden="true">▱</span>
-            <h3>Отели и билеты</h3><p>Подберём удобные перелёты, уютное жильё и дополнительные услуги.</p><a href="#contacts" class="card-link">Подробнее <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="service-card">
-            <span class="service-card__number">04</span><span class="service-card__icon" aria-hidden="true">♡</span>
-            <h3>Поддержка 24/7</h3><p>Остаёмся на связи до поездки, во время отдыха и после возвращения.</p><a href="#contacts" class="card-link">Подробнее <span aria-hidden="true">↗</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section destinations-section" id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <div class="section-heading section-heading--align-end">
-          <div><span class="eyebrow">ВДОХНОВЕНИЕ ДЛЯ ПОЕЗДКИ</span><h2 id="projects-title">Популярные <em>направления</em></h2></div>
-          <a class="text-link" href="#contacts">Все направления <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="destinations-grid">
-          <article class="destination-card destination-card--large">
-            <a href="#contacts" class="destination-card__image-link" aria-label="Узнать о путешествии в Италию"><img src="images/amalfi.svg" alt="Итальянский городок на побережье Амальфи" loading="lazy"><span class="destination-card__tag">Любимый выбор</span><span class="destination-card__arrow" aria-hidden="true">↗</span></a>
-            <div class="destination-card__body"><div><span class="destination-card__country">ЕВРОПА · 7–10 ДНЕЙ</span><h3>Италия</h3><p>Море, маленькие города и вкус долгих вечеров.</p></div><strong>от 68 000 ₽</strong></div>
-          </article>
-          <article class="destination-card">
-            <a href="#contacts" class="destination-card__image-link" aria-label="Узнать о путешествии в Таиланд"><img src="images/thailand.svg" alt="Тропический остров и бирюзовое море в Таиланде" loading="lazy"><span class="destination-card__arrow" aria-hidden="true">↗</span></a>
-            <div class="destination-card__body"><div><span class="destination-card__country">АЗИЯ · 10–14 ДНЕЙ</span><h3>Таиланд</h3><p>Острова, зелёные джунгли и тёплое море.</p></div><strong>от 74 000 ₽</strong></div>
-          </article>
-          <article class="destination-card">
-            <a href="#contacts" class="destination-card__image-link" aria-label="Узнать о путешествии в Грузию"><img src="images/georgia.svg" alt="Горные вершины и деревня в Грузии" loading="lazy"><span class="destination-card__arrow" aria-hidden="true">↗</span></a>
-            <div class="destination-card__body"><div><span class="destination-card__country">КАВКАЗ · 5–8 ДНЕЙ</span><h3>Грузия</h3><p>Горные дороги, гостеприимство и гастрономия.</p></div><strong>от 42 000 ₽</strong></div>
-          </article>
-          <article class="destination-card">
-            <a href="#contacts" class="destination-card__image-link" aria-label="Узнать о путешествии в Японию"><img src="images/japan.svg" alt="Традиционный японский храм среди цветущей сакуры" loading="lazy"><span class="destination-card__arrow" aria-hidden="true">↗</span></a>
-            <div class="destination-card__body"><div><span class="destination-card__country">АЗИЯ · 8–12 ДНЕЙ</span><h3>Япония</h3><p>Традиции, современные города и тишина садов.</p></div><strong>от 112 000 ₽</strong></div>
-          </article>
-        </div>
-        <p class="section-footnote">* Стоимость указана ориентировочно и зависит от дат, состава группы и выбранного размещения.</p>
-      </div>
-    </section>
-
-    <section class="section approach-section" id="technologies" aria-labelledby="technologies-title">
-      <div class="container approach-layout">
-        <div class="approach-copy">
-          <span class="eyebrow">ТЕХНОЛОГИЧЕСКАЯ ОСНОВА САЙТА</span>
-          <h2 id="technologies-title">Технологии, которые делают сайт <em>удобным</em></h2>
-          <p class="approach-intro">TravelGo построен на стандартных веб-технологиях: они отвечают за понятную структуру, гибкую компоновку и интерактивность на разных устройствах.</p>
-          <a class="button button--primary" href="#contacts">Обсудить поездку <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="technology-grid">
-          <article class="technology-card technology-card--wide"><span class="technology-card__symbol" aria-hidden="true">5</span><div><h3>HTML5</h3><p>Семантическая разметка задаёт структуру страницы: шапку, навигацию, разделы, карточки и контактную форму.</p></div><span class="technology-card__index">01</span></article>
-          <article class="technology-card"><span class="technology-card__symbol" aria-hidden="true">▦</span><h3>CSS Grid</h3><p>Формирует сетки услуг, туристических направлений и карточек команды.</p><span class="technology-card__index">02</span></article>
-          <article class="technology-card"><span class="technology-card__symbol" aria-hidden="true">⇄</span><h3>Flexbox</h3><p>Выравнивает элементы Hero, шапки и контактного блока, меняя направление на мобильном экране.</p><span class="technology-card__index">03</span></article>
-          <article class="technology-card technology-card--wide technology-card--dark"><span class="technology-card__symbol" aria-hidden="true">JS</span><div><h3>JavaScript и Media Queries</h3><p>JavaScript переключает режимы просмотра и обрабатывает демонстрационные формы, а Media Queries автоматически перестраивают страницу при ширине 768 px.</p></div><span class="technology-card__index">04</span></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section team-section" id="team" aria-labelledby="team-title">
-      <div class="container">
-        <div class="section-heading">
-          <div><span class="eyebrow">ЛЮДИ ЗА ВАШИМИ ВПЕЧАТЛЕНИЯМИ</span><h2 id="team-title">Знакомьтесь, ваша <em>команда</em></h2></div>
-          <p>Мы любим открывать новое и знаем, как превратить идею поездки в продуманный план.</p>
-        </div>
-        <div class="team-grid">
-          <article class="team-card"><div class="team-card__photo"><img src="images/alex.svg" alt="Иллюстративный портрет Алексея" loading="lazy"><span class="team-card__social">↗</span></div><div class="team-card__meta"><div><h3>Алексей Волков</h3><p>Основатель · маршруты</p></div><span>01</span></div><p class="team-card__bio">Ищет места, которые не найти в обычном путеводителе.</p></article>
-          <article class="team-card"><div class="team-card__photo"><img src="images/maria.svg" alt="Иллюстративный портрет Марии" loading="lazy"><span class="team-card__social">↗</span></div><div class="team-card__meta"><div><h3>Мария Орлова</h3><p>Эксперт по направлениям</p></div><span>02</span></div><p class="team-card__bio">Помогает подобрать поездку под настроение и бюджет.</p></article>
-          <article class="team-card"><div class="team-card__photo"><img src="images/ivan.svg" alt="Иллюстративный портрет Ивана" loading="lazy"><span class="team-card__social">↗</span></div><div class="team-card__meta"><div><h3>Иван Смирнов</h3><p>Забота о путешественниках</p></div><span>03</span></div><p class="team-card__bio">Следит, чтобы организационные детали не отвлекали от отдыха.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact-section" id="contacts" aria-labelledby="contacts-title">
-      <div class="container contact-layout">
-        <div class="contact-copy">
-          <span class="eyebrow eyebrow--light">ДАВАЙТЕ СПЛАНИРУЕМ ВАШУ ПОЕЗДКУ</span>
-          <h2 id="contacts-title">Куда мечтаете <em>отправиться?</em></h2>
-          <p>Расскажите о своей идее — мы поможем сделать первый шаг к путешествию.</p>
-          <div class="contact-details">
-            <a href="tel:+78005550120"><span class="contact-details__icon" aria-hidden="true">☎</span><span><small>ПОЗВОНИТЕ НАМ</small><strong>8 800 555-01-20</strong></span></a>
-            <a href="mailto:hello@travelgo.example"><span class="contact-details__icon" aria-hidden="true">✉</span><span><small>НАПИШИТЕ НАМ</small><strong>hello@travelgo.example</strong></span></a>
-            <div><span class="contact-details__icon" aria-hidden="true">⌖</span><span><small>МЫ НАХОДИМСЯ</small><strong>Москва, ул. Путешествий, 12</strong></span></div>
-          </div>
-        </div>
-        <form class="contact-form" id="contact-form">
-          <div class="contact-form__top"><span>ВАША ИДЕЯ — НАШ СЛЕДУЮЩИЙ МАРШРУТ</span><span aria-hidden="true">✳</span></div>
-          <h3>Оставьте заявку</h3>
-          <label class="field field--light"><span>Как к вам обращаться?</span><input type="text" name="name" placeholder="Ваше имя" autocomplete="name" required minlength="2"></label>
-          <label class="field field--light"><span>Электронная почта</span><input type="email" name="email" placeholder="name@example.com" autocomplete="email" required></label>
-          <label class="field field--light"><span>Расскажите о путешествии</span><textarea name="message" rows="3" placeholder="Куда хотите поехать и что важно учесть?" required></textarea></label>
-          <button class="button button--accent button--full" type="submit">Отправить заявку <span aria-hidden="true">→</span></button>
-          <p class="contact-form__note" id="contact-result" role="status" aria-live="polite">Нажимая кнопку, вы соглашаетесь на обработку данных для ответа на заявку.</p>
+          <button class="btn btn--primary search-form__submit" type="submit">Найти туры</button>
         </form>
       </div>
     </section>
 
-    <section class="newsletter-section" aria-labelledby="newsletter-title">
-      <div class="container newsletter-layout">
-        <div><span class="eyebrow">ПИСЬМА ИЗ МИРА</span><h2 id="newsletter-title">Вдохновение для следующей поездки</h2><p>Редкие подборки маршрутов и идеи для путешествий — без лишних писем.</p></div>
-        <form class="newsletter-form" id="newsletter-form"><label class="sr-only" for="newsletter-email">Ваш e-mail</label><input id="newsletter-email" type="email" placeholder="Ваш e-mail" required><button type="submit" aria-label="Подписаться">→</button><p class="newsletter-result" id="newsletter-result" role="status" aria-live="polite"></p></form>
+    <section class="benefits" aria-label="Преимущества">
+      <div class="container benefits__list">
+        <div class="benefit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 12h18M12 3v18"/><circle cx="12" cy="12" r="9"/>
+          </svg>
+          <div><strong>Более 1000 туров</strong><span>по всему миру</span></div>
+        </div>
+        <div class="benefit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7l-8-4Z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+          <div><strong>Гарантия лучшей цены</strong><span>на все туры</span></div>
+        </div>
+        <div class="benefit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 13a8 8 0 0 1 16 0"/><path d="M4 13v4a2 2 0 0 0 2 2h1v-6H6a2 2 0 0 0-2 2ZM20 13v4a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2Z"/>
+          </svg>
+          <div><strong>Поддержка 24/7</strong><span>на всех этапах</span></div>
+        </div>
+        <div class="benefit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3Z"/>
+          </svg>
+          <div><strong>Реальные отзывы</strong><span>наших туристов</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section destinations" id="destinations">
+      <div class="container">
+        <div class="section__head">
+          <h2>Популярные направления</h2>
+          <a href="#" class="link-arrow">Смотреть все →</a>
+        </div>
+
+        <div class="destinations__grid">
+          <article class="card destination-card">
+            <div class="card__media">
+              <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=600&q=80" alt="Турция">
+            </div>
+            <div class="card__body">
+              <h3>Турция</h3>
+              <p>Пляжи, история, комфорт</p>
+              <div class="card__footer">
+                <span class="price">от 45 000 ₽</span>
+                <span class="card__arrow">→</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card destination-card">
+            <div class="card__media">
+              <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=600&q=80" alt="Италия">
+            </div>
+            <div class="card__body">
+              <h3>Италия</h3>
+              <p>Искусство, кухня, романтика</p>
+              <div class="card__footer">
+                <span class="price">от 65 000 ₽</span>
+                <span class="card__arrow">→</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card destination-card">
+            <div class="card__media">
+              <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=600&q=80" alt="Таиланд">
+            </div>
+            <div class="card__body">
+              <h3>Таиланд</h3>
+              <p>Экзотика, природа, отдых</p>
+              <div class="card__footer">
+                <span class="price">от 70 000 ₽</span>
+                <span class="card__arrow">→</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card destination-card">
+            <div class="card__media">
+              <img src="https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=600&q=80" alt="Грузия">
+            </div>
+            <div class="card__body">
+              <h3>Грузия</h3>
+              <p>Горы, вино, гостеприимство</p>
+              <div class="card__footer">
+                <span class="price">от 50 000 ₽</span>
+                <span class="card__arrow">→</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo">
+      <div class="container">
+        <div class="promo__inner">
+          <div class="promo__text">
+            <h2>Раннее бронирование на лето 2025</h2>
+            <p>Скидки до 30% на популярные направления</p>
+            <button class="btn btn--light" type="button">Узнать подробнее</button>
+          </div>
+          <div class="promo__media">
+            <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=800&q=80" alt="Санторини">
+            <span class="promo__badge">-30%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how" id="about">
+      <div class="container">
+        <h2>Как это работает</h2>
+        <div class="how__grid">
+          <div class="step">
+            <span class="step__num">1</span>
+            <div class="step__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+              </svg>
+            </div>
+            <h3>Выберите направление</h3>
+            <p>Используйте поиск или подборки</p>
+          </div>
+
+          <div class="step">
+            <span class="step__num">2</span>
+            <div class="step__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>
+              </svg>
+            </div>
+            <h3>Забронируйте тур</h3>
+            <p>Выберите даты и количество туристов</p>
+          </div>
+
+          <div class="step">
+            <span class="step__num">3</span>
+            <div class="step__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>
+              </svg>
+            </div>
+            <h3>Оплатите онлайн</h3>
+            <p>Удобным способом и без лишних шагов</p>
+          </div>
+
+          <div class="step">
+            <span class="step__num">4</span>
+            <div class="step__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16v16H4z"/><path d="m4 8 8 5 8-5"/>
+              </svg>
+            </div>
+            <h3>Получите документы</h3>
+            <p>Мы пришлём всё на e-mail</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews" id="blog">
+      <div class="container">
+        <div class="section__head">
+          <h2>Отзывы путешественников</h2>
+          <a href="#" class="link-arrow">Смотреть все →</a>
+        </div>
+
+        <div class="reviews__grid">
+          <article class="card review-card">
+            <div class="review-card__head">
+              <img class="avatar" src="https://i.pravatar.cc/80?img=1" alt="Анна П.">
+              <div>
+                <h3>Анна П.</h3>
+                <span>Москва</span>
+              </div>
+              <div class="stars" aria-label="5 из 5">★★★★★</div>
+            </div>
+            <p>«Незабываемый отдых в Турции! Всё было чётко организовано: трансфер, отель, экскурсии. Обязательно поедем ещё!»</p>
+            <time datetime="2025-04-12">12 апреля 2025</time>
+          </article>
+
+          <article class="card review-card">
+            <div class="review-card__head">
+              <img class="avatar" src="https://i.pravatar.cc/80?img=5" alt="Игорь С.">
+              <div>
+                <h3>Игорь С.</h3>
+                <span>Санкт-Петербург</span>
+              </div>
+              <div class="stars" aria-label="5 из 5">★★★★★</div>
+            </div>
+            <p>«Путешествие в Италию — это любовь. Прекрасная организация, отель в центре, удобный трансфер. Спасибо TravelGo!»</p>
+            <time datetime="2025-03-05">5 марта 2025</time>
+          </article>
+
+          <article class="card review-card">
+            <div class="review-card__head">
+              <img class="avatar" src="https://i.pravatar.cc/80?img=8" alt="Мария К.">
+              <div>
+                <h3>Мария К.</h3>
+                <span>Казань</span>
+              </div>
+              <div class="stars" aria-label="5 из 5">★★★★★</div>
+            </div>
+            <p>«Таиланд превзошёл все ожидания! Удобный сайт, быстрое бронирование, отличная цена. Рекомендую!»</p>
+            <time datetime="2025-02-28">28 февраля 2025</time>
+          </article>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer__main">
-      <a class="brand brand--footer" href="#top" aria-label="TravelGo — наверх"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3 25 15 37 20 25 25 20 37 15 25 3 20 15 15Z"/><circle cx="20" cy="20" r="4"/></svg></span><span class="brand__text"><strong>TravelGo</strong><small>ПУТЕШЕСТВУЙ СВОБОДНО</small></span></a>
-      <p class="footer__tagline">Мир становится ближе,<br>когда знаешь, куда идти.</p>
-      <div class="footer__links"><span>НАВИГАЦИЯ</span><a href="#services">Услуги</a><a href="#projects">Направления</a><a href="#team">Команда</a></div>
-      <div class="footer__links"><span>МЫ НА СВЯЗИ</span><a href="mailto:hello@travelgo.example">Почта</a><a href="tel:+78005550120">Телефон</a><a href="#contacts">Оставить заявку</a></div>
-      <div class="footer__social"><span>СЛЕДИТЕ ЗА НАМИ</span><div><a href="#contacts" aria-label="Telegram">tg</a><a href="#contacts" aria-label="ВКонтакте">vk</a><a href="#contacts" aria-label="Pinterest">p</a></div></div>
+  <footer class="footer" id="contacts">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#" class="logo" aria-label="TravelGo">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M4 21.5 36 6 25.5 34 18 23.5 4 21.5Z" fill="currentColor"/>
+            <path d="M18 23.5 36 6 22 26.5 18 23.5Z" fill="#fff" opacity=".35"/>
+          </svg>
+          <span>TravelGo</span>
+        </a>
+        <p>Путешествия, которые вдохновляют.</p>
+        <address>
+          <p>Москва, ул. Тверская, 15</p>
+          <p><a href="mailto:info@travelgo.ru">info@travelgo.ru</a></p>
+          <p><a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+        </address>
+      </div>
+
+      <div class="footer__col">
+        <h3>О компании</h3>
+        <a href="#">О нас</a>
+        <a href="#">Блог</a>
+        <a href="#">Вакансии</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+
+      <div class="footer__col">
+        <h3>Популярные направления</h3>
+        <a href="#">Турция</a>
+        <a href="#">Италия</a>
+        <a href="#">Таиланд</a>
+        <a href="#">Грузия</a>
+      </div>
+
+      <div class="footer__subscribe">
+        <h3>Подпишитесь на новости</h3>
+        <form class="subscribe-form" action="#" method="post">
+          <input type="email" name="email" placeholder="Ваш e-mail" aria-label="Email">
+          <button class="btn btn--primary" type="submit" aria-label="Подписаться">→</button>
+        </form>
+        <div class="socials" aria-label="Социальные сети">
+          <a href="#" aria-label="VK">VK</a>
+          <a href="#" aria-label="Telegram">TG</a>
+          <a href="#" aria-label="Instagram">IG</a>
+        </div>
+      </div>
     </div>
-    <div class="container footer__bottom"><span>© <span id="current-year">2026</span> TravelGo. Все права защищены.</span><a href="#top">Наверх ↑</a><span>Сделано с любопытством к миру</span></div>
+
+    <div class="container footer__bottom">
+      <span>© 2025 TravelGo. Все права защищены.</span>
+      <div>
+        <a href="#">Политика конфиденциальности</a>
+        <a href="#">Пользовательское соглашение</a>
+      </div>
+    </div>
   </footer>
 
-  <a class="help-fab" href="#contacts" aria-label="Связаться с нами"><span aria-hidden="true">✉</span><span>Есть вопрос?</span></a>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
 </body>
 </html>

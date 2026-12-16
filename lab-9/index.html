@@ -1,198 +1,583 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f5f1">
-  <meta name="description" content="MORO — демонстрационный интернет-магазин с интерактивным каталогом и корзиной.">
-  <title>MORO — вещи на каждый день</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HotelHub — Панель управления отелем</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <div class="announcement-bar">
-    <div class="container announcement-inner">
-      <span>Новая коллекция уже здесь</span>
-      <span class="announcement-divider" aria-hidden="true">·</span>
-      <span>Бесплатная доставка от 5 000 ₽</span>
+  <div class="app-shell">
+    <!-- ЛЕВАЯ НАВИГАЦИОННАЯ ПАНЕЛЬ (САЙДБАР) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <i class="fa-solid fa-hotel"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">HotelHub</span>
+          <span class="brand-sub">Система управления отелем</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Основная навигация">
+        <button class="nav-item active" data-nav="dashboard">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Панель управления</span>
+        </button>
+        <button class="nav-item" data-nav="bookings">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>Бронирования</span>
+          <span class="nav-badge" id="navBookingsBadge">8</span>
+        </button>
+        <button class="nav-item" data-nav="rooms">
+          <i class="fa-solid fa-door-open"></i>
+          <span>Номера</span>
+        </button>
+        <button class="nav-item" data-nav="guests">
+          <i class="fa-solid fa-user-group"></i>
+          <span>Гости</span>
+        </button>
+        <button class="nav-item" data-nav="rates">
+          <i class="fa-solid fa-tags"></i>
+          <span>Тарифы</span>
+        </button>
+        <button class="nav-item" data-nav="services">
+          <i class="fa-solid fa-bell-concierge"></i>
+          <span>Услуги</span>
+        </button>
+        <button class="nav-item" data-nav="finance">
+          <i class="fa-solid fa-wallet"></i>
+          <span>Финансы</span>
+        </button>
+        <button class="nav-item" data-nav="analytics">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Аналитика</span>
+        </button>
+        <button class="nav-item" data-nav="reviews">
+          <i class="fa-regular fa-star"></i>
+          <span>Отзывы</span>
+        </button>
+        <button class="nav-item" data-nav="settings">
+          <i class="fa-solid fa-gear"></i>
+          <span>Настройки</span>
+        </button>
+      </nav>
+
+      <div class="hotel-card">
+        <div class="hotel-card-img">
+          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80" alt="Grand Plaza Hotel" />
+        </div>
+        <div class="hotel-card-body">
+          <div class="hotel-card-name" id="sidebarHotelName">Grand Plaza Hotel</div>
+          <div class="hotel-card-rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-val" id="sidebarHotelRating">4.8</span>
+          </div>
+          <button class="btn-switch-hotel" id="btnSwitchHotel">
+            <i class="fa-solid fa-repeat"></i> Сменить отель
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ОСНОВНАЯ РАБОЧАЯ ОБЛАСТЬ -->
+    <div class="main-wrapper">
+      <!-- ВЕРХНИЙ ХЕДЕР (1, 3) -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="page-title-wrap">
+            <span class="section-num-badge" title="Элемент 1: Заголовок страницы">1</span>
+            <div>
+              <h1 id="pageTitle">Панель управления</h1>
+              <p id="pageSubtitle">Добро пожаловать, Иван! Вот обзор ключевых показателей вашего отеля.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="date-picker-pill" id="dateRangePill" title="Период отображения">
+            <i class="fa-regular fa-calendar"></i>
+            <span id="dateRangeText">13 – 19 октября 2026</span>
+            <button class="icon-btn-sm" id="btnToggleHelp" title="Показать/скрыть описание элементов">
+              <i class="fa-solid fa-circle-info"></i>
+            </button>
+          </div>
+
+          <button class="notification-btn" id="btnNotifications" title="Уведомления">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notif-badge" id="notifBadge">3</span>
+          </button>
+
+          <div class="user-profile" id="userProfileBtn">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Иван Петров" class="user-avatar" />
+            <div class="user-info">
+              <span class="user-name">Иван Петров</span>
+              <span class="user-role">Управляющий</span>
+            </div>
+            <i class="fa-solid fa-chevron-down user-caret"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- УВЕДОМЛЕНИЕ / СООБЩЕНИЕ ВАЛИДАЦИИ -->
+      <div id="globalAlert" class="global-alert hidden" role="alert"></div>
+
+      <!-- ОСНОВНОЙ КОНТЕНТ -->
+      <main class="dashboard-content" id="dashboardContent">
+        <!-- 4. КЛЮЧЕВЫЕ ПОКАЗАТЕЛИ (KPI) -->
+        <section class="kpi-grid" id="sectionKpi">
+          <div class="kpi-card kpi-purple" data-kpi="occupancy" tabindex="0">
+            <div class="kpi-top">
+              <div class="kpi-icon"><i class="fa-solid fa-bed"></i></div>
+              <span class="section-num-badge">4</span>
+            </div>
+            <div class="kpi-label">Загрузка отеля</div>
+            <div class="kpi-value" id="kpiOccupancy">74%</div>
+            <div class="kpi-trend positive" id="kpiOccupancyTrend">
+              <i class="fa-solid fa-arrow-trend-up"></i>
+              <span>+12% к прошлой неделе</span>
+            </div>
+          </div>
+
+          <div class="kpi-card kpi-green" data-kpi="revenue" tabindex="0">
+            <div class="kpi-top">
+              <div class="kpi-icon"><i class="fa-solid fa-ruble-sign"></i></div>
+            </div>
+            <div class="kpi-label">Выручка</div>
+            <div class="kpi-value" id="kpiRevenue">1 245 680 ₽</div>
+            <div class="kpi-trend positive" id="kpiRevenueTrend">
+              <i class="fa-solid fa-arrow-trend-up"></i>
+              <span>+8% к прошлой неделе</span>
+            </div>
+          </div>
+
+          <div class="kpi-card kpi-blue" data-kpi="checkins" tabindex="0">
+            <div class="kpi-top">
+              <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
+            </div>
+            <div class="kpi-label">Заезды сегодня</div>
+            <div class="kpi-value" id="kpiCheckins">86</div>
+            <div class="kpi-trend positive" id="kpiCheckinsTrend">
+              <i class="fa-solid fa-arrow-trend-up"></i>
+              <span>+15% к прошлой неделе</span>
+            </div>
+          </div>
+
+          <div class="kpi-card kpi-yellow" data-kpi="rating" tabindex="0">
+            <div class="kpi-top">
+              <div class="kpi-icon"><i class="fa-solid fa-star"></i></div>
+            </div>
+            <div class="kpi-label">Средний рейтинг</div>
+            <div class="kpi-value" id="kpiRating">4.8</div>
+            <div class="kpi-stars-row">
+              <span class="stars-gold">★★★★★</span>
+            </div>
+            <div class="kpi-sub" id="kpiReviews">124 отзыва</div>
+          </div>
+        </section>
+
+        <!-- СРЕДНИЙ БЛОК: ЗАНЯТОСТЬ НОМЕРОВ + ПОСЛЕДНИЕ БРОНИРОВАНИЯ -->
+        <section class="middle-grid">
+          <!-- 6. ЗАНЯТОСТЬ НОМЕРОВ (GANTT) -->
+          <div class="card occupancy-card" id="sectionOccupancy">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="section-num-badge">6</span>
+                <h2>Занятость номеров</h2>
+              </div>
+              <div class="month-switcher">
+                <button class="icon-btn-sm" id="btnPrevWeek" title="Предыдущая неделя"><i class="fa-solid fa-chevron-left"></i></button>
+                <span id="calendarMonthLabel">Октябрь 2026</span>
+                <button class="icon-btn-sm" id="btnNextWeek" title="Следующая неделя"><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+            </div>
+
+            <div class="occupancy-legend">
+              <span class="legend-item"><i class="dot dot-booked"></i> Забронировано</span>
+              <span class="legend-item"><i class="dot dot-free"></i> Свободно</span>
+              <span class="legend-item"><i class="dot dot-cleaning"></i> Уборка</span>
+            </div>
+
+            <div class="gantt-wrapper">
+              <div class="gantt-days-header" id="ganttDaysHeader">
+                <!-- Генерируется JS -->
+              </div>
+              <div class="gantt-rows" id="ganttRows">
+                <!-- Генерируется JS -->
+              </div>
+            </div>
+
+            <div class="gantt-hint">
+              <i class="fa-regular fa-hand-pointer"></i>
+              Нажмите на свободную ячейку, чтобы добавить бронирование, или на плашку гостя, чтобы изменить статус.
+            </div>
+          </div>
+
+          <!-- 7. ПОСЛЕДНИЕ БРОНИРОВАНИЯ -->
+          <div class="card bookings-card" id="sectionBookings">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="section-num-badge">7</span>
+                <h2>Последние бронирования</h2>
+              </div>
+              <button class="link-btn" id="btnAllBookings">Все бронирования <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+            <div class="recent-bookings-list" id="recentBookingsList">
+              <!-- Генерируется JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- БЛОК ГРАФИКОВ: ВЫРУЧКА, ИСТОЧНИКИ, МОБИЛЬНАЯ ВЕРСИЯ -->
+        <section class="charts-grid">
+          <!-- 5/8. ВЫРУЧКА -->
+          <div class="card revenue-card" id="sectionRevenue">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="section-num-badge">8</span>
+                <h2>Выручка</h2>
+              </div>
+              <select id="revenueModeSelect" class="select-control" aria-label="Режим графика выручки">
+                <option value="daily">По дням</option>
+                <option value="cumulative">Накопительно</option>
+              </select>
+            </div>
+
+            <div class="revenue-chart-container">
+              <div class="revenue-summary">
+                <div class="revenue-total" id="chartRevenueTotal">1 245 680 ₽</div>
+                <div class="revenue-sub">за выбранную неделю</div>
+              </div>
+              <div class="line-chart-wrap" id="lineChartWrap">
+                <!-- SVG график генерируется JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- 9. ИСТОЧНИКИ БРОНИРОВАНИЙ -->
+          <div class="card sources-card" id="sectionSources">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="section-num-badge">5/9</span>
+                <h2>Источники бронирований</h2>
+              </div>
+            </div>
+
+            <div class="sources-content">
+              <div class="donut-wrap">
+                <svg id="donutChart" viewBox="0 0 180 180" class="donut-svg" aria-label="Диаграмма источников бронирований"></svg>
+                <div class="donut-center">
+                  <div class="donut-center-val" id="donutCenterVal">1 245 680 ₽</div>
+                  <div class="donut-center-sub">Всего за неделю</div>
+                </div>
+              </div>
+              <div class="sources-legend" id="sourcesLegend">
+                <!-- Генерируется JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- 6/12. АДАПТИВНАЯ ВЕРСИЯ (МОБИЛЬНЫЙ ПРЕВЬЮ-ВИДЖЕТ) -->
+          <div class="card mobile-preview-card" id="sectionMobilePreview">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="section-num-badge">12</span>
+                <h2>Адаптивная версия</h2>
+              </div>
+              <span class="pill-tag">Mobile Preview</span>
+            </div>
+
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="phone-top">
+                  <span class="phone-brand"><i class="fa-solid fa-hotel"></i> HotelHub</span>
+                  <i class="fa-regular fa-bell"></i>
+                </div>
+                <div class="phone-date">
+                  <i class="fa-regular fa-calendar"></i> 13 – 19 октября 2026
+                </div>
+                <div class="phone-kpis">
+                  <div class="phone-kpi">
+                    <span class="pk-label">Загрузка</span>
+                    <strong id="mobileKpiOcc">74%</strong>
+                    <span class="pk-trend">+12%</span>
+                  </div>
+                  <div class="phone-kpi">
+                    <span class="pk-label">Выручка</span>
+                    <strong id="mobileKpiRev">1 245 680 ₽</strong>
+                    <span class="pk-trend">+8%</span>
+                  </div>
+                </div>
+                <div class="phone-section-title">
+                  <span>Бронирования</span>
+                  <span class="phone-link" id="mobileAddBookingBtn">+ Добавить</span>
+                </div>
+                <div class="phone-bookings" id="mobileBookingsPreview">
+                  <!-- Генерируется JS -->
+                </div>
+                <div class="phone-bottom-nav">
+                  <span class="active"><i class="fa-solid fa-house"></i> Главная</span>
+                  <span><i class="fa-regular fa-calendar"></i> Брони</span>
+                  <span><i class="fa-solid fa-bed"></i> Номера</span>
+                  <span><i class="fa-solid fa-user"></i> Гости</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- НИЖНИЙ БЛОК: СПИСОК ГОСТЕЙ + СТАТУСЫ НОМЕРОВ -->
+        <section class="bottom-grid">
+          <!-- 10. СПИСОК ГОСТЕЙ -->
+          <div class="card guests-card" id="sectionGuests">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="section-num-badge">10</span>
+                <h2>Список гостей (сейчас в отеле)</h2>
+              </div>
+              <div class="card-actions">
+                <input type="text" id="guestSearchInput" class="search-input" placeholder="Поиск гостя или номера..." />
+                <button class="link-btn" id="btnAllGuests">Все гости <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="guests-table">
+                <thead>
+                  <tr>
+                    <th>Гость</th>
+                    <th>Номер</th>
+                    <th>Категория</th>
+                    <th>Заезд</th>
+                    <th>Выезд</th>
+                    <th>Статус</th>
+                    <th>Действие</th>
+                  </tr>
+                </thead>
+                <tbody id="guestsTableBody">
+                  <!-- Генерируется JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 11. СТАТУСЫ НОМЕРОВ -->
+          <div class="card room-status-card" id="sectionRoomStatuses">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="section-num-badge">11</span>
+                <h2>Статусы номеров</h2>
+              </div>
+              <button class="link-btn" id="btnManageRooms">Все номера <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+            <div class="room-status-grid" id="roomStatusGrid">
+              <button class="status-tile tile-free active" data-status-filter="free">
+                <div class="tile-icon"><i class="fa-solid fa-bed"></i></div>
+                <div class="tile-info">
+                  <span class="tile-label">Свободен</span>
+                  <strong class="tile-count" id="countFree">24</strong>
+                </div>
+              </button>
+
+              <button class="status-tile tile-occupied" data-status-filter="occupied">
+                <div class="tile-icon"><i class="fa-solid fa-door-closed"></i></div>
+                <div class="tile-info">
+                  <span class="tile-label">Занят</span>
+                  <strong class="tile-count" id="countOccupied">8</strong>
+                </div>
+              </button>
+
+              <button class="status-tile tile-cleaning" data-status-filter="cleaning">
+                <div class="tile-icon"><i class="fa-solid fa-broom"></i></div>
+                <div class="tile-info">
+                  <span class="tile-label">Уборка</span>
+                  <strong class="tile-count" id="countCleaning">4</strong>
+                </div>
+              </button>
+
+              <button class="status-tile tile-repair" data-status-filter="repair">
+                <div class="tile-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                <div class="tile-info">
+                  <span class="tile-label">Ремонт</span>
+                  <strong class="tile-count" id="countRepair">2</strong>
+                </div>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ПРАВАЯ СПРАВОЧНАЯ ПАНЕЛЬ (ОПИСАНИЕ ЭЛЕМЕНТОВ И СОСТОЯНИЙ ИЗ МАКЕТА) -->
+    <aside class="info-sidebar" id="infoSidebar">
+      <div class="info-sidebar-header">
+        <h2>Описание элементов</h2>
+        <button class="icon-btn-sm" id="btnCloseHelp" title="Скрыть панель"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="info-scroll">
+        <div class="info-group">
+          <h3>Элементы интерфейса</h3>
+          <ol class="element-desc-list">
+            <li><strong>Заголовок страницы</strong><span>Приветствие и краткое описание раздела.</span></li>
+            <li><strong>Навигационное меню</strong><span>Переход между разделами: Панель, Бронирования, Номера, Гости, Тарифы, Услуги, Финансы, Аналитика, Отзывы, Настройки.</span></li>
+            <li><strong>Уведомления и профиль</strong><span>Показ уведомлений и данных администратора.</span></li>
+            <li><strong>Ключевые показатели</strong><span>Загрузка, выручка, заезды, средний рейтинг — обновляются динамически.</span></li>
+            <li><strong>Блок выручки</strong><span>График выручки с выбором режима отображения.</span></li>
+            <li><strong>Занятость номеров</strong><span>Календарная сетка бронирований по датам и номерам.</span></li>
+            <li><strong>Последние бронирования</strong><span>Список последних заявок со статусами и быстрыми действиями.</span></li>
+            <li><strong>График выручки</strong><span>Линейный график по дням недели.</span></li>
+            <li><strong>Источники бронирований</strong><span>Круговая диаграмма распределения каналов.</span></li>
+            <li><strong>Список гостей</strong><span>Таблица текущих постояльцев с поиском и выселением.</span></li>
+            <li><strong>Статусы номеров</strong><span>Сводка по фонду с фильтрацией по клику.</span></li>
+            <li><strong>Адаптивная версия</strong><span>Мобильное превью интерфейса.</span></li>
+            <li><strong>Дополнительные действия</strong><span>Добавление, изменение статусов и удаление записей.</span></li>
+          </ol>
+        </div>
+
+        <div class="info-group">
+          <h3>Состояния элементов</h3>
+          <div class="states-demo-grid">
+            <div class="state-box">
+              <span class="state-title">Обычный</span>
+              <div class="demo-row normal">
+                <input type="checkbox" disabled />
+                <span>🍎 Яблоки / Номер 101</span>
+                <span class="badge badge-blue">Стандарт</span>
+              </div>
+            </div>
+
+            <div class="state-box">
+              <span class="state-title">Выбранный / Подтвержден</span>
+              <div class="demo-row selected">
+                <input type="checkbox" checked disabled />
+                <span>🍎 Номер 101</span>
+                <span class="badge badge-green">Подтверждено</span>
+              </div>
+            </div>
+
+            <div class="state-box">
+              <span class="state-title">Пустой ввод (ошибка)</span>
+              <input type="text" class="demo-input error" placeholder="Введите имя гостя..." readonly />
+              <span class="error-hint">Введите название / имя гостя</span>
+            </div>
+
+            <div class="state-box">
+              <span class="state-title">Заполненное поле</span>
+              <input type="text" class="demo-input valid" value="Апельсины / Иванов А." readonly />
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: ДОБАВЛЕНИЕ / РЕДАКТИРОВАНИЕ БРОНИРОВАНИЯ -->
+  <div class="modal-backdrop hidden" id="bookingModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+      <div class="modal-header">
+        <h3 id="bookingModalTitle">Новое бронирование</h3>
+        <button class="icon-btn-sm" id="btnCloseBookingModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="bookingForm" class="modal-form" novalidate>
+        <input type="hidden" id="bookingEditId" />
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="inputGuestName">Имя гостя *</label>
+            <input type="text" id="inputGuestName" placeholder="Например: Иванов Алексей" autocomplete="off" />
+            <span class="field-error" id="errGuestName"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="inputRoomSelect">Номер *</label>
+            <select id="inputRoomSelect"></select>
+            <span class="field-error" id="errRoom"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="inputStartDay">Дата заезда *</label>
+            <select id="inputStartDay"></select>
+            <span class="field-error" id="errStartDay"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="inputEndDay">Дата выезда *</label>
+            <select id="inputEndDay"></select>
+            <span class="field-error" id="errEndDay"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="inputGuestsCount">Количество гостей *</label>
+            <input type="number" id="inputGuestsCount" min="1" max="6" value="2" />
+            <span class="field-error" id="errGuestsCount"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="inputSource">Источник *</label>
+            <select id="inputSource">
+              <option value="site">Официальный сайт</option>
+              <option value="booking">Booking.com</option>
+              <option value="ostrovok">Островок</option>
+              <option value="yandex">Яндекс.Путешествия</option>
+              <option value="other">Другие</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="inputAmount">Сумма бронирования (₽) *</label>
+            <input type="number" id="inputAmount" min="1000" max="500000" step="500" value="18500" />
+            <span class="field-error" id="errAmount"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="inputStatus">Статус *</label>
+            <select id="inputStatus">
+              <option value="confirmed">Подтверждено</option>
+              <option value="checkin">Заезд сегодня</option>
+              <option value="unpaid">Ожидает оплаты</option>
+              <option value="new">Новое</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btnCancelBooking">Отмена</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveBooking">Сохранить бронирование</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="MORO — на главную">
-        <span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="brand-name">moro<span>.</span></span>
-      </a>
-
-      <nav class="main-nav" aria-label="Основная навигация">
-        <a class="nav-link active" href="#catalog">Каталог</a>
-        <a class="nav-link" href="#benefits">О магазине</a>
-        <a class="nav-link" href="#delivery">Доставка</a>
-      </nav>
-
-      <div class="header-actions">
-        <span class="header-note">Простые вещи. Хороший выбор.</span>
-        <button class="header-cart-button" type="button" id="go-to-cart" aria-label="Перейти к корзине">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
-          <span>Корзина</span>
-          <span class="cart-count" id="header-cart-count">0</span>
-        </button>
+  <!-- МОДАЛЬНОЕ ОКНО: ВСЕ БРОНИРОВАНИЯ / УПРАВЛЕНИЕ НОМЕРАМИ / СМЕНА ОТЕЛЯ -->
+  <div class="modal-backdrop hidden" id="infoModalBackdrop">
+    <div class="modal modal-lg" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="infoModalTitle">Информация</h3>
+        <button class="icon-btn-sm" id="btnCloseInfoModal"><i class="fa-solid fa-xmark"></i></button>
       </div>
+      <div class="modal-body" id="infoModalBody"></div>
     </div>
-  </header>
+  </div>
 
-  <noscript><div class="container" style="padding:16px;background:#fff2e9;color:#8f493b">Для работы каталога и корзины включите JavaScript в браузере.</div></noscript>
+  <!-- КОНТЕЙНЕР ТОСТ-УВЕДОМЛЕНИЙ -->
+  <div class="toast-container" id="toastContainer"></div>
 
-  <main id="top">
-    <section class="hero container" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <span class="eyebrow"><span class="eyebrow-dot"></span> МАГАЗИН ПОВСЕДНЕВНЫХ ВЕЩЕЙ</span>
-        <h1 id="hero-title">Меньше лишнего.<br><em>Больше любимого.</em></h1>
-        <p>Подобрали вещи, которые делают каждый день немного удобнее, красивее и проще.</p>
-        <a class="primary-button hero-button" href="#catalog">Выбрать товары <span aria-hidden="true">↗</span></a>
-        <div class="hero-footnote"><span class="hero-stars" aria-hidden="true">★★★★★</span> Выбор покупателей · 4,9 из 5</div>
-      </div>
-      <div class="hero-art" aria-label="Подборка товаров магазина">
-        <div class="hero-art-glow"></div>
-        <div class="hero-art-card hero-art-card-back">
-          <img src="images/speaker.svg" alt="Компактная акустическая колонка">
-          <span>ЗВУК ВОКРУГ</span>
-        </div>
-        <div class="hero-art-card hero-art-card-front">
-          <img src="images/bag.svg" alt="Городской рюкзак">
-          <span>ГОРОДСКОЙ РИТМ</span>
-        </div>
-        <div class="hero-sticker"><strong>−15%</strong><span>на избранное<br>этой недели</span></div>
-        <div class="hero-art-caption">ПОДБОРКА № 08 <span>·</span> EVERYDAY EDIT</div>
-      </div>
-    </section>
-
-    <section class="benefit-strip container" id="benefits" aria-label="Преимущества магазина">
-      <div class="benefit-item"><span class="benefit-icon">✳</span><div><strong>Только нужное</strong><small>Проверенный ассортимент</small></div></div>
-      <div class="benefit-item"><span class="benefit-icon">↗</span><div><strong>Быстрая доставка</strong><small>Отправим за 1–2 дня</small></div></div>
-      <div class="benefit-item"><span class="benefit-icon">♡</span><div><strong>Забота о выборе</strong><small>Поможем с вопросами</small></div></div>
-    </section>
-
-    <div class="section-rule container"></div>
-
-    <section class="container shop-layout" id="catalog" aria-labelledby="catalog-title">
-      <div class="catalog-column">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">НАШ АССОРТИМЕНТ</span>
-            <h2 id="catalog-title">Найди своё</h2>
-          </div>
-          <span class="catalog-count" id="catalog-count">8 товаров</span>
-        </div>
-
-        <div class="catalog-toolbar">
-          <label class="search-box" for="search-input">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-            <input id="search-input" type="search" placeholder="Найти что-то конкретное..." autocomplete="off">
-            <kbd>Ctrl K</kbd>
-          </label>
-          <label class="sort-control" for="sort-select">
-            <span>Сортировка</span>
-            <select id="sort-select">
-              <option value="popular">Сначала популярные</option>
-              <option value="price-asc">Сначала дешевле</option>
-              <option value="price-desc">Сначала дороже</option>
-              <option value="name">По названию</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="category-filters" id="category-filters" role="group" aria-label="Фильтр по категориям">
-          <button class="filter-chip active" type="button" data-category="all" aria-pressed="true">Все товары <span>08</span></button>
-          <button class="filter-chip" type="button" data-category="Техника" aria-pressed="false">Техника</button>
-          <button class="filter-chip" type="button" data-category="Для дома" aria-pressed="false">Для дома</button>
-          <button class="filter-chip" type="button" data-category="Аксессуары" aria-pressed="false">Аксессуары</button>
-          <button class="filter-chip" type="button" data-category="Одежда" aria-pressed="false">Одежда</button>
-        </div>
-
-        <p class="results-message" id="results-message" aria-live="polite">Показываем все товары</p>
-        <div class="products-grid" id="product-grid" aria-live="polite"></div>
-        <div class="no-results" id="no-results" hidden>
-          <span class="no-results-icon">⌕</span>
-          <h3>Ничего не нашлось</h3>
-          <p>Попробуйте изменить запрос или выбрать другую категорию.</p>
-          <button class="text-button" type="button" id="reset-filters">Сбросить фильтры <span>↗</span></button>
-        </div>
-      </div>
-
-      <aside class="cart-panel" id="cart-panel" aria-labelledby="cart-title">
-        <div class="cart-panel-heading">
-          <div>
-            <span class="eyebrow">ВАШ ВЫБОР</span>
-            <h2 id="cart-title">Корзина <span id="cart-heading-count">(0)</span></h2>
-          </div>
-          <span class="cart-bag-icon" aria-hidden="true">↗</span>
-        </div>
-
-        <div class="cart-empty" id="cart-empty">
-          <div class="empty-bag" aria-hidden="true">
-            <svg viewBox="0 0 48 48"><path d="M11 17h26l2.5 24h-31L11 17Z"/><path d="M17 19v-5a7 7 0 0 1 14 0v5"/></svg>
-          </div>
-          <strong>Здесь пока пусто</strong>
-          <p>Добавьте что-нибудь из каталога — покупки появятся здесь.</p>
-          <a href="#catalog" class="text-button">Перейти к товарам <span>↓</span></a>
-        </div>
-
-        <div class="cart-content" id="cart-content" hidden>
-          <div class="cart-items" id="cart-items"></div>
-          <div class="shipping-progress" id="shipping-progress">
-            <div class="shipping-progress-top"><span>Доставка бесплатно от 5 000 ₽</span><strong id="shipping-progress-value">0%</strong></div>
-            <div class="progress-track"><span id="shipping-progress-bar"></span></div>
-            <p id="shipping-progress-text">Добавьте товары на 5 000 ₽ для бесплатной доставки</p>
-          </div>
-          <div class="cart-total-row"><span>Итого</span><strong id="cart-total">0 ₽</strong></div>
-          <button class="checkout-button" type="button" id="checkout-button">Перейти к оформлению <span>→</span></button>
-          <p class="checkout-note">Демонстрационный режим · заказ не отправляется</p>
-        </div>
-      </aside>
-    </section>
-
-    <section class="delivery-banner container" id="delivery">
-      <div class="delivery-mark">m<span>·</span></div>
-      <div><span class="eyebrow">БЕЗ ЛИШНИХ ХЛОПОТ</span><h2>Покупки должны радовать.<br><em>Доставку мы берём на себя.</em></h2></div>
-      <div class="delivery-detail"><strong>1–2 дня</strong><span>обычный срок отправки</span><a href="#footer">Подробнее о магазине ↗</a></div>
-    </section>
-  </main>
-
-  <footer class="site-footer" id="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand-block"><a class="brand footer-brand" href="#top"><span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-name">moro<span>.</span></span></a><p>Хорошие вещи для обычных дней.</p></div>
-      <div class="footer-column"><strong>Магазин</strong><a href="#catalog">Каталог</a><a href="#benefits">О нас</a><a href="#delivery">Доставка и оплата</a></div>
-      <div class="footer-column"><strong>Связаться</strong><a href="mailto:hello@moro.example">hello@moro.example</a><span>Ежедневно, 10:00–20:00</span></div>
-      <div class="footer-bottom"><span>© 2026 MORO. Учебный демонстрационный проект.</span><span>Сделано с вниманием к деталям <b>✳</b></span></div>
-    </div>
-  </footer>
-
-  <dialog class="product-dialog" id="product-dialog" aria-labelledby="detail-title">
-    <div class="dialog-shell">
-      <div class="dialog-visual">
-        <img id="detail-image" src="images/headphones.svg" alt="" class="dialog-image">
-      </div>
-      <div class="dialog-content">
-        <button class="dialog-close" id="detail-close" type="button" aria-label="Закрыть подробности">×</button>
-        <span class="eyebrow" id="detail-category">КАТЕГОРИЯ</span>
-        <h2 id="detail-title">Название товара</h2>
-        <div class="dialog-rating" id="detail-rating"></div>
-        <p class="dialog-description" id="detail-description"></p>
-        <div class="dialog-stock" id="detail-stock"></div>
-        <div class="dialog-price-row">
-          <strong id="detail-price"></strong>
-          <span id="detail-old-price" hidden></span>
-        </div>
-        <button class="add-button dialog-add-button" id="detail-add-button" type="button" data-action="add">
-          <span class="plus" aria-hidden="true">+</span> В корзину
-        </button>
-      </div>
-    </div>
-  </dialog>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="sr-only" id="status-announcer" aria-live="polite"></div>
+  <script src="js/script.js"></script>
 </body>
 </html>

@@ -1,499 +1,1336 @@
 'use strict';
 
-/* Практическая работа 9, вариант 15: мини-магазин с корзиной.
-   Каталог и корзина хранятся в массивах объектов. Все изменения интерфейса
-   выполняются динамически через DOM без перезагрузки страницы. */
+/* ==========================================================================
+   ПРАКТИЧЕСКАЯ РАБОТА 9. ИНТЕРАКТИВНОЕ ПРИЛОЖЕНИЕ HOTELHUB (DOM + JS)
+   ========================================================================== */
 
-const products = [
+const DAYS = [
+  { day: 13, label: '13 окт' },
+  { day: 14, label: '14 окт' },
+  { day: 15, label: '15 окт' },
+  { day: 16, label: '16 окт' },
+  { day: 17, label: '17 окт' },
+  { day: 18, label: '18 окт' },
+  { day: 19, label: '19 окт' }
+];
+
+const STATUS_META = {
+  confirmed: { label: 'Подтверждено', badge: 'badge-green', bar: 'bar-blue' },
+  checkin:   { label: 'Заезд сегодня', badge: 'badge-blue', bar: 'bar-green' },
+  unpaid:    { label: 'Ожидает оплаты', badge: 'badge-orange', bar: 'bar-orange' },
+  new:       { label: 'Новое', badge: 'badge-blue', bar: 'bar-green' }
+};
+
+const SOURCE_META = {
+  site:     { label: 'Официальный сайт', color: '#635bff', baseShare: 38 },
+  booking:  { label: 'Booking.com', color: '#3b82f6', baseShare: 26 },
+  ostrovok: { label: 'Островок', color: '#10b981', baseShare: 18 },
+  yandex:   { label: 'Яндекс.Путешествия', color: '#f59e0b', baseShare: 12 },
+  other:    { label: 'Другие', color: '#8b5cf6', baseShare: 6 }
+};
+
+const HOTELS_PRESETS = [
   {
-    id: 'p01', name: 'Наушники Studio One', category: 'Техника',
-    description: 'Комфортные беспроводные наушники для музыки, работы и прогулок.',
-    price: 5490, oldPrice: 6490, rating: 4.9, reviews: 128, stock: 12,
-    image: 'images/headphones.svg', tag: 'ХИТ ПРОДАЖ', popularity: 98
+    id: 'grand-plaza',
+    name: 'Grand Plaza Hotel',
+    rating: '4.8',
+    baseCheckins: 86,
+    dailyRevenue: [110000, 135000, 170000, 155000, 162300, 210000, 303380]
   },
   {
-    id: 'p02', name: 'Керамическая чашка', category: 'Для дома',
-    description: 'Минималистичная чашка ручной формы для утреннего кофе или чая.',
-    price: 890, oldPrice: null, rating: 4.8, reviews: 84, stock: 20,
-    image: 'images/mug.svg', tag: 'НОВИНКА', popularity: 91
-  },
-  {
-    id: 'p03', name: 'Рюкзак City Day', category: 'Аксессуары',
-    description: 'Лёгкий городской рюкзак с отделением для ноутбука и удобными карманами.',
-    price: 4290, oldPrice: 4990, rating: 4.9, reviews: 76, stock: 8,
-    image: 'images/bag.svg', tag: '−14%', popularity: 95
-  },
-  {
-    id: 'p04', name: 'Настольная лампа Form', category: 'Для дома',
-    description: 'Лаконичная лампа с мягким направленным светом для рабочего стола.',
-    price: 3190, oldPrice: null, rating: 4.7, reviews: 53, stock: 6,
-    image: 'images/lamp.svg', tag: 'ВЫБОР РЕДАКЦИИ', popularity: 82
-  },
-  {
-    id: 'p05', name: 'Кроссовки Everyday', category: 'Одежда',
-    description: 'Универсальная пара на каждый день с мягкой подошвой и текстильным верхом.',
-    price: 6990, oldPrice: 7990, rating: 4.8, reviews: 102, stock: 4,
-    image: 'images/sneaker.svg', tag: '−12%', popularity: 89
-  },
-  {
-    id: 'p06', name: 'Часы Minimal', category: 'Аксессуары',
-    description: 'Сдержанный дизайн, который легко сочетается с повседневным стилем.',
-    price: 8490, oldPrice: null, rating: 4.9, reviews: 64, stock: 7,
-    image: 'images/watch.svg', tag: 'ПОДАРОК', popularity: 86
-  },
-  {
-    id: 'p07', name: 'Колонка Pocket Sound', category: 'Техника',
-    description: 'Компактная портативная колонка с чистым звучанием и удобной формой.',
-    price: 3790, oldPrice: null, rating: 4.6, reviews: 47, stock: 11,
-    image: 'images/speaker.svg', tag: 'КОМПАКТНАЯ', popularity: 77
-  },
-  {
-    id: 'p08', name: 'Худи Soft Cotton', category: 'Одежда',
-    description: 'Мягкое хлопковое худи свободного кроя для комфортных повседневных образов.',
-    price: 4590, oldPrice: null, rating: 4.8, reviews: 91, stock: 9,
-    image: 'images/hoodie.svg', tag: 'БЕСТСЕЛЛЕР', popularity: 93
+    id: 'aurora-bay',
+    name: 'Aurora Bay Resort',
+    rating: '4.9',
+    baseCheckins: 64,
+    dailyRevenue: [95000, 120000, 140000, 148000, 176500, 230000, 265000]
   }
 ];
 
-const STORAGE_KEY = 'moro-demo-cart-v1';
-const FREE_DELIVERY_THRESHOLD = 5000;
-const moneyFormatter = new Intl.NumberFormat('ru-RU');
+/* Начальные данные, точно соответствующие макету */
+const initialRooms = [
+  // 5 номеров на сетке Ганта (101-105) + остальные 33 номера для точного баланса 24/8/4/2 = 38 номеров
+  { number: '101', category: 'Стандарт', status: 'occupied', onGantt: true },
+  { number: '102', category: 'Комфорт', status: 'occupied', onGantt: true },
+  { number: '103', category: 'Комфорт', status: 'occupied', onGantt: true },
+  { number: '104', category: 'Стандарт', status: 'cleaning', onGantt: true },
+  { number: '105', category: 'Люкс', status: 'occupied', onGantt: true },
+  // Остальные 33 номера: чтобы суммы были 24 свободных, 8 занятых, 4 уборка, 2 ремонт
+  // Уже занято 4 (101,102,103,105), уборка 1 (104). Добавляем: 4 occupied, 3 cleaning, 2 repair, 24 free = 33
+  ...['201', '202', '203', '204'].map(n => ({ number: n, category: 'Стандарт', status: 'occupied', onGantt: false })),
+  ...['205', '206', '207'].map(n => ({ number: n, category: 'Комфорт', status: 'cleaning', onGantt: false })),
+  ...['208', '209'].map(n => ({ number: n, category: 'Люкс', status: 'repair', onGantt: false })),
+  ...Array.from({ length: 24 }, (_, i) => ({
+    number: String(301 + i),
+    category: i % 3 === 0 ? 'Люкс' : 'Стандарт',
+    status: 'free',
+    onGantt: false
+  }))
+];
 
-const elements = {
-  productGrid: document.querySelector('#product-grid'),
-  catalogCount: document.querySelector('#catalog-count'),
-  resultsMessage: document.querySelector('#results-message'),
-  noResults: document.querySelector('#no-results'),
-  searchInput: document.querySelector('#search-input'),
-  sortSelect: document.querySelector('#sort-select'),
-  categoryFilters: document.querySelector('#category-filters'),
-  resetFilters: document.querySelector('#reset-filters'),
-  cartEmpty: document.querySelector('#cart-empty'),
-  cartContent: document.querySelector('#cart-content'),
-  cartItems: document.querySelector('#cart-items'),
-  cartHeadingCount: document.querySelector('#cart-heading-count'),
-  headerCartCount: document.querySelector('#header-cart-count'),
-  cartTotal: document.querySelector('#cart-total'),
-  shippingProgressValue: document.querySelector('#shipping-progress-value'),
-  shippingProgressBar: document.querySelector('#shipping-progress-bar'),
-  shippingProgressText: document.querySelector('#shipping-progress-text'),
-  checkoutButton: document.querySelector('#checkout-button'),
-  goToCart: document.querySelector('#go-to-cart'),
-  productDialog: document.querySelector('#product-dialog'),
-  detailClose: document.querySelector('#detail-close'),
-  detailImage: document.querySelector('#detail-image'),
-  detailCategory: document.querySelector('#detail-category'),
-  detailTitle: document.querySelector('#detail-title'),
-  detailRating: document.querySelector('#detail-rating'),
-  detailDescription: document.querySelector('#detail-description'),
-  detailStock: document.querySelector('#detail-stock'),
-  detailPrice: document.querySelector('#detail-price'),
-  detailOldPrice: document.querySelector('#detail-old-price'),
-  detailAddButton: document.querySelector('#detail-add-button'),
-  toast: document.querySelector('#toast'),
-  statusAnnouncer: document.querySelector('#status-announcer')
-};
+let bookingsData = [
+  {
+    id: 'b1',
+    roomNumber: '101',
+    guestName: 'Иванов Алексей',
+    category: 'Стандарт',
+    startDay: 13,
+    endDay: 15,
+    status: 'confirmed',
+    source: 'site',
+    amount: 24000,
+    guestsCount: 2,
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80'
+  },
+  {
+    id: 'b2',
+    roomNumber: '102',
+    guestName: 'Смирнов Сергей',
+    category: 'Комфорт',
+    startDay: 14,
+    endDay: 16,
+    status: 'checkin',
+    source: 'booking',
+    amount: 31000,
+    guestsCount: 2,
+    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80'
+  },
+  {
+    id: 'b3',
+    roomNumber: '103',
+    guestName: 'Кузнецов Михаил',
+    category: 'Комфорт',
+    startDay: 15,
+    endDay: 17,
+    status: 'unpaid',
+    source: 'ostrovok',
+    amount: 28500,
+    guestsCount: 1,
+    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80'
+  },
+  {
+    id: 'b4',
+    roomNumber: '104',
+    guestName: 'Петрова Елена',
+    category: 'Стандарт',
+    startDay: 16,
+    endDay: 18,
+    status: 'confirmed',
+    source: 'yandex',
+    amount: 22000,
+    guestsCount: 2,
+    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80'
+  },
+  {
+    id: 'b5',
+    roomNumber: '105',
+    guestName: 'Соколова Анна',
+    category: 'Люкс',
+    startDay: 17,
+    endDay: 19,
+    status: 'new',
+    source: 'site',
+    amount: 46000,
+    guestsCount: 2,
+    avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80'
+  },
+  // Дополнительные брони для 101 и 105 как на диаграмме Ганта
+  {
+    id: 'b6',
+    roomNumber: '101',
+    guestName: 'Смирнов С.',
+    category: 'Стандарт',
+    startDay: 16,
+    endDay: 18,
+    status: 'confirmed',
+    source: 'site',
+    amount: 21000,
+    guestsCount: 1,
+    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80'
+  },
+  {
+    id: 'b7',
+    roomNumber: '104',
+    guestName: 'Тех. обслуживание',
+    category: 'Стандарт',
+    startDay: 13,
+    endDay: 15,
+    status: 'unpaid',
+    source: 'other',
+    amount: 5000,
+    guestsCount: 0,
+    isTech: true,
+    avatar: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=200&q=80'
+  },
+  {
+    id: 'b8',
+    roomNumber: '105',
+    guestName: 'Кузнецов М.',
+    category: 'Люкс',
+    startDay: 16,
+    endDay: 18,
+    status: 'confirmed',
+    source: 'booking',
+    amount: 39000,
+    guestsCount: 2,
+    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80'
+  }
+];
 
+let guestsData = [
+  { id: 'g1', name: 'Иванов Алексей', room: '101', category: 'Стандарт', checkIn: '13 окт', checkOut: '15 окт', status: 'Заселен' },
+  { id: 'g2', name: 'Петрова Елена', room: '102', category: 'Комфорт', checkIn: '14 окт', checkOut: '16 окт', status: 'Заселен' },
+  { id: 'g3', name: 'Петров Дмитрий', room: '103', category: 'Комфорт', checkIn: '14 окт', checkOut: '16 окт', status: 'Заселен' },
+  { id: 'g4', name: 'Соколова Елена', room: '105', category: 'Люкс', checkIn: '15 окт', checkOut: '17 окт', status: 'Заселен' }
+];
+
+/* Состояние приложения */
 const state = {
-  category: 'all',
-  search: '',
-  sort: 'popular',
-  cart: loadCart()
+  hotelIndex: 0,
+  weekOffset: 0,
+  rooms: JSON.parse(JSON.stringify(initialRooms)),
+  bookings: JSON.parse(JSON.stringify(bookingsData)),
+  guests: JSON.parse(JSON.stringify(guestsData)),
+  selectedBookingId: null,
+  activeRoomStatusFilter: null,
+  revenueMode: 'daily',
+  guestSearch: '',
+  activeDonutSource: null,
+  activeNav: 'dashboard'
 };
 
-let toastTimer = null;
+/* DOM-элементы */
+const els = {
+  appShell: document.querySelector('.app-shell'),
+  navItems: document.querySelectorAll('.nav-item'),
+  navBookingsBadge: document.getElementById('navBookingsBadge'),
+  pageTitle: document.getElementById('pageTitle'),
+  pageSubtitle: document.getElementById('pageSubtitle'),
+  dateRangeText: document.getElementById('dateRangeText'),
+  calendarMonthLabel: document.getElementById('calendarMonthLabel'),
+  btnPrevWeek: document.getElementById('btnPrevWeek'),
+  btnNextWeek: document.getElementById('btnNextWeek'),
+  kpiOccupancy: document.getElementById('kpiOccupancy'),
+  kpiRevenue: document.getElementById('kpiRevenue'),
+  kpiCheckins: document.getElementById('kpiCheckins'),
+  kpiRating: document.getElementById('kpiRating'),
+  kpiReviews: document.getElementById('kpiReviews'),
+  ganttDaysHeader: document.getElementById('ganttDaysHeader'),
+  ganttRows: document.getElementById('ganttRows'),
+  recentBookingsList: document.getElementById('recentBookingsList'),
+  mobileBookingsPreview: document.getElementById('mobileBookingsPreview'),
+  chartRevenueTotal: document.getElementById('chartRevenueTotal'),
+  lineChartWrap: document.getElementById('lineChartWrap'),
+  revenueModeSelect: document.getElementById('revenueModeSelect'),
+  donutChart: document.getElementById('donutChart'),
+  donutCenterVal: document.getElementById('donutCenterVal'),
+  sourcesLegend: document.getElementById('sourcesLegend'),
+  guestsTableBody: document.getElementById('guestsTableBody'),
+  guestSearchInput: document.getElementById('guestSearchInput'),
+  countFree: document.getElementById('countFree'),
+  countOccupied: document.getElementById('countOccupied'),
+  countCleaning: document.getElementById('countCleaning'),
+  countRepair: document.getElementById('countRepair'),
+  roomStatusTiles: document.querySelectorAll('.status-tile'),
+  sidebarHotelName: document.getElementById('sidebarHotelName'),
+  sidebarHotelRating: document.getElementById('sidebarHotelRating'),
+  mobileKpiOcc: document.getElementById('mobileKpiOcc'),
+  mobileKpiRev: document.getElementById('mobileKpiRev'),
+  globalAlert: document.getElementById('globalAlert'),
+  toastContainer: document.getElementById('toastContainer'),
 
-function formatPrice(value) {
-  return `${moneyFormatter.format(value)} ₽`;
-}
+  // Модалка бронирования
+  bookingModalBackdrop: document.getElementById('bookingModalBackdrop'),
+  bookingModalTitle: document.getElementById('bookingModalTitle'),
+  bookingForm: document.getElementById('bookingForm'),
+  bookingEditId: document.getElementById('bookingEditId'),
+  inputGuestName: document.getElementById('inputGuestName'),
+  inputRoomSelect: document.getElementById('inputRoomSelect'),
+  inputStartDay: document.getElementById('inputStartDay'),
+  inputEndDay: document.getElementById('inputEndDay'),
+  inputGuestsCount: document.getElementById('inputGuestsCount'),
+  inputSource: document.getElementById('inputSource'),
+  inputAmount: document.getElementById('inputAmount'),
+  inputStatus: document.getElementById('inputStatus'),
+  btnCloseBookingModal: document.getElementById('btnCloseBookingModal'),
+  btnCancelBooking: document.getElementById('btnCancelBooking'),
 
-function getProduct(productId) {
-  return products.find((product) => product.id === productId) || null;
-}
+  // Инфо-модалка
+  infoModalBackdrop: document.getElementById('infoModalBackdrop'),
+  infoModalTitle: document.getElementById('infoModalTitle'),
+  infoModalBody: document.getElementById('infoModalBody'),
+  btnCloseInfoModal: document.getElementById('btnCloseInfoModal')
+};
 
-function loadCart() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    if (!Array.isArray(saved)) return [];
+/* ==========================================================================
+   ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ И РАСЧЁТЫ
+   ========================================================================== */
 
-    // Восстанавливаем только существующие товары и корректные положительные количества.
-    const restored = [];
-    saved.forEach((item) => {
-      const product = products.find((entry) => entry.id === item.productId);
-      const quantity = Number(item.quantity);
-      if (!product || !Number.isInteger(quantity) || quantity <= 0) return;
-      const safeQuantity = Math.min(quantity, product.stock);
-      const existing = restored.find((entry) => entry.productId === product.id);
-      if (existing) existing.quantity = Math.min(existing.quantity + safeQuantity, product.stock);
-      else restored.push({ productId: product.id, quantity: safeQuantity });
-    });
-    return restored;
-  } catch (error) {
-    console.warn('Не удалось восстановить корзину:', error);
-    return [];
-  }
-}
-
-function saveCart() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart));
-  } catch (error) {
-    // Работа магазина продолжается и без localStorage (например, в приватном режиме).
-    console.warn('Сохранение корзины недоступно:', error);
-  }
-}
-
-function announce(message) {
-  elements.statusAnnouncer.textContent = '';
-  window.requestAnimationFrame(() => { elements.statusAnnouncer.textContent = message; });
+function formatMoney(num) {
+  return Math.round(num).toLocaleString('ru-RU') + ' ₽';
 }
 
 function showToast(message, type = 'success') {
-  window.clearTimeout(toastTimer);
-  elements.toast.textContent = message;
-  elements.toast.classList.toggle('error', type === 'error');
-  elements.toast.classList.add('show');
-  toastTimer = window.setTimeout(() => elements.toast.classList.remove('show'), 2600);
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'}"></i><span>${message}</span>`;
+  els.toastContainer.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(8px)';
+    toast.style.transition = '0.25s';
+    setTimeout(() => toast.remove(), 260);
+  }, 3200);
 }
 
-function getVisibleProducts() {
-  const normalizedSearch = state.search.trim().toLocaleLowerCase('ru-RU');
-  let visible = products.filter((product) => {
-    const matchesCategory = state.category === 'all' || product.category === state.category;
-    const searchText = `${product.name} ${product.category} ${product.description}`.toLocaleLowerCase('ru-RU');
-    return matchesCategory && (!normalizedSearch || searchText.includes(normalizedSearch));
+function showGlobalAlert(message, type = 'error') {
+  els.globalAlert.textContent = message;
+  els.globalAlert.className = `global-alert ${type}`;
+  clearTimeout(showGlobalAlert._timer);
+  showGlobalAlert._timer = setTimeout(() => {
+    els.globalAlert.classList.add('hidden');
+  }, 4500);
+}
+
+function getCurrentHotel() {
+  return HOTELS_PRESETS[state.hotelIndex];
+}
+
+function getWeekDates() {
+  const baseYear = 2026;
+  const baseMonth = 9; // Октябрь (0-indexed)
+  const startDay = 13 + state.weekOffset * 7;
+  const startDate = new Date(baseYear, baseMonth, startDay);
+  const endDate = new Date(baseYear, baseMonth, startDay + 6);
+
+  const fmt = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' });
+  const monthFmt = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' });
+
+  const monthLabel = monthFmt.format(startDate);
+  const rangeLabel = `${startDate.getDate()} – ${endDate.getDate()} ${monthFmt.format(endDate)}`;
+
+  return {
+    startDay,
+    monthLabel: monthLabel.charAt(0).toUpperCase() + monthLabel.slice(1),
+    rangeLabel
+  };
+}
+
+function getFilteredBookingsForGantt() {
+  if (!state.activeRoomStatusFilter) return state.bookings;
+  const allowedRooms = new Set(
+    state.rooms
+      .filter(r => r.status === state.activeRoomStatusFilter)
+      .map(r => r.number)
+  );
+  return state.bookings.filter(b => allowedRooms.has(b.roomNumber));
+}
+
+/* ==========================================================================
+   ОТРИСОВКА KPI И СЧЁТЧИКОВ
+   ========================================================================== */
+
+function renderKpisAndCounters() {
+  const hotel = getCurrentHotel();
+
+  // Подсчёт статусов номеров
+  const counts = state.rooms.reduce(
+    (acc, room) => {
+      acc[room.status] = (acc[room.status] || 0) + 1;
+      return acc;
+    },
+    { free: 0, occupied: 0, cleaning: 0, repair: 0 }
+  );
+
+  els.countFree.textContent = counts.free;
+  els.countOccupied.textContent = counts.occupied;
+  els.countCleaning.textContent = counts.cleaning;
+  els.countRepair.textContent = counts.repair;
+
+  // Загрузка отеля = (occupied + cleaning) / total
+  const totalRooms = state.rooms.length;
+  const occupancyPct = Math.round(((counts.occupied + counts.cleaning) / totalRooms) * 100);
+
+  // Выручка = базовая выручка недели + сумма добавленных/изменённых бронирований
+  const baseRevenue = hotel.dailyRevenue.reduce((a, b) => a + b, 0);
+  const customDelta = state.bookings
+    .filter(b => b.id.startsWith('custom-'))
+    .reduce((sum, b) => sum + Number(b.amount), 0);
+  const totalRevenue = Math.max(0, baseRevenue + customDelta);
+
+  // Заезды
+  const customBookingsCount = state.bookings.filter(b => b.id.startsWith('custom-')).length;
+  const checkinsTotal = hotel.baseCheckins + customBookingsCount;
+
+  // Обновление DOM
+  els.kpiOccupancy.textContent = `${occupancyPct}%`;
+  els.mobileKpiOcc.textContent = `${occupancyPct}%`;
+
+  els.kpiRevenue.textContent = formatMoney(totalRevenue);
+  els.mobileKpiRev.textContent = formatMoney(totalRevenue);
+  els.chartRevenueTotal.textContent = formatMoney(totalRevenue);
+  els.donutCenterVal.textContent = formatMoney(totalRevenue);
+
+  els.kpiCheckins.textContent = checkinsTotal;
+  els.kpiRating.textContent = hotel.rating;
+  els.sidebarHotelName.textContent = hotel.name;
+  els.sidebarHotelRating.textContent = hotel.rating;
+
+  els.navBookingsBadge.textContent = state.bookings.length;
+
+  return { totalRevenue, occupancyPct, counts };
+}
+
+/* ==========================================================================
+   ОТРИСОВКА СЕТКИ ЗАНЯТОСТИ (GANTT)
+   ========================================================================== */
+
+function renderGantt() {
+  const { startDay, monthLabel, rangeLabel } = getWeekDates();
+  els.calendarMonthLabel.textContent = monthLabel;
+  els.dateRangeText.textContent = rangeLabel;
+
+  // Заголовок дней
+  els.ganttDaysHeader.innerHTML = `<div class="gantt-day-cell" style="border-left:none;">Номер</div>`;
+  DAYS.forEach((d, idx) => {
+    const actualDay = startDay + idx;
+    els.ganttDaysHeader.insertAdjacentHTML(
+      'beforeend',
+      `<div class="gantt-day-cell">${actualDay} окт</div>`
+    );
   });
 
-  switch (state.sort) {
-    case 'price-asc':
-      visible.sort((a, b) => a.price - b.price);
-      break;
-    case 'price-desc':
-      visible.sort((a, b) => b.price - a.price);
-      break;
-    case 'name':
-      visible.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
-      break;
-    default:
-      visible.sort((a, b) => b.popularity - a.popularity);
-  }
-  return visible;
+  // Строки номеров (101–105 на Ганте + при желании все остальные, но по макету 101-105)
+  const ganttRooms = state.rooms.filter(r => r.onGantt);
+  els.ganttRows.innerHTML = '';
+
+  ganttRooms.forEach(room => {
+    const row = document.createElement('div');
+    row.className = 'gantt-row';
+
+    const label = document.createElement('div');
+    label.className = 'gantt-room-label';
+    label.textContent = room.number;
+    row.appendChild(label);
+
+    // Находим бронирования для этого номера в текущем диапазоне
+    const roomBookings = state.bookings.filter(b => b.roomNumber === room.number);
+
+    // Проверяем, перекрывает ли бронь каждый день из 7
+    const slots = [];
+    for (let i = 0; i < 7; i++) {
+      const dayNum = startDay + i;
+      const booking = roomBookings.find(b => dayNum >= b.startDay && dayNum < b.endDay);
+      slots.push({ dayNum, booking });
+    }
+
+    // Отрисовываем ячейки с учётом объединения плашек (упрощённо: плашка на каждый день или span)
+    const renderedBookings = new Set();
+    for (let i = 0; i < 7; i++) {
+      const dayNum = startDay + i;
+      const slotData = slots[i];
+      const slot = document.createElement('div');
+      slot.className = 'gantt-slot';
+
+      if (room.status === 'cleaning') slot.classList.add('room-cleaning');
+      if (room.status === 'repair') slot.classList.add('room-repair');
+
+      if (slotData.booking) {
+        const b = slotData.booking;
+        if (!renderedBookings.has(b.id)) {
+          renderedBookings.add(b.id);
+          const duration = Math.min(7 - i, b.endDay - dayNum);
+          // Если бронь начинается раньше начала недели, рисуем с первого слота
+          const span = Math.max(1, duration);
+
+          const bar = document.createElement('div');
+          const meta = STATUS_META[b.status] || STATUS_META.confirmed;
+          bar.className = `gantt-bar ${b.isTech ? 'bar-grey' : meta.bar}`;
+          if (state.selectedBookingId === b.id) bar.classList.add('selected');
+          bar.style.width = `calc(${span * 100}% + ${(span - 1) * 1}px)`;
+          bar.style.zIndex = '3';
+          bar.textContent = b.guestName;
+          bar.title = `${b.guestName} (${b.roomNumber}) • ${b.startDay}–${b.endDay} окт • ${meta.label}`;
+
+          bar.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectBooking(b.id);
+          });
+
+          slot.appendChild(bar);
+
+          // Пропускаем следующие ячейки, перекрытые этой плашкой
+          for (let k = 1; k < span; k++) {
+            i++;
+          }
+        }
+      } else {
+        slot.addEventListener('click', () => {
+          openBookingModal(null, {
+            roomNumber: room.number,
+            startDay: dayNum,
+            endDay: Math.min(dayNum + 2, startDay + 7)
+          });
+        });
+      }
+
+      row.appendChild(slot);
+    }
+
+    els.ganttRows.appendChild(row);
+  });
 }
 
-function createProductCard(product) {
-  const article = document.createElement('article');
-  article.className = 'product-card';
-  article.dataset.productId = product.id;
-  article.innerHTML = `
-    <div class="product-visual">
-      <img src="${product.image}" alt="${product.name}" loading="lazy">
-      <span class="product-tag ${product.oldPrice ? 'sale' : ''}">${product.tag}</span>
+/* ==========================================================================
+   ОТРИСОВКА ПОСЛЕДНИХ БРОНИРОВАНИЙ + МОБИЛЬНОГО ПРЕВЬЮ
+   ========================================================================== */
+
+function renderRecentBookings() {
+  els.recentBookingsList.innerHTML = '';
+
+  state.bookings.slice(0, 6).forEach(b => {
+    const meta = STATUS_META[b.status] || STATUS_META.confirmed;
+    const item = document.createElement('div');
+    item.className = `booking-item ${state.selectedBookingId === b.id ? 'selected' : ''}`;
+
+    item.innerHTML = `
+      <img src="${b.avatar}" alt="${b.guestName}" class="booking-thumb" />
+      <div>
+        <div class="booking-room">Номер ${b.roomNumber}</div>
+        <div class="booking-guest">${b.guestName}</div>
+        <div class="booking-dates">${b.startDay}–${b.endDay} окт • ${formatMoney(b.amount)}</div>
+      </div>
+      <div class="booking-right">
+        <span class="badge ${meta.badge}">${meta.label}</span>
+        <div class="booking-mini-actions">
+          <button class="mini-action-btn" title="Редактировать" data-edit="${b.id}">
+            <i class="fa-solid fa-pen"></i>
+          </button>
+          <button class="mini-action-btn" title="Следующий статус" data-cycle="${b.id}">
+            <i class="fa-solid fa-rotate"></i>
+          </button>
+          <button class="mini-action-btn delete" title="Удалить" data-delete="${b.id}">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      </div>
+    `;
+
+    item.addEventListener('click', (e) => {
+      const editId = e.target.closest('[data-edit]')?.dataset.edit;
+      const deleteId = e.target.closest('[data-delete]')?.dataset.delete;
+      const cycleId = e.target.closest('[data-cycle]')?.dataset.cycle;
+
+      if (editId) {
+        e.stopPropagation();
+        openBookingModal(editId);
+      } else if (deleteId) {
+        e.stopPropagation();
+        deleteBooking(deleteId);
+      } else if (cycleId) {
+        e.stopPropagation();
+        cycleBookingStatus(cycleId);
+      } else {
+        selectBooking(b.id);
+      }
+    });
+
+    els.recentBookingsList.appendChild(item);
+  });
+
+  // Мобильное превью (топ-3)
+  els.mobileBookingsPreview.innerHTML = '';
+  state.bookings.slice(0, 3).forEach(b => {
+    const div = document.createElement('div');
+    div.className = 'phone-booking-item';
+    div.innerHTML = `
+      <img src="${b.avatar}" alt="${b.guestName}" />
+      <div>
+        <strong>${b.guestName}</strong>
+        <span>Номер ${b.roomNumber} • ${b.startDay}–${b.endDay} окт</span>
+      </div>
+    `;
+    els.mobileBookingsPreview.appendChild(div);
+  });
+}
+
+function selectBooking(id) {
+  state.selectedBookingId = state.selectedBookingId === id ? null : id;
+  renderGantt();
+  renderRecentBookings();
+}
+
+function cycleBookingStatus(id) {
+  const order = ['new', 'unpaid', 'confirmed', 'checkin'];
+  const booking = state.bookings.find(b => b.id === id);
+  if (!booking) return;
+
+  const nextIdx = (order.indexOf(booking.status) + 1) % order.length;
+  booking.status = order[nextIdx];
+  const label = STATUS_META[booking.status].label;
+
+  renderAll();
+  showToast(`Статус брони «${booking.guestName}» изменён на «${label}»`);
+}
+
+function deleteBooking(id) {
+  const index = state.bookings.findIndex(b => b.id === id);
+  if (index === -1) return;
+
+  const removed = state.bookings.splice(index, 1)[0];
+  if (state.selectedBookingId === id) state.selectedBookingId = null;
+
+  renderAll();
+  showToast(`Бронирование «${removed.guestName}» удалено`, 'success');
+}
+
+/* ==========================================================================
+   ГРАФИК ВЫРУЧКИ (SVG LINE CHART)
+   ========================================================================== */
+
+function renderRevenueChart(totalRevenue) {
+  const hotel = getCurrentHotel();
+  const { startDay } = getWeekDates();
+
+  // Масштабируем дневную выручку пропорционально, если добавлены новые брони
+  const baseSum = hotel.dailyRevenue.reduce((a, b) => a + b, 0);
+  const ratio = totalRevenue / baseSum;
+
+  let values = hotel.dailyRevenue.map(v => Math.round(v * ratio));
+
+  if (state.revenueMode === 'cumulative') {
+    let acc = 0;
+    values = values.map(v => (acc += v));
+  }
+
+  const width = 420;
+  const height = 155;
+  const padX = 32;
+  const padY = 26;
+  const maxVal = Math.max(...values) * 1.12;
+  const minVal = state.revenueMode === 'cumulative' ? 0 : Math.min(...values) * 0.75;
+
+  const points = values.map((val, idx) => {
+    const x = padX + (idx * (width - padX * 2)) / (values.length - 1);
+    const y = height - padY - ((val - minVal) / (maxVal - minVal || 1)) * (height - padY * 2);
+    return { x, y, val, day: startDay + idx, idx };
+  });
+
+  const polylinePts = points.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const areaPts = `${padX},${height - padY} ${polylinePts} ${width - padX},${height - padY}`;
+
+  // Выделенная точка (17 окт / индекс 4)
+  const highlightIdx = 4;
+  const hl = points[highlightIdx];
+
+  let svgHtml = `
+    <svg class="line-chart-svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#635bff" stop-opacity="0.28"/>
+          <stop offset="100%" stop-color="#635bff" stop-opacity="0.0"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Горизонтальные линии сетки -->
+      <line x1="${padX}" y1="${padY}" x2="${width - padX}" y2="${padY}" stroke="#e7eaf4" stroke-dasharray="3 3"/>
+      <line x1="${padX}" y1="${(height) / 2}" x2="${width - padX}" y2="${(height) / 2}" stroke="#e7eaf4" stroke-dasharray="3 3"/>
+      <line x1="${padX}" y1="${height - padY}" x2="${width - padX}" y2="${height - padY}" stroke="#d9dff0"/>
+
+      <!-- Заливка под графиком -->
+      <polygon points="${areaPts}" fill="url(#areaGrad)"/>
+
+      <!-- Линия -->
+      <polyline points="${polylinePts}" fill="none" stroke="#635bff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  `;
+
+  // Точки и подписи дат
+  points.forEach(p => {
+    const isHl = p.idx === highlightIdx;
+    svgHtml += `
+      <circle class="chart-point" cx="${p.x}" cy="${p.y}" r="${isHl ? 5 : 3.5}"
+        fill="${isHl ? '#635bff' : '#fff'}" stroke="#635bff" stroke-width="2.5"
+        data-idx="${p.idx}">
+        <title>${p.day} окт: ${formatMoney(p.val)}</title>
+      </circle>
+      <text x="${p.x}" y="${height - 8}" text-anchor="middle" font-size="10" fill="#7b819b">${p.day} окт</text>
+    `;
+  });
+
+  // Всплывающая подпись над 17 окт (как в макете)
+  if (hl) {
+    const tipX = Math.min(Math.max(hl.x - 38, 6), width - 86);
+    const tipY = Math.max(hl.y - 30, 4);
+    svgHtml += `
+      <rect class="chart-tooltip-box" x="${tipX}" y="${tipY}" width="78" height="19" rx="5"/>
+      <text class="chart-tooltip-text" x="${tipX + 39}" y="${tipY + 13}" text-anchor="middle">${formatMoney(hl.val)}</text>
+    `;
+  }
+
+  svgHtml += `</svg>`;
+  els.lineChartWrap.innerHTML = svgHtml;
+
+  // Интерактивность клика по точке
+  els.lineChartWrap.querySelectorAll('.chart-point').forEach(circle => {
+    circle.addEventListener('click', () => {
+      const idx = Number(circle.dataset.idx);
+      const p = points[idx];
+      showToast(`${p.day} октября: выручка ${formatMoney(p.val)}`);
+    });
+  });
+}
+
+/* ==========================================================================
+   КРУГОВАЯ ДИАГРАММА ИСТОЧНИКОВ (DONUT SVG)
+   ========================================================================== */
+
+function renderSourcesDonut(totalRevenue) {
+  const sources = Object.entries(SOURCE_META);
+  const totalBase = sources.reduce((s, [, v]) => s + v.baseShare, 0);
+
+  const radius = 64;
+  const circumference = 2 * Math.PI * radius;
+  let offset = 0;
+
+  els.donutChart.innerHTML = '';
+  els.sourcesLegend.innerHTML = '';
+
+  sources.forEach(([key, meta]) => {
+    const pct = Math.round((meta.baseShare / totalBase) * 100);
+    const dash = (meta.baseShare / totalBase) * circumference;
+
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', '90');
+    circle.setAttribute('cy', '90');
+    circle.setAttribute('r', String(radius));
+    circle.setAttribute('class', `donut-segment ${state.activeDonutSource === key ? 'active' : ''}`);
+    circle.setAttribute('stroke', meta.color);
+    circle.setAttribute('stroke-dasharray', `${dash} ${circumference - dash}`);
+    circle.setAttribute('stroke-dashoffset', String(-offset));
+
+    circle.addEventListener('click', () => {
+      state.activeDonutSource = state.activeDonutSource === key ? null : key;
+      const amount = Math.round((totalRevenue * meta.baseShare) / totalBase);
+      if (state.activeDonutSource) {
+        showToast(`Источник «${meta.label}»: ${pct}% (${formatMoney(amount)})`);
+      }
+      renderSourcesDonut(totalRevenue);
+    });
+
+    els.donutChart.appendChild(circle);
+    offset += dash;
+
+    const row = document.createElement('div');
+    row.className = 'source-row';
+    row.innerHTML = `
+      <span class="source-name">
+        <i class="source-dot" style="background:${meta.color}"></i>
+        ${meta.label}
+      </span>
+      <span class="source-pct">${pct}%</span>
+    `;
+    row.addEventListener('click', () => {
+      state.activeDonutSource = state.activeDonutSource === key ? null : key;
+      renderSourcesDonut(totalRevenue);
+    });
+    els.sourcesLegend.appendChild(row);
+  });
+}
+
+/* ==========================================================================
+   СПИСОК ГОСТЕЙ
+   ========================================================================== */
+
+function renderGuestsTable() {
+  const query = state.guestSearch.trim().toLowerCase();
+  const filtered = state.guests.filter(g =>
+    !query ||
+    g.name.toLowerCase().includes(query) ||
+    g.room.toLowerCase().includes(query) ||
+    g.category.toLowerCase().includes(query)
+  );
+
+  els.guestsTableBody.innerHTML = '';
+
+  if (filtered.length === 0) {
+    els.guestsTableBody.innerHTML = `
+      <tr>
+        <td colspan="7" style="text-align:center; color:#7b819b; padding:18px;">
+          Гости по запросу не найдены
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  filtered.forEach(g => {
+    const tr = document.createElement('tr');
+    const initials = g.name.split(' ').map(w => w[0]).join('').slice(0, 2);
+
+    tr.innerHTML = `
+      <td>
+        <div class="guest-cell">
+          <span class="guest-avatar">${initials}</span>
+          <span>${g.name}</span>
+        </div>
+      </td>
+      <td>${g.room}</td>
+      <td>${g.category}</td>
+      <td>${g.checkIn}</td>
+      <td>${g.checkOut}</td>
+      <td><span class="badge badge-green">${g.status}</span></td>
+      <td>
+        <button class="checkout-btn" data-guest-id="${g.id}">Выселить</button>
+      </td>
+    `;
+    els.guestsTableBody.appendChild(tr);
+  });
+
+  els.guestsTableBody.querySelectorAll('.checkout-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.guestId;
+      checkoutGuest(id);
+    });
+  });
+}
+
+function checkoutGuest(id) {
+  const idx = state.guests.findIndex(g => g.id === id);
+  if (idx === -1) return;
+
+  const guest = state.guests.splice(idx, 1)[0];
+  // Меняем статус номера на "Уборка"
+  const room = state.rooms.find(r => r.number === guest.room);
+  if (room) room.status = 'cleaning';
+
+  renderAll();
+  showToast(`Гость ${guest.name} выселен. Номер ${guest.room} переведён в статус «Уборка»`);
+}
+
+/* ==========================================================================
+   ФИЛЬТРАЦИЯ ПО СТАТУСАМ НОМЕРОВ
+   ========================================================================== */
+
+function renderRoomStatusFilterState() {
+  els.roomStatusTiles.forEach(tile => {
+    const status = tile.dataset.statusFilter;
+    tile.classList.toggle('active', state.activeRoomStatusFilter === status);
+  });
+}
+
+/* ==========================================================================
+   МОДАЛЬНОЕ ОКНО БРОНИРОВАНИЯ И ВАЛИДАЦИЯ
+   ========================================================================== */
+
+function populateBookingFormSelects() {
+  // Номера
+  els.inputRoomSelect.innerHTML = state.rooms
+    .map(r => `<option value="${r.number}">№ ${r.number} (${r.category})</option>`)
+    .join('');
+
+  // Дни недели
+  const { startDay } = getWeekDates();
+  const options = DAYS.map((d, idx) => {
+    const dayNum = startDay + idx;
+    return `<option value="${dayNum}">${dayNum} октября</option>`;
+  }).join('');
+
+  els.inputStartDay.innerHTML = options;
+  els.inputEndDay.innerHTML = options;
+}
+
+function clearFormErrors() {
+  els.bookingForm.querySelectorAll('.field-error').forEach(el => (el.textContent = ''));
+  els.bookingForm.querySelectorAll('input, select').forEach(el => {
+    el.classList.remove('invalid', 'valid');
+  });
+}
+
+function openBookingModal(editId = null, preset = null) {
+  populateBookingFormSelects();
+  clearFormErrors();
+
+  if (editId) {
+    const b = state.bookings.find(item => item.id === editId);
+    if (!b) return;
+
+    els.bookingModalTitle.textContent = 'Редактировать бронирование';
+    els.bookingEditId.value = b.id;
+    els.inputGuestName.value = b.guestName;
+    els.inputRoomSelect.value = b.roomNumber;
+    els.inputStartDay.value = String(b.startDay);
+    els.inputEndDay.value = String(b.endDay);
+    els.inputGuestsCount.value = b.guestsCount;
+    els.inputSource.value = b.source;
+    els.inputAmount.value = b.amount;
+    els.inputStatus.value = b.status;
+  } else {
+    els.bookingModalTitle.textContent = 'Новое бронирование';
+    els.bookingEditId.value = '';
+    els.inputGuestName.value = '';
+
+    const { startDay } = getWeekDates();
+    if (preset) {
+      els.inputRoomSelect.value = preset.roomNumber;
+      els.inputStartDay.value = String(preset.startDay);
+      els.inputEndDay.value = String(Math.min(preset.endDay, startDay + 6));
+    } else {
+      els.inputStartDay.value = String(startDay);
+      els.inputEndDay.value = String(startDay + 2);
+    }
+
+    els.inputGuestsCount.value = '2';
+    els.inputSource.value = 'site';
+    els.inputAmount.value = '18500';
+    els.inputStatus.value = 'confirmed';
+  }
+
+  els.bookingModalBackdrop.classList.remove('hidden');
+  els.inputGuestName.focus();
+}
+
+function closeBookingModal() {
+  els.bookingModalBackdrop.classList.add('hidden');
+}
+
+function validateBookingForm() {
+  clearFormErrors();
+  let isValid = true;
+
+  const editId = els.bookingEditId.value;
+  const guestName = els.inputGuestName.value.trim();
+  const roomNumber = els.inputRoomSelect.value;
+  const startDay = Number(els.inputStartDay.value);
+  const endDay = Number(els.inputEndDay.value);
+  const guestsCount = Number(els.inputGuestsCount.value);
+  const amount = Number(els.inputAmount.value);
+
+  // 1. Имя гостя
+  if (guestName.length < 2) {
+    els.inputGuestName.classList.add('invalid');
+    document.getElementById('errGuestName').textContent = 'Введите имя гостя (минимум 2 символа)';
+    isValid = false;
+  } else {
+    els.inputGuestName.classList.add('valid');
+  }
+
+  // 2. Даты
+  if (endDay <= startDay) {
+    els.inputEndDay.classList.add('invalid');
+    document.getElementById('errEndDay').textContent = 'Дата выезда должна быть позже даты заезда';
+    isValid = false;
+  } else {
+    els.inputEndDay.classList.add('valid');
+  }
+
+  // 3. Количество гостей
+  if (!Number.isInteger(guestsCount) || guestsCount < 1 || guestsCount > 6) {
+    els.inputGuestsCount.classList.add('invalid');
+    document.getElementById('errGuestsCount').textContent = 'Допустимо от 1 до 6 гостей';
+    isValid = false;
+  } else {
+    els.inputGuestsCount.classList.add('valid');
+  }
+
+  // 4. Сумма
+  if (isNaN(amount) || amount < 1000 || amount > 500000) {
+    els.inputAmount.classList.add('invalid');
+    document.getElementById('errAmount').textContent = 'Сумма должна быть от 1 000 до 500 000 ₽';
+    isValid = false;
+  } else {
+    els.inputAmount.classList.add('valid');
+  }
+
+  // 5. Проверка дубликата / пересечения дат по номеру
+  const conflict = state.bookings.find(b => {
+    if (b.id === editId) return false;
+    if (b.roomNumber !== roomNumber) return false;
+    return startDay < b.endDay && endDay > b.startDay;
+  });
+
+  if (conflict) {
+    els.inputRoomSelect.classList.add('invalid');
+    document.getElementById('errRoom').textContent =
+      `Номер ${roomNumber} уже занят гостем «${conflict.guestName}» (${conflict.startDay}–${conflict.endDay} окт)`;
+    isValid = false;
+  } else {
+    els.inputRoomSelect.classList.add('valid');
+  }
+
+  return isValid;
+}
+
+function handleBookingSubmit(e) {
+  e.preventDefault();
+  if (!validateBookingForm()) {
+    showGlobalAlert('Проверьте корректность полей формы бронирования', 'error');
+    return;
+  }
+
+  const editId = els.bookingEditId.value;
+  const roomNumber = els.inputRoomSelect.value;
+  const roomObj = state.rooms.find(r => r.number === roomNumber);
+  const category = roomObj ? roomObj.category : 'Стандарт';
+
+  const payload = {
+    roomNumber,
+    guestName: els.inputGuestName.value.trim(),
+    category,
+    startDay: Number(els.inputStartDay.value),
+    endDay: Number(els.inputEndDay.value),
+    guestsCount: Number(els.inputGuestsCount.value),
+    source: els.inputSource.value,
+    amount: Number(els.inputAmount.value),
+    status: els.inputStatus.value,
+    avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80'
+  };
+
+  if (editId) {
+    const existing = state.bookings.find(b => b.id === editId);
+    if (existing) {
+      Object.assign(existing, payload);
+      showToast(`Бронирование «${existing.guestName}» обновлено`);
+    }
+  } else {
+    const newBooking = {
+      id: 'custom-' + Date.now(),
+      ...payload
+    };
+    state.bookings.unshift(newBooking);
+
+    // Обновляем статус номера
+    if (roomObj) roomObj.status = 'occupied';
+
+    // Добавляем в список гостей, если статус подтвержден/заезд
+    state.guests.unshift({
+      id: 'g-' + Date.now(),
+      name: newBooking.guestName,
+      room: newBooking.roomNumber,
+      category: newBooking.category,
+      checkIn: `${newBooking.startDay} окт`,
+      checkOut: `${newBooking.endDay} окт`,
+      status: 'Заселен'
+    });
+
+    showToast(`Бронирование «${newBooking.guestName}» добавлено в систему`);
+  }
+
+  closeBookingModal();
+  renderAll();
+}
+
+/* ==========================================================================
+   ДОПОЛНИТЕЛЬНЫЕ МОДАЛЬНЫЕ ОКНА (ВСЕ БРОНИРОВАНИЯ, НОМЕРА, СМЕНА ОТЕЛЯ)
+   ========================================================================== */
+
+function openInfoModal(title, htmlContent) {
+  els.infoModalTitle.textContent = title;
+  els.infoModalBody.innerHTML = htmlContent;
+  els.infoModalBackdrop.classList.remove('hidden');
+}
+
+function closeInfoModal() {
+  els.infoModalBackdrop.classList.add('hidden');
+}
+
+function showAllBookingsModal() {
+  const rows = state.bookings.map(b => {
+    const meta = STATUS_META[b.status] || STATUS_META.confirmed;
+    return `
+      <tr>
+        <td><strong>№ ${b.roomNumber}</strong></td>
+        <td>${b.guestName}</td>
+        <td>${b.startDay}–${b.endDay} окт</td>
+        <td>${SOURCE_META[b.source]?.label || 'Другое'}</td>
+        <td>${formatMoney(b.amount)}</td>
+        <td><span class="badge ${meta.badge}">${meta.label}</span></td>
+      </tr>
+    `;
+  }).join('');
+
+  openInfoModal(
+    'Все бронирования отеля',
+    `
+      <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+        <span>Всего записей: <strong>${state.bookings.length}</strong></span>
+        <button class="btn btn-primary" id="modalAddBookingBtn">+ Добавить бронь</button>
+      </div>
+      <table class="guests-table">
+        <thead>
+          <tr><th>Номер</th><th>Гость</th><th>Даты</th><th>Источник</th><th>Сумма</th><th>Статус</th></tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `
+  );
+
+  document.getElementById('modalAddBookingBtn')?.addEventListener('click', () => {
+    closeInfoModal();
+    openBookingModal();
+  });
+}
+
+function showManageRoomsModal() {
+  const rows = state.rooms.map(r => {
+    const statusMap = {
+      free: 'Свободен',
+      occupied: 'Занят',
+      cleaning: 'Уборка',
+      repair: 'Ремонт'
+    };
+    return `
+      <tr>
+        <td><strong>№ ${r.number}</strong></td>
+        <td>${r.category}</td>
+        <td>${statusMap[r.status]}</td>
+        <td>
+          <select class="select-control room-status-changer" data-room="${r.number}">
+            <option value="free" ${r.status === 'free' ? 'selected' : ''}>Свободен</option>
+            <option value="occupied" ${r.status === 'occupied' ? 'selected' : ''}>Занят</option>
+            <option value="cleaning" ${r.status === 'cleaning' ? 'selected' : ''}>Уборка</option>
+            <option value="repair" ${r.status === 'repair' ? 'selected' : ''}>Ремонт</option>
+          </select>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  openInfoModal(
+    'Управление статусами номеров (все 38 номеров)',
+    `
+      <p style="margin-bottom:10px; color:#7b819b; font-size:12.5px;">
+        Измените статус любого номера — показатели загрузки и счётчики обновятся автоматически.
+      </p>
+      <table class="guests-table">
+        <thead>
+          <tr><th>Номер</th><th>Категория</th><th>Текущий статус</th><th>Изменить статус</th></tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `
+  );
+
+  document.querySelectorAll('.room-status-changer').forEach(select => {
+    select.addEventListener('change', (e) => {
+      const roomNum = select.dataset.room;
+      const newStatus = e.target.value;
+      const room = state.rooms.find(r => r.number === roomNum);
+      if (room) {
+        room.status = newStatus;
+        renderAll();
+        showToast(`Номер ${roomNum}: статус изменён`);
+      }
+    });
+  });
+}
+
+function showSwitchHotelModal() {
+  const html = HOTELS_PRESETS.map((h, idx) => `
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:12px; border:1px solid #e7eaf4; border-radius:12px; margin-bottom:10px;">
+      <div>
+        <strong>${h.name}</strong>
+        <div style="font-size:12px; color:#7b819b;">Рейтинг: ★ ${h.rating}</div>
+      </div>
+      <button class="btn ${idx === state.hotelIndex ? 'btn-secondary' : 'btn-primary'}" data-hotel-idx="${idx}">
+        ${idx === state.hotelIndex ? 'Текущий' : 'Выбрать'}
+      </button>
     </div>
-    <div class="product-details">
-      <span class="product-category">${product.category}</span>
-      <strong class="product-name" title="${product.name}">${product.name}</strong>
-      <div class="product-rating" aria-label="Рейтинг ${product.rating} из 5">★ ${product.rating.toFixed(1)} <span>(${product.reviews})</span></div>
-      <div class="product-price-row">
-        <strong class="product-price">${formatPrice(product.price)}</strong>
-        ${product.oldPrice ? `<span class="product-old-price">${formatPrice(product.oldPrice)}</span>` : ''}
-      </div>
-      <div class="product-actions">
-        <button class="details-button" type="button" data-action="details" data-id="${product.id}">Подробнее</button>
-        <button class="add-button" type="button" data-action="add" data-id="${product.id}" ${product.stock <= 0 ? 'disabled' : ''}>
-          <span class="plus" aria-hidden="true">+</span> ${product.stock > 0 ? 'В корзину' : 'Нет в наличии'}
-        </button>
-      </div>
-    </div>`;
-  return article;
-}
+  `).join('');
 
-function renderCatalog() {
-  const visibleProducts = getVisibleProducts();
-  const fragment = document.createDocumentFragment();
-  visibleProducts.forEach((product) => fragment.append(createProductCard(product)));
-  elements.productGrid.replaceChildren(fragment);
+  openInfoModal('Сменить отель', html);
 
-  const total = visibleProducts.length;
-  elements.catalogCount.textContent = `${total} ${getWordForm(total, 'товар', 'товара', 'товаров')}`;
-  elements.noResults.hidden = total !== 0;
-  elements.productGrid.hidden = total === 0;
-
-  if (state.search || state.category !== 'all') {
-    elements.resultsMessage.textContent = `Найдено: ${total} ${getWordForm(total, 'товар', 'товара', 'товаров')}`;
-  } else {
-    elements.resultsMessage.textContent = 'Показываем все товары';
-  }
-}
-
-function getWordForm(number, one, few, many) {
-  const abs = Math.abs(number) % 100;
-  const last = abs % 10;
-  if (abs > 10 && abs < 20) return many;
-  if (last > 1 && last < 5) return few;
-  if (last === 1) return one;
-  return many;
-}
-
-function getCartMetrics() {
-  return state.cart.reduce((metrics, item) => {
-    const product = getProduct(item.productId);
-    if (!product) return metrics;
-    metrics.units += item.quantity;
-    metrics.total += product.price * item.quantity;
-    return metrics;
-  }, { units: 0, total: 0 });
-}
-
-function renderCart() {
-  // Удаляем устаревшие позиции, если товар отсутствует в каталоге.
-  state.cart = state.cart.filter((item) => getProduct(item.productId) && item.quantity > 0);
-  const metrics = getCartMetrics();
-  const isEmpty = state.cart.length === 0;
-
-  elements.cartEmpty.hidden = !isEmpty;
-  elements.cartContent.hidden = isEmpty;
-  elements.cartHeadingCount.textContent = `(${metrics.units})`;
-  elements.headerCartCount.textContent = metrics.units;
-  elements.cartTotal.textContent = formatPrice(metrics.total);
-
-  if (isEmpty) {
-    elements.cartItems.replaceChildren();
-    return;
-  }
-
-  const fragment = document.createDocumentFragment();
-  state.cart.forEach((item) => {
-    const product = getProduct(item.productId);
-    if (!product) return;
-
-    const article = document.createElement('article');
-    article.className = 'cart-item';
-    article.dataset.productId = product.id;
-    article.innerHTML = `
-      <div class="cart-item-image"><img src="${product.image}" alt="" loading="lazy"></div>
-      <div class="cart-item-main">
-        <div class="cart-item-top">
-          <div>
-            <strong class="cart-item-name" title="${product.name}">${product.name}</strong>
-            <div class="cart-item-price">${formatPrice(product.price)} · ${formatPrice(product.price * item.quantity)} за позицию</div>
-          </div>
-          <button class="remove-item" type="button" data-action="remove" data-id="${product.id}" aria-label="Удалить ${product.name} из корзины" title="Удалить">×</button>
-        </div>
-        <div class="quantity-control" aria-label="Количество товара ${product.name}">
-          <button type="button" data-action="decrease" data-id="${product.id}" ${item.quantity <= 1 ? 'disabled' : ''} aria-label="Уменьшить количество">−</button>
-          <span>${item.quantity}</span>
-          <button type="button" data-action="increase" data-id="${product.id}" ${item.quantity >= product.stock ? 'disabled' : ''} aria-label="Увеличить количество">+</button>
-        </div>
-      </div>`;
-    fragment.append(article);
+  document.querySelectorAll('[data-hotel-idx]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.hotelIndex = Number(btn.dataset.hotelIdx);
+      closeInfoModal();
+      renderAll();
+      showToast(`Выбран отель: ${getCurrentHotel().name}`);
+    });
   });
-  elements.cartItems.replaceChildren(fragment);
+}
 
-  const progress = Math.min((metrics.total / FREE_DELIVERY_THRESHOLD) * 100, 100);
-  elements.shippingProgressValue.textContent = `${Math.round(progress)}%`;
-  elements.shippingProgressBar.style.width = `${progress}%`;
-  if (metrics.total >= FREE_DELIVERY_THRESHOLD) {
-    elements.shippingProgressText.textContent = 'Отлично! Вам доступна бесплатная доставка.';
-  } else {
-    elements.shippingProgressText.textContent = `Добавьте ещё ${formatPrice(FREE_DELIVERY_THRESHOLD - metrics.total)} для бесплатной доставки`;
+/* ==========================================================================
+   НАВИГАЦИЯ И ФИЛЬТРЫ
+   ========================================================================== */
+
+function handleNavClick(navKey, button) {
+  els.navItems.forEach(item => item.classList.remove('active'));
+  button.classList.add('active');
+  state.activeNav = navKey;
+
+  const titles = {
+    dashboard: ['Панель управления', 'Добро пожаловать, Иван! Вот обзор ключевых показателей вашего отеля.'],
+    bookings: ['Бронирования', 'Управление всеми бронями, статусами и заездами гостей.'],
+    rooms: ['Номера отеля', 'Контроль статусов и загрузки номерного фонда.'],
+    guests: ['Гости', 'Текущие постояльцы и история заселений.'],
+    rates: ['Тарифы', 'Сезонные тарифы и правила ценообразования.'],
+    services: ['Услуги', 'Дополнительные услуги и заказ в номер.'],
+    finance: ['Финансы', 'Выручка, источники бронирований и отчётность.'],
+    analytics: ['Аналитика', 'Показатели загрузки, рейтингов и динамики.'],
+    reviews: ['Отзывы', 'Средний рейтинг 4.8 на основе 124 отзывов.'],
+    settings: ['Настройки', 'Параметры системы управления отелем.']
+  };
+
+  const [title, subtitle] = titles[navKey] || titles.dashboard;
+  els.pageTitle.textContent = title;
+  els.pageSubtitle.textContent = subtitle;
+
+  if (navKey === 'bookings') {
+    showAllBookingsModal();
+  } else if (navKey === 'rooms') {
+    showManageRoomsModal();
+  } else if (navKey === 'guests') {
+    document.getElementById('sectionGuests')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } else if (navKey === 'finance' || navKey === 'analytics') {
+    document.getElementById('sectionRevenue')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 }
 
-function openProductDetails(productId) {
-  const product = getProduct(productId);
-  if (!product) {
-    showToast('Не удалось найти выбранный товар.', 'error');
-    return;
-  }
+/* ==========================================================================
+   ПОЛНАЯ ПЕРЕРИСОВКА ИНТЕРФЕЙСА
+   ========================================================================== */
 
-  // Подробности заполняются из объекта товара, а не из заранее заданной разметки.
-  elements.detailImage.src = product.image;
-  elements.detailImage.alt = product.name;
-  elements.detailCategory.textContent = product.category.toLocaleUpperCase('ru-RU');
-  elements.detailTitle.textContent = product.name;
-  elements.detailRating.textContent = `★ ${product.rating.toFixed(1)} · ${product.reviews} отзывов`;
-  elements.detailDescription.textContent = product.description;
-  elements.detailStock.textContent = product.stock > 0
-    ? `В наличии: ${product.stock} шт.`
-    : 'Временно нет в наличии';
-  elements.detailStock.classList.toggle('out-of-stock', product.stock <= 0);
-  elements.detailPrice.textContent = formatPrice(product.price);
-  elements.detailOldPrice.hidden = !product.oldPrice;
-  elements.detailOldPrice.textContent = product.oldPrice ? formatPrice(product.oldPrice) : '';
-  elements.detailAddButton.dataset.id = product.id;
-  elements.detailAddButton.disabled = product.stock <= 0;
-  elements.detailAddButton.innerHTML = product.stock > 0
-    ? '<span class="plus" aria-hidden="true">+</span> В корзину'
-    : 'Нет в наличии';
+function renderAll() {
+  const metrics = renderKpisAndCounters();
+  renderGantt();
+  renderRecentBookings();
+  renderRevenueChart(metrics.totalRevenue);
+  renderSourcesDonut(metrics.totalRevenue);
+  renderGuestsTable();
+  renderRoomStatusFilterState();
 
-  if (typeof elements.productDialog.showModal === 'function') {
-    elements.productDialog.showModal();
-  } else {
-    elements.productDialog.setAttribute('open', '');
-    elements.productDialog.classList.add('is-open');
-  }
-  elements.detailClose.focus();
-}
-
-function closeProductDetails() {
-  if (typeof elements.productDialog.close === 'function' && elements.productDialog.open) {
-    elements.productDialog.close();
-  } else {
-    elements.productDialog.removeAttribute('open');
-    elements.productDialog.classList.remove('is-open');
+  // Сохраняем состояние в localStorage (дополнительная возможность по практикуму)
+  try {
+    localStorage.setItem('hotelhub_state_v1', JSON.stringify({
+      hotelIndex: state.hotelIndex,
+      rooms: state.rooms,
+      bookings: state.bookings,
+      guests: state.guests
+    }));
+  } catch (_) {
+    // Игнорируем ошибки приватного режима
   }
 }
 
-function refreshInterface() {
-  renderCatalog();
-  renderCart();
-  saveCart();
-}
-
-function addToCart(productId) {
-  const product = getProduct(productId);
-  if (!product) {
-    showToast('Не удалось найти выбранный товар.', 'error');
-    return false;
-  }
-  const cartItem = state.cart.find((item) => item.productId === productId);
-  if (cartItem) {
-    if (cartItem.quantity >= product.stock) {
-      showToast(`Доступно только ${product.stock} шт. товара «${product.name}».`, 'error');
-      return false;
+function loadSavedStateIfExists() {
+  try {
+    const raw = localStorage.getItem('hotelhub_state_v1');
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed.rooms && parsed.bookings && parsed.guests) {
+      state.hotelIndex = parsed.hotelIndex || 0;
+      state.rooms = parsed.rooms;
+      state.bookings = parsed.bookings;
+      state.guests = parsed.guests;
     }
-    cartItem.quantity += 1;
-  } else {
-    if (product.stock < 1) {
-      showToast('Этот товар временно закончился.', 'error');
-      return false;
-    }
-    state.cart.push({ productId, quantity: 1 });
-  }
-  refreshInterface();
-  showToast(`«${product.name}» добавлен в корзину`);
-  announce(`${product.name} добавлен в корзину. В корзине ${getCartMetrics().units} товаров.`);
-  return true;
+  } catch (_) {}
 }
 
-function changeQuantity(productId, delta) {
-  const product = getProduct(productId);
-  const item = state.cart.find((entry) => entry.productId === productId);
-  if (!product || !item) {
-    showToast('Позиция уже отсутствует в корзине.', 'error');
-    refreshInterface();
-    return;
-  }
+/* ==========================================================================
+   ИНИЦИАЛИЗАЦИЯ И ОБРАБОТЧИКИ СОБЫТИЙ
+   ========================================================================== */
 
-  const nextQuantity = item.quantity + delta;
-  if (nextQuantity < 1) {
-    showToast('Количество не может быть меньше одного. Удалите товар отдельной кнопкой.', 'error');
-    return;
-  }
-  if (nextQuantity > product.stock) {
-    showToast(`Нельзя добавить больше ${product.stock} шт. товара «${product.name}».`, 'error');
-    return;
-  }
-
-  item.quantity = nextQuantity;
-  refreshInterface();
-  announce(`Количество товара ${product.name}: ${nextQuantity}. Итог: ${formatPrice(getCartMetrics().total)}.`);
-}
-
-function removeFromCart(productId) {
-  const index = state.cart.findIndex((item) => item.productId === productId);
-  if (index === -1) {
-    showToast('Не удалось найти позицию для удаления.', 'error');
-    refreshInterface();
-    return;
-  }
-  const product = getProduct(productId);
-  state.cart.splice(index, 1);
-  refreshInterface();
-  showToast(`«${product ? product.name : 'Товар'}» удалён из корзины`);
-  announce(`Товар удалён. В корзине ${getCartMetrics().units} товаров. Сумма ${formatPrice(getCartMetrics().total)}.`);
-}
-
-function setCategory(category) {
-  state.category = category;
-  elements.categoryFilters.querySelectorAll('[data-category]').forEach((button) => {
-    const isActive = button.dataset.category === category;
-    button.classList.toggle('active', isActive);
-    button.setAttribute('aria-pressed', String(isActive));
+function initEventListeners() {
+  // Навигация
+  els.navItems.forEach(btn => {
+    btn.addEventListener('click', () => handleNavClick(btn.dataset.nav, btn));
   });
-  renderCatalog();
+
+  // Переключение недель
+  els.btnPrevWeek.addEventListener('click', () => {
+    state.weekOffset -= 1;
+    renderGantt();
+    renderRevenueChart(renderKpisAndCounters().totalRevenue);
+  });
+
+  els.btnNextWeek.addEventListener('click', () => {
+    state.weekOffset += 1;
+    renderGantt();
+    renderRevenueChart(renderKpisAndCounters().totalRevenue);
+  });
+
+  // Режим графика выручки
+  els.revenueModeSelect.addEventListener('change', (e) => {
+    state.revenueMode = e.target.value;
+    const metrics = renderKpisAndCounters();
+    renderRevenueChart(metrics.totalRevenue);
+  });
+
+  // Поиск по гостям
+  els.guestSearchInput.addEventListener('input', (e) => {
+    state.guestSearch = e.target.value;
+    renderGuestsTable();
+  });
+
+  // Фильтр по статусам номеров
+  els.roomStatusTiles.forEach(tile => {
+    tile.addEventListener('click', () => {
+      const filter = tile.dataset.statusFilter;
+      state.activeRoomStatusFilter = state.activeRoomStatusFilter === filter ? null : filter;
+      renderGantt();
+      renderRoomStatusFilterState();
+      if (state.activeRoomStatusFilter) {
+        showToast(`Фильтр по номерам: ${tile.querySelector('.tile-label').textContent}`);
+      }
+    });
+  });
+
+  // Кнопки открытия модальных окон
+  document.getElementById('btnAllBookings').addEventListener('click', showAllBookingsModal);
+  document.getElementById('btnManageRooms').addEventListener('click', showManageRoomsModal);
+  document.getElementById('btnSwitchHotel').addEventListener('click', showSwitchHotelModal);
+  document.getElementById('mobileAddBookingBtn').addEventListener('click', () => openBookingModal());
+
+  // Форма бронирования
+  els.bookingForm.addEventListener('submit', handleBookingSubmit);
+  els.btnCloseBookingModal.addEventListener('click', closeBookingModal);
+  els.btnCancelBooking.addEventListener('click', closeBookingModal);
+  els.bookingModalBackdrop.addEventListener('click', (e) => {
+    if (e.target === els.bookingModalBackdrop) closeBookingModal();
+  });
+
+  // Инфо-модалка
+  els.btnCloseInfoModal.addEventListener('click', closeInfoModal);
+  els.infoModalBackdrop.addEventListener('click', (e) => {
+    if (e.target === els.infoModalBackdrop) closeInfoModal();
+  });
+
+  // Уведомления
+  document.getElementById('btnNotifications').addEventListener('click', () => {
+    showToast('3 новых события: бронь №1042, подтверждение оплаты №1043, отзыв 5★');
+  });
+
+  document.getElementById('userProfileBtn').addEventListener('click', () => {
+    showToast('Профиль: Иван Петров (Управляющий)');
+  });
+
+  // Правая панель описания элементов
+  const btnToggleHelp = document.getElementById('btnToggleHelp');
+  const btnCloseHelp = document.getElementById('btnCloseHelp');
+  btnToggleHelp.addEventListener('click', () => {
+    els.appShell.classList.toggle('help-collapsed');
+    els.appShell.classList.toggle('show-help-mobile');
+  });
+  btnCloseHelp.addEventListener('click', () => {
+    els.appShell.classList.add('help-collapsed');
+    els.appShell.classList.remove('show-help-mobile');
+  });
+
+  // KPI карточки — клик для быстрого перехода/подсказки
+  document.querySelectorAll('.kpi-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.kpi-card').forEach(c => c.classList.remove('active-filter'));
+      card.classList.add('active-filter');
+      const kpi = card.dataset.kpi;
+      if (kpi === 'occupancy') document.getElementById('sectionOccupancy').scrollIntoView({ behavior: 'smooth' });
+      if (kpi === 'revenue') document.getElementById('sectionRevenue').scrollIntoView({ behavior: 'smooth' });
+      if (kpi === 'checkins') document.getElementById('sectionBookings').scrollIntoView({ behavior: 'smooth' });
+      if (kpi === 'rating') showToast('Средний рейтинг отеля: 4.8 (124 отзыва)');
+    });
+  });
 }
 
-// Делегирование событий: обработчики работают и для карточек, созданных позже.
-elements.productGrid.addEventListener('click', (event) => {
-  const button = event.target.closest('[data-action]');
-  if (!button || button.disabled) return;
-  if (button.dataset.action === 'details') openProductDetails(button.dataset.id);
-  else if (button.dataset.action === 'add') addToCart(button.dataset.id);
+document.addEventListener('DOMContentLoaded', () => {
+  loadSavedStateIfExists();
+  initEventListeners();
+  renderAll();
 });
-
-elements.detailClose.addEventListener('click', closeProductDetails);
-elements.productDialog.addEventListener('click', (event) => {
-  // Клик по затемнённой области закрывает модальное окно.
-  if (event.target === elements.productDialog) closeProductDetails();
-});
-elements.detailAddButton.addEventListener('click', () => {
-  if (addToCart(elements.detailAddButton.dataset.id)) closeProductDetails();
-});
-
-elements.cartItems.addEventListener('click', (event) => {
-  const button = event.target.closest('button[data-action]');
-  if (!button || button.disabled) return;
-  const { action, id } = button.dataset;
-  if (action === 'increase') changeQuantity(id, 1);
-  else if (action === 'decrease') changeQuantity(id, -1);
-  else if (action === 'remove') removeFromCart(id);
-});
-
-elements.categoryFilters.addEventListener('click', (event) => {
-  const button = event.target.closest('button[data-category]');
-  if (button) setCategory(button.dataset.category);
-});
-
-elements.searchInput.addEventListener('input', (event) => {
-  state.search = event.target.value;
-  renderCatalog();
-});
-
-elements.sortSelect.addEventListener('change', (event) => {
-  state.sort = event.target.value;
-  renderCatalog();
-});
-
-elements.resetFilters.addEventListener('click', () => {
-  state.category = 'all';
-  state.search = '';
-  state.sort = 'popular';
-  elements.searchInput.value = '';
-  elements.sortSelect.value = 'popular';
-  setCategory('all');
-});
-
-elements.goToCart.addEventListener('click', () => {
-  document.querySelector('#cart-panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
-});
-
-elements.checkoutButton.addEventListener('click', () => {
-  if (state.cart.length === 0) {
-    showToast('Корзина пуста. Добавьте товары перед оформлением.', 'error');
-    return;
-  }
-  showToast('Это демонстрационный магазин: оформление заказа не подключено.');
-  announce(`Демонстрационный заказ на сумму ${formatPrice(getCartMetrics().total)}. Серверная обработка не настроена.`);
-});
-
-// Небольшое удобство: Ctrl/Cmd + K переводит фокус в поиск.
-document.addEventListener('keydown', (event) => {
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-    event.preventDefault();
-    elements.searchInput.focus();
-  }
-});
-
-// Начальная отрисовка строится из массива объектов, а не из статической разметки.
-refreshInterface();

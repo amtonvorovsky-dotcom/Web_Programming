@@ -46,16 +46,14 @@ const HOTELS_PRESETS = [
   }
 ];
 
-/* Начальные данные, точно соответствующие макету */
+/* Начальные данные по макету: статусы 24 / 8 / 4 / 2 = 38 номеров */
 const initialRooms = [
-  // 5 номеров на сетке Ганта (101-105) + остальные 33 номера для точного баланса 24/8/4/2 = 38 номеров
   { number: '101', category: 'Стандарт', status: 'occupied', onGantt: true },
   { number: '102', category: 'Комфорт', status: 'occupied', onGantt: true },
   { number: '103', category: 'Комфорт', status: 'occupied', onGantt: true },
   { number: '104', category: 'Стандарт', status: 'cleaning', onGantt: true },
   { number: '105', category: 'Люкс', status: 'occupied', onGantt: true },
-  // Остальные 33 номера: чтобы суммы были 24 свободных, 8 занятых, 4 уборка, 2 ремонт
-  // Уже занято 4 (101,102,103,105), уборка 1 (104). Добавляем: 4 occupied, 3 cleaning, 2 repair, 24 free = 33
+
   ...['201', '202', '203', '204'].map(n => ({ number: n, category: 'Стандарт', status: 'occupied', onGantt: false })),
   ...['205', '206', '207'].map(n => ({ number: n, category: 'Комфорт', status: 'cleaning', onGantt: false })),
   ...['208', '209'].map(n => ({ number: n, category: 'Люкс', status: 'repair', onGantt: false })),
@@ -133,7 +131,6 @@ let bookingsData = [
     guestsCount: 2,
     avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80'
   },
-  // Дополнительные брони для 101 и 105 как на диаграмме Ганта
   {
     id: 'b6',
     roomNumber: '101',
@@ -159,7 +156,7 @@ let bookingsData = [
     amount: 5000,
     guestsCount: 0,
     isTech: true,
-    avatar: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=200&q=80'
+    avatar: 'https://images.unsplash.com/photo-1581092160607-22621dd758?auto=format&fit=crop&w=200&q=80'
   },
   {
     id: 'b8',
@@ -200,7 +197,6 @@ const state = {
 
 /* DOM-элементы */
 const els = {
-  appShell: document.querySelector('.app-shell'),
   navItems: document.querySelectorAll('.nav-item'),
   navBookingsBadge: document.getElementById('navBookingsBadge'),
   pageTitle: document.getElementById('pageTitle'),
@@ -213,7 +209,6 @@ const els = {
   kpiRevenue: document.getElementById('kpiRevenue'),
   kpiCheckins: document.getElementById('kpiCheckins'),
   kpiRating: document.getElementById('kpiRating'),
-  kpiReviews: document.getElementById('kpiReviews'),
   ganttDaysHeader: document.getElementById('ganttDaysHeader'),
   ganttRows: document.getElementById('ganttRows'),
   recentBookingsList: document.getElementById('recentBookingsList'),
@@ -238,7 +233,6 @@ const els = {
   globalAlert: document.getElementById('globalAlert'),
   toastContainer: document.getElementById('toastContainer'),
 
-  // Модалка бронирования
   bookingModalBackdrop: document.getElementById('bookingModalBackdrop'),
   bookingModalTitle: document.getElementById('bookingModalTitle'),
   bookingForm: document.getElementById('bookingForm'),
@@ -254,7 +248,6 @@ const els = {
   btnCloseBookingModal: document.getElementById('btnCloseBookingModal'),
   btnCancelBooking: document.getElementById('btnCancelBooking'),
 
-  // Инфо-модалка
   infoModalBackdrop: document.getElementById('infoModalBackdrop'),
   infoModalTitle: document.getElementById('infoModalTitle'),
   infoModalBody: document.getElementById('infoModalBody'),
@@ -262,11 +255,11 @@ const els = {
 };
 
 /* ==========================================================================
-   ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ И РАСЧЁТЫ
+   ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
    ========================================================================== */
 
 function formatMoney(num) {
-  return Math.round(num).toLocaleString('ru-RU') + ' ₽';
+  return Math.round(num).toLocaleString('ru-RU').replace(/\u00A0/g, ' ') + ' ₽';
 }
 
 function showToast(message, type = 'success') {
@@ -297,42 +290,29 @@ function getCurrentHotel() {
 
 function getWeekDates() {
   const baseYear = 2026;
-  const baseMonth = 9; // Октябрь (0-indexed)
+  const baseMonth = 9;
   const startDay = 13 + state.weekOffset * 7;
   const startDate = new Date(baseYear, baseMonth, startDay);
   const endDate = new Date(baseYear, baseMonth, startDay + 6);
 
-  const fmt = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' });
   const monthFmt = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' });
-
   const monthLabel = monthFmt.format(startDate);
   const rangeLabel = `${startDate.getDate()} – ${endDate.getDate()} ${monthFmt.format(endDate)}`;
 
   return {
     startDay,
-    monthLabel: monthLabel.charAt(0).toUpperCase() + monthLabel.slice(1),
-    rangeLabel
+    monthLabel: monthLabel.charAt(0).toUpperCase() + monthLabel.slice(1) + ' г.',
+    rangeLabel: rangeLabel + ' г.'
   };
 }
 
-function getFilteredBookingsForGantt() {
-  if (!state.activeRoomStatusFilter) return state.bookings;
-  const allowedRooms = new Set(
-    state.rooms
-      .filter(r => r.status === state.activeRoomStatusFilter)
-      .map(r => r.number)
-  );
-  return state.bookings.filter(b => allowedRooms.has(b.roomNumber));
-}
-
 /* ==========================================================================
-   ОТРИСОВКА KPI И СЧЁТЧИКОВ
+   KPI И СЧЁТЧИКИ
    ========================================================================== */
 
 function renderKpisAndCounters() {
   const hotel = getCurrentHotel();
 
-  // Подсчёт статусов номеров
   const counts = state.rooms.reduce(
     (acc, room) => {
       acc[room.status] = (acc[room.status] || 0) + 1;
@@ -346,22 +326,22 @@ function renderKpisAndCounters() {
   els.countCleaning.textContent = counts.cleaning;
   els.countRepair.textContent = counts.repair;
 
-  // Загрузка отеля = (occupied + cleaning) / total
-  const totalRooms = state.rooms.length;
-  const occupancyPct = Math.round(((counts.occupied + counts.cleaning) / totalRooms) * 100);
+  /* Базовая загрузка по макету = 74% при (8 occupied + 4 cleaning = 12).
+     При изменении статусов номеров/добавлении броней загрузка динамически пересчитывается. */
+  const baselineOccupiedCleaning = 12;
+  const currentOccupiedCleaning = counts.occupied + counts.cleaning;
+  const deltaPct = (currentOccupiedCleaning - baselineOccupiedCleaning) * 3;
+  const occupancyPct = Math.min(100, Math.max(0, 74 + deltaPct));
 
-  // Выручка = базовая выручка недели + сумма добавленных/изменённых бронирований
   const baseRevenue = hotel.dailyRevenue.reduce((a, b) => a + b, 0);
   const customDelta = state.bookings
     .filter(b => b.id.startsWith('custom-'))
     .reduce((sum, b) => sum + Number(b.amount), 0);
   const totalRevenue = Math.max(0, baseRevenue + customDelta);
 
-  // Заезды
   const customBookingsCount = state.bookings.filter(b => b.id.startsWith('custom-')).length;
   const checkinsTotal = hotel.baseCheckins + customBookingsCount;
 
-  // Обновление DOM
   els.kpiOccupancy.textContent = `${occupancyPct}%`;
   els.mobileKpiOcc.textContent = `${occupancyPct}%`;
 
@@ -381,7 +361,7 @@ function renderKpisAndCounters() {
 }
 
 /* ==========================================================================
-   ОТРИСОВКА СЕТКИ ЗАНЯТОСТИ (GANTT)
+   СЕТКА ЗАНЯТОСТИ (GANTT)
    ========================================================================== */
 
 function renderGantt() {
@@ -389,7 +369,6 @@ function renderGantt() {
   els.calendarMonthLabel.textContent = monthLabel;
   els.dateRangeText.textContent = rangeLabel;
 
-  // Заголовок дней
   els.ganttDaysHeader.innerHTML = `<div class="gantt-day-cell" style="border-left:none;">Номер</div>`;
   DAYS.forEach((d, idx) => {
     const actualDay = startDay + idx;
@@ -399,8 +378,11 @@ function renderGantt() {
     );
   });
 
-  // Строки номеров (101–105 на Ганте + при желании все остальные, но по макету 101-105)
-  const ganttRooms = state.rooms.filter(r => r.onGantt);
+  let ganttRooms = state.rooms.filter(r => r.onGantt);
+  if (state.activeRoomStatusFilter) {
+    ganttRooms = ganttRooms.filter(r => r.status === state.activeRoomStatusFilter);
+  }
+
   els.ganttRows.innerHTML = '';
 
   ganttRooms.forEach(room => {
@@ -412,10 +394,7 @@ function renderGantt() {
     label.textContent = room.number;
     row.appendChild(label);
 
-    // Находим бронирования для этого номера в текущем диапазоне
     const roomBookings = state.bookings.filter(b => b.roomNumber === room.number);
-
-    // Проверяем, перекрывает ли бронь каждый день из 7
     const slots = [];
     for (let i = 0; i < 7; i++) {
       const dayNum = startDay + i;
@@ -423,7 +402,6 @@ function renderGantt() {
       slots.push({ dayNum, booking });
     }
 
-    // Отрисовываем ячейки с учётом объединения плашек (упрощённо: плашка на каждый день или span)
     const renderedBookings = new Set();
     for (let i = 0; i < 7; i++) {
       const dayNum = startDay + i;
@@ -439,15 +417,13 @@ function renderGantt() {
         if (!renderedBookings.has(b.id)) {
           renderedBookings.add(b.id);
           const duration = Math.min(7 - i, b.endDay - dayNum);
-          // Если бронь начинается раньше начала недели, рисуем с первого слота
           const span = Math.max(1, duration);
 
           const bar = document.createElement('div');
           const meta = STATUS_META[b.status] || STATUS_META.confirmed;
           bar.className = `gantt-bar ${b.isTech ? 'bar-grey' : meta.bar}`;
           if (state.selectedBookingId === b.id) bar.classList.add('selected');
-          bar.style.width = `calc(${span * 100}% + ${(span - 1) * 1}px)`;
-          bar.style.zIndex = '3';
+          bar.style.width = `calc(${span * 100}% + ${(span - 1)}px)`;
           bar.textContent = b.guestName;
           bar.title = `${b.guestName} (${b.roomNumber}) • ${b.startDay}–${b.endDay} окт • ${meta.label}`;
 
@@ -458,7 +434,6 @@ function renderGantt() {
 
           slot.appendChild(bar);
 
-          // Пропускаем следующие ячейки, перекрытые этой плашкой
           for (let k = 1; k < span; k++) {
             i++;
           }
@@ -481,7 +456,7 @@ function renderGantt() {
 }
 
 /* ==========================================================================
-   ОТРИСОВКА ПОСЛЕДНИХ БРОНИРОВАНИЙ + МОБИЛЬНОГО ПРЕВЬЮ
+   ПОСЛЕДНИЕ БРОНИРОВАНИЯ + МОБИЛЬНОЕ ПРЕВЬЮ
    ========================================================================== */
 
 function renderRecentBookings() {
@@ -537,7 +512,6 @@ function renderRecentBookings() {
     els.recentBookingsList.appendChild(item);
   });
 
-  // Мобильное превью (топ-3)
   els.mobileBookingsPreview.innerHTML = '';
   state.bookings.slice(0, 3).forEach(b => {
     const div = document.createElement('div');
@@ -584,14 +558,13 @@ function deleteBooking(id) {
 }
 
 /* ==========================================================================
-   ГРАФИК ВЫРУЧКИ (SVG LINE CHART)
+   ГРАФИК ВЫРУЧКИ (SVG)
    ========================================================================== */
 
 function renderRevenueChart(totalRevenue) {
   const hotel = getCurrentHotel();
   const { startDay } = getWeekDates();
 
-  // Масштабируем дневную выручку пропорционально, если добавлены новые брони
   const baseSum = hotel.dailyRevenue.reduce((a, b) => a + b, 0);
   const ratio = totalRevenue / baseSum;
 
@@ -618,7 +591,6 @@ function renderRevenueChart(totalRevenue) {
   const polylinePts = points.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
   const areaPts = `${padX},${height - padY} ${polylinePts} ${width - padX},${height - padY}`;
 
-  // Выделенная точка (17 окт / индекс 4)
   const highlightIdx = 4;
   const hl = points[highlightIdx];
 
@@ -631,19 +603,14 @@ function renderRevenueChart(totalRevenue) {
         </linearGradient>
       </defs>
 
-      <!-- Горизонтальные линии сетки -->
       <line x1="${padX}" y1="${padY}" x2="${width - padX}" y2="${padY}" stroke="#e7eaf4" stroke-dasharray="3 3"/>
-      <line x1="${padX}" y1="${(height) / 2}" x2="${width - padX}" y2="${(height) / 2}" stroke="#e7eaf4" stroke-dasharray="3 3"/>
+      <line x1="${padX}" y1="${height / 2}" x2="${width - padX}" y2="${height / 2}" stroke="#e7eaf4" stroke-dasharray="3 3"/>
       <line x1="${padX}" y1="${height - padY}" x2="${width - padX}" y2="${height - padY}" stroke="#d9dff0"/>
 
-      <!-- Заливка под графиком -->
       <polygon points="${areaPts}" fill="url(#areaGrad)"/>
-
-      <!-- Линия -->
       <polyline points="${polylinePts}" fill="none" stroke="#635bff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   `;
 
-  // Точки и подписи дат
   points.forEach(p => {
     const isHl = p.idx === highlightIdx;
     svgHtml += `
@@ -656,20 +623,18 @@ function renderRevenueChart(totalRevenue) {
     `;
   });
 
-  // Всплывающая подпись над 17 окт (как в макете)
   if (hl) {
-    const tipX = Math.min(Math.max(hl.x - 38, 6), width - 86);
+    const tipX = Math.min(Math.max(hl.x - 42, 6), width - 92);
     const tipY = Math.max(hl.y - 30, 4);
     svgHtml += `
-      <rect class="chart-tooltip-box" x="${tipX}" y="${tipY}" width="78" height="19" rx="5"/>
-      <text class="chart-tooltip-text" x="${tipX + 39}" y="${tipY + 13}" text-anchor="middle">${formatMoney(hl.val)}</text>
+      <rect class="chart-tooltip-box" x="${tipX}" y="${tipY}" width="84" height="19" rx="5"/>
+      <text class="chart-tooltip-text" x="${tipX + 42}" y="${tipY + 13}" text-anchor="middle">${formatMoney(hl.val)}</text>
     `;
   }
 
   svgHtml += `</svg>`;
   els.lineChartWrap.innerHTML = svgHtml;
 
-  // Интерактивность клика по точке
   els.lineChartWrap.querySelectorAll('.chart-point').forEach(circle => {
     circle.addEventListener('click', () => {
       const idx = Number(circle.dataset.idx);
@@ -787,8 +752,7 @@ function renderGuestsTable() {
 
   els.guestsTableBody.querySelectorAll('.checkout-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const id = btn.dataset.guestId;
-      checkoutGuest(id);
+      checkoutGuest(btn.dataset.guestId);
     });
   });
 }
@@ -798,7 +762,6 @@ function checkoutGuest(id) {
   if (idx === -1) return;
 
   const guest = state.guests.splice(idx, 1)[0];
-  // Меняем статус номера на "Уборка"
   const room = state.rooms.find(r => r.number === guest.room);
   if (room) room.status = 'cleaning';
 
@@ -822,12 +785,10 @@ function renderRoomStatusFilterState() {
    ========================================================================== */
 
 function populateBookingFormSelects() {
-  // Номера
   els.inputRoomSelect.innerHTML = state.rooms
     .map(r => `<option value="${r.number}">№ ${r.number} (${r.category})</option>`)
     .join('');
 
-  // Дни недели
   const { startDay } = getWeekDates();
   const options = DAYS.map((d, idx) => {
     const dayNum = startDay + idx;
@@ -904,7 +865,6 @@ function validateBookingForm() {
   const guestsCount = Number(els.inputGuestsCount.value);
   const amount = Number(els.inputAmount.value);
 
-  // 1. Имя гостя
   if (guestName.length < 2) {
     els.inputGuestName.classList.add('invalid');
     document.getElementById('errGuestName').textContent = 'Введите имя гостя (минимум 2 символа)';
@@ -913,7 +873,6 @@ function validateBookingForm() {
     els.inputGuestName.classList.add('valid');
   }
 
-  // 2. Даты
   if (endDay <= startDay) {
     els.inputEndDay.classList.add('invalid');
     document.getElementById('errEndDay').textContent = 'Дата выезда должна быть позже даты заезда';
@@ -922,7 +881,6 @@ function validateBookingForm() {
     els.inputEndDay.classList.add('valid');
   }
 
-  // 3. Количество гостей
   if (!Number.isInteger(guestsCount) || guestsCount < 1 || guestsCount > 6) {
     els.inputGuestsCount.classList.add('invalid');
     document.getElementById('errGuestsCount').textContent = 'Допустимо от 1 до 6 гостей';
@@ -931,7 +889,6 @@ function validateBookingForm() {
     els.inputGuestsCount.classList.add('valid');
   }
 
-  // 4. Сумма
   if (isNaN(amount) || amount < 1000 || amount > 500000) {
     els.inputAmount.classList.add('invalid');
     document.getElementById('errAmount').textContent = 'Сумма должна быть от 1 000 до 500 000 ₽';
@@ -940,7 +897,6 @@ function validateBookingForm() {
     els.inputAmount.classList.add('valid');
   }
 
-  // 5. Проверка дубликата / пересечения дат по номеру
   const conflict = state.bookings.find(b => {
     if (b.id === editId) return false;
     if (b.roomNumber !== roomNumber) return false;
@@ -997,10 +953,8 @@ function handleBookingSubmit(e) {
     };
     state.bookings.unshift(newBooking);
 
-    // Обновляем статус номера
     if (roomObj) roomObj.status = 'occupied';
 
-    // Добавляем в список гостей, если статус подтвержден/заезд
     state.guests.unshift({
       id: 'g-' + Date.now(),
       name: newBooking.guestName,
@@ -1019,7 +973,7 @@ function handleBookingSubmit(e) {
 }
 
 /* ==========================================================================
-   ДОПОЛНИТЕЛЬНЫЕ МОДАЛЬНЫЕ ОКНА (ВСЕ БРОНИРОВАНИЯ, НОМЕРА, СМЕНА ОТЕЛЯ)
+   ДОПОЛНИТЕЛЬНЫЕ МОДАЛКИ
    ========================================================================== */
 
 function openInfoModal(title, htmlContent) {
@@ -1070,29 +1024,28 @@ function showAllBookingsModal() {
 }
 
 function showManageRoomsModal() {
-  const rows = state.rooms.map(r => {
-    const statusMap = {
-      free: 'Свободен',
-      occupied: 'Занят',
-      cleaning: 'Уборка',
-      repair: 'Ремонт'
-    };
-    return `
-      <tr>
-        <td><strong>№ ${r.number}</strong></td>
-        <td>${r.category}</td>
-        <td>${statusMap[r.status]}</td>
-        <td>
-          <select class="select-control room-status-changer" data-room="${r.number}">
-            <option value="free" ${r.status === 'free' ? 'selected' : ''}>Свободен</option>
-            <option value="occupied" ${r.status === 'occupied' ? 'selected' : ''}>Занят</option>
-            <option value="cleaning" ${r.status === 'cleaning' ? 'selected' : ''}>Уборка</option>
-            <option value="repair" ${r.status === 'repair' ? 'selected' : ''}>Ремонт</option>
-          </select>
-        </td>
-      </tr>
-    `;
-  }).join('');
+  const statusMap = {
+    free: 'Свободен',
+    occupied: 'Занят',
+    cleaning: 'Уборка',
+    repair: 'Ремонт'
+  };
+
+  const rows = state.rooms.map(r => `
+    <tr>
+      <td><strong>№ ${r.number}</strong></td>
+      <td>${r.category}</td>
+      <td>${statusMap[r.status]}</td>
+      <td>
+        <select class="select-control room-status-changer" data-room="${r.number}">
+          <option value="free" ${r.status === 'free' ? 'selected' : ''}>Свободен</option>
+          <option value="occupied" ${r.status === 'occupied' ? 'selected' : ''}>Занят</option>
+          <option value="cleaning" ${r.status === 'cleaning' ? 'selected' : ''}>Уборка</option>
+          <option value="repair" ${r.status === 'repair' ? 'selected' : ''}>Ремонт</option>
+        </select>
+      </td>
+    </tr>
+  `).join('');
 
   openInfoModal(
     'Управление статусами номеров (все 38 номеров)',
@@ -1112,10 +1065,9 @@ function showManageRoomsModal() {
   document.querySelectorAll('.room-status-changer').forEach(select => {
     select.addEventListener('change', (e) => {
       const roomNum = select.dataset.room;
-      const newStatus = e.target.value;
       const room = state.rooms.find(r => r.number === roomNum);
       if (room) {
-        room.status = newStatus;
+        room.status = e.target.value;
         renderAll();
         showToast(`Номер ${roomNum}: статус изменён`);
       }
@@ -1149,7 +1101,7 @@ function showSwitchHotelModal() {
 }
 
 /* ==========================================================================
-   НАВИГАЦИЯ И ФИЛЬТРЫ
+   НАВИГАЦИЯ
    ========================================================================== */
 
 function handleNavClick(navKey, button) {
@@ -1174,19 +1126,14 @@ function handleNavClick(navKey, button) {
   els.pageTitle.textContent = title;
   els.pageSubtitle.textContent = subtitle;
 
-  if (navKey === 'bookings') {
-    showAllBookingsModal();
-  } else if (navKey === 'rooms') {
-    showManageRoomsModal();
-  } else if (navKey === 'guests') {
-    document.getElementById('sectionGuests')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  } else if (navKey === 'finance' || navKey === 'analytics') {
-    document.getElementById('sectionRevenue')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
+  if (navKey === 'bookings') showAllBookingsModal();
+  if (navKey === 'rooms') showManageRoomsModal();
+  if (navKey === 'guests') document.getElementById('sectionGuests')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (navKey === 'finance' || navKey === 'analytics') document.getElementById('sectionRevenue')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 /* ==========================================================================
-   ПОЛНАЯ ПЕРЕРИСОВКА ИНТЕРФЕЙСА
+   ПОЛНАЯ ПЕРЕРИСОВКА
    ========================================================================== */
 
 function renderAll() {
@@ -1198,22 +1145,19 @@ function renderAll() {
   renderGuestsTable();
   renderRoomStatusFilterState();
 
-  // Сохраняем состояние в localStorage (дополнительная возможность по практикуму)
   try {
-    localStorage.setItem('hotelhub_state_v1', JSON.stringify({
+    localStorage.setItem('hotelhub_state_v2', JSON.stringify({
       hotelIndex: state.hotelIndex,
       rooms: state.rooms,
       bookings: state.bookings,
       guests: state.guests
     }));
-  } catch (_) {
-    // Игнорируем ошибки приватного режима
-  }
+  } catch (_) {}
 }
 
 function loadSavedStateIfExists() {
   try {
-    const raw = localStorage.getItem('hotelhub_state_v1');
+    const raw = localStorage.getItem('hotelhub_state_v2');
     if (!raw) return;
     const parsed = JSON.parse(raw);
     if (parsed.rooms && parsed.bookings && parsed.guests) {
@@ -1226,16 +1170,14 @@ function loadSavedStateIfExists() {
 }
 
 /* ==========================================================================
-   ИНИЦИАЛИЗАЦИЯ И ОБРАБОТЧИКИ СОБЫТИЙ
+   ИНИЦИАЛИЗАЦИЯ
    ========================================================================== */
 
 function initEventListeners() {
-  // Навигация
   els.navItems.forEach(btn => {
     btn.addEventListener('click', () => handleNavClick(btn.dataset.nav, btn));
   });
 
-  // Переключение недель
   els.btnPrevWeek.addEventListener('click', () => {
     state.weekOffset -= 1;
     renderGantt();
@@ -1248,20 +1190,16 @@ function initEventListeners() {
     renderRevenueChart(renderKpisAndCounters().totalRevenue);
   });
 
-  // Режим графика выручки
   els.revenueModeSelect.addEventListener('change', (e) => {
     state.revenueMode = e.target.value;
-    const metrics = renderKpisAndCounters();
-    renderRevenueChart(metrics.totalRevenue);
+    renderRevenueChart(renderKpisAndCounters().totalRevenue);
   });
 
-  // Поиск по гостям
   els.guestSearchInput.addEventListener('input', (e) => {
     state.guestSearch = e.target.value;
     renderGuestsTable();
   });
 
-  // Фильтр по статусам номеров
   els.roomStatusTiles.forEach(tile => {
     tile.addEventListener('click', () => {
       const filter = tile.dataset.statusFilter;
@@ -1274,13 +1212,11 @@ function initEventListeners() {
     });
   });
 
-  // Кнопки открытия модальных окон
   document.getElementById('btnAllBookings').addEventListener('click', showAllBookingsModal);
   document.getElementById('btnManageRooms').addEventListener('click', showManageRoomsModal);
   document.getElementById('btnSwitchHotel').addEventListener('click', showSwitchHotelModal);
   document.getElementById('mobileAddBookingBtn').addEventListener('click', () => openBookingModal());
 
-  // Форма бронирования
   els.bookingForm.addEventListener('submit', handleBookingSubmit);
   els.btnCloseBookingModal.addEventListener('click', closeBookingModal);
   els.btnCancelBooking.addEventListener('click', closeBookingModal);
@@ -1288,13 +1224,11 @@ function initEventListeners() {
     if (e.target === els.bookingModalBackdrop) closeBookingModal();
   });
 
-  // Инфо-модалка
   els.btnCloseInfoModal.addEventListener('click', closeInfoModal);
   els.infoModalBackdrop.addEventListener('click', (e) => {
     if (e.target === els.infoModalBackdrop) closeInfoModal();
   });
 
-  // Уведомления
   document.getElementById('btnNotifications').addEventListener('click', () => {
     showToast('3 новых события: бронь №1042, подтверждение оплаты №1043, отзыв 5★');
   });
@@ -1303,19 +1237,6 @@ function initEventListeners() {
     showToast('Профиль: Иван Петров (Управляющий)');
   });
 
-  // Правая панель описания элементов
-  const btnToggleHelp = document.getElementById('btnToggleHelp');
-  const btnCloseHelp = document.getElementById('btnCloseHelp');
-  btnToggleHelp.addEventListener('click', () => {
-    els.appShell.classList.toggle('help-collapsed');
-    els.appShell.classList.toggle('show-help-mobile');
-  });
-  btnCloseHelp.addEventListener('click', () => {
-    els.appShell.classList.add('help-collapsed');
-    els.appShell.classList.remove('show-help-mobile');
-  });
-
-  // KPI карточки — клик для быстрого перехода/подсказки
   document.querySelectorAll('.kpi-card').forEach(card => {
     card.addEventListener('click', () => {
       document.querySelectorAll('.kpi-card').forEach(c => c.classList.remove('active-filter'));

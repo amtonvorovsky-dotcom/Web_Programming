@@ -2,28 +2,18 @@
   --bg-app: #f3f5fc;
   --bg-card: #ffffff;
   --sidebar-bg: #171936;
-  --sidebar-bg-2: #232754;
   --sidebar-text: #a5abcf;
-  --sidebar-active: #5356ff;
   --text-main: #1e2235;
   --text-muted: #7b819b;
   --border-color: #e7eaf4;
 
   --purple: #635bff;
-  --purple-soft: #eeecff;
   --green: #10b981;
-  --green-soft: #dcfce7;
   --blue: #3b82f6;
-  --blue-soft: #dbeafe;
   --orange: #f59e0b;
-  --orange-soft: #fef3c7;
   --red: #ef4444;
-  --red-soft: #fee2e2;
-  --grey-soft: #e2e8f0;
 
   --radius-lg: 18px;
-  --radius-md: 12px;
-  --radius-sm: 8px;
   --shadow-card: 0 6px 24px rgba(25, 39, 77, 0.05);
   --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -59,20 +49,13 @@ button {
   display: none !important;
 }
 
-/* ОБЩАЯ КОМПОНОВКА */
+/* ОБЩАЯ КОМПОНОВКА: САЙДБАР + КОНТЕНТ */
 .app-shell {
   display: grid;
-  grid-template-columns: 235px minmax(0, 1fr) 290px;
+  grid-template-columns: 235px minmax(0, 1fr);
   min-height: 100vh;
   gap: 18px;
   padding: 14px;
-}
-
-.app-shell.help-collapsed {
-  grid-template-columns: 235px minmax(0, 1fr);
-}
-.app-shell.help-collapsed .info-sidebar {
-  display: none;
 }
 
 /* САЙДБАР */
@@ -180,7 +163,7 @@ button {
 }
 
 .hotel-card-img {
-  height: 76px;
+  height: 82px;
   overflow: hidden;
 }
 
@@ -247,12 +230,6 @@ button {
   box-shadow: var(--shadow-card);
 }
 
-.page-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
 .page-title-wrap h1 {
   font-size: 19px;
   font-weight: 700;
@@ -263,19 +240,6 @@ button {
   font-size: 12px;
   color: var(--text-muted);
   margin-top: 2px;
-}
-
-.section-num-badge {
-  display: inline-grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #ef4444;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  flex-shrink: 0;
 }
 
 .topbar-right {
@@ -290,7 +254,7 @@ button {
   gap: 8px;
   background: #f5f7fd;
   border: 1px solid var(--border-color);
-  padding: 7px 12px;
+  padding: 8px 12px;
   border-radius: 10px;
   font-size: 12.5px;
   font-weight: 500;
@@ -389,9 +353,6 @@ button {
   border-radius: 12px;
   font-size: 13px;
   font-weight: 500;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   animation: fadeIn 0.25s ease;
 }
 
@@ -427,7 +388,6 @@ button {
   box-shadow: var(--shadow-card);
   border: 2px solid transparent;
   transition: var(--transition);
-  position: relative;
   cursor: pointer;
 }
 
@@ -497,7 +457,7 @@ button {
   margin-top: 3px;
 }
 
-/* КАРТОЧКИ ОБЩИЕ */
+/* КАРТОЧКИ */
 .card {
   background: var(--bg-card);
   border-radius: var(--radius-lg);
@@ -590,7 +550,7 @@ button {
 
 .gantt-days-header {
   display: grid;
-  grid-template-columns: 54px repeat(7, minmax(58px, 1fr));
+  grid-template-columns: 54px repeat(7, minmax(64px, 1fr));
   border-bottom: 1px solid var(--border-color);
   background: #f3f6fd;
   font-size: 11px;
@@ -611,9 +571,9 @@ button {
 
 .gantt-row {
   display: grid;
-  grid-template-columns: 54px repeat(7, minmax(58px, 1fr));
+  grid-template-columns: 54px repeat(7, minmax(64px, 1fr));
   border-bottom: 1px solid #eef1f9;
-  min-height: 40px;
+  min-height: 44px;
   position: relative;
 }
 
@@ -639,7 +599,7 @@ button {
   transition: background 0.15s;
   display: flex;
   align-items: center;
-  padding: 3px;
+  padding: 4px;
 }
 
 .gantt-slot:hover {
@@ -668,7 +628,7 @@ button {
 
 .gantt-bar {
   width: 100%;
-  height: 28px;
+  height: 30px;
   border-radius: 7px;
   padding: 0 8px;
   display: flex;
@@ -682,6 +642,7 @@ button {
   text-overflow: ellipsis;
   transition: transform 0.15s, box-shadow 0.15s;
   position: relative;
+  z-index: 3;
 }
 
 .gantt-bar:hover {
@@ -852,7 +813,7 @@ button {
 
 .line-chart-wrap {
   width: 100%;
-  height: 170px;
+  height: 185px;
   margin-top: auto;
 }
 
@@ -892,8 +853,8 @@ button {
 
 .donut-wrap {
   position: relative;
-  width: 145px;
-  height: 145px;
+  width: 148px;
+  height: 148px;
   flex-shrink: 0;
 }
 
@@ -989,7 +950,7 @@ button {
 
 .phone-frame {
   width: 100%;
-  max-width: 190px;
+  max-width: 196px;
   margin: 0 auto;
   background: #111327;
   border-radius: 24px;
@@ -1289,128 +1250,6 @@ button {
   font-weight: 800;
 }
 
-/* ПРАВАЯ ИНФО-ПАНЕЛЬ (ОПИСАНИЕ ЭЛЕМЕНТОВ) */
-.info-sidebar {
-  background: #ffffff;
-  border-radius: 20px;
-  padding: 16px 15px;
-  box-shadow: var(--shadow-card);
-  height: calc(100vh - 28px);
-  position: sticky;
-  top: 14px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.info-sidebar-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.info-sidebar-header h2 {
-  font-size: 15px;
-  font-weight: 800;
-}
-
-.info-scroll {
-  overflow-y: auto;
-  padding-right: 4px;
-  margin-top: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.info-group h3 {
-  font-size: 12.5px;
-  font-weight: 700;
-  margin-bottom: 8px;
-  color: var(--purple);
-}
-
-.element-desc-list {
-  padding-left: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  font-size: 11.5px;
-}
-
-.element-desc-list li strong {
-  display: block;
-  color: var(--text-main);
-}
-
-.element-desc-list li span {
-  color: var(--text-muted);
-  font-size: 11px;
-}
-
-.states-demo-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.state-box {
-  background: #f8faff;
-  border: 1px solid var(--border-color);
-  border-radius: 10px;
-  padding: 8px;
-}
-
-.state-title {
-  display: block;
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--text-muted);
-  margin-bottom: 5px;
-}
-
-.demo-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 7px;
-  border-radius: 7px;
-  font-size: 11px;
-  background: #fff;
-}
-
-.demo-row.selected {
-  background: #dcfce7;
-  color: #065f46;
-}
-
-.demo-input {
-  width: 100%;
-  padding: 5px 8px;
-  border-radius: 6px;
-  font-size: 11px;
-  outline: none;
-}
-
-.demo-input.error {
-  border: 1.5px solid #ef4444;
-  background: #fef2f2;
-}
-
-.demo-input.valid {
-  border: 1.5px solid #10b981;
-  background: #f0fdf4;
-}
-
-.error-hint {
-  display: block;
-  color: #dc2626;
-  font-size: 10px;
-  margin-top: 3px;
-}
-
 /* МОДАЛЬНЫЕ ОКНА */
 .modal-backdrop {
   position: fixed;
@@ -1540,11 +1379,6 @@ button {
   background: #e2e8f0;
 }
 
-.btn-danger {
-  background: #ef4444;
-  color: #fff;
-}
-
 .modal-body {
   padding: 18px 20px;
   max-height: 65vh;
@@ -1590,25 +1424,7 @@ button {
 }
 
 /* АДАПТИВНОСТЬ */
-@media (max-width: 1360px) {
-  .app-shell {
-    grid-template-columns: 220px minmax(0, 1fr);
-  }
-  .info-sidebar {
-    display: none;
-  }
-  .app-shell.show-help-mobile .info-sidebar {
-    display: flex;
-    position: fixed;
-    right: 14px;
-    top: 14px;
-    width: 290px;
-    z-index: 900;
-    height: calc(100vh - 28px);
-  }
-}
-
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .kpi-grid {
     grid-template-columns: repeat(2, 1fr);
   }

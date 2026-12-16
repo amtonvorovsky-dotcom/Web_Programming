@@ -19,7 +19,6 @@
     <!-- ================= ВЕРХНЯЯ НАВИГАЦИЯ (Navbar) ================= -->
     <header class="navbar navbar-expand bg-white border-bottom sticky-top py-2">
         <div class="container-xxl">
-            <!-- Логотип + кнопка мобильного меню -->
             <div class="d-flex align-items-center gap-2">
                 <button class="btn btn-light d-lg-none border-0 p-2" type="button"
                         data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar"
@@ -34,7 +33,6 @@
                 </a>
             </div>
 
-            <!-- Поиск по центру/слева -->
             <form class="d-none d-md-flex ms-4 flex-grow-1 search-wrap" role="search" onsubmit="return false;">
                 <div class="input-group">
                     <span class="input-group-text bg-light border-0 text-muted pe-1">
@@ -47,7 +45,6 @@
                 </div>
             </form>
 
-            <!-- Правая часть: уведомления и профиль -->
             <div class="d-flex align-items-center gap-2 ms-auto">
                 <button class="btn btn-light position-relative rounded-circle icon-btn d-none d-sm-inline-flex"
                         data-bs-toggle="modal" data-bs-target="#notificationsModal"
@@ -58,7 +55,6 @@
                     </span>
                 </button>
 
-                <!-- Dropdown профиля -->
                 <div class="dropdown">
                     <button class="btn btn-link text-decoration-none text-dark d-flex align-items-center gap-2 p-1 dropdown-toggle"
                             type="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -162,29 +158,34 @@
                         <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Слайд 1"></button>
                         <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Слайд 2"></button>
                     </div>
+
                     <div class="carousel-inner">
                         <!-- Слайд 1 -->
                         <div class="carousel-item active">
-                            <div class="hero-banner p-4 p-md-5 text-white position-relative">
-                                <div class="row align-items-center">
-                                    <div class="col-12 col-md-7 position-relative z-2">
-                                        <h2 class="fw-bold mb-2 display-6 lh-sm">Больше возможностей<br>с картой FinBank</h2>
-                                        <p class="opacity-75 mb-4">Кешбэк до 10% на любимые категории</p>
+                            <div class="hero-banner position-relative text-white">
+                                <div class="row align-items-center w-100 g-3 g-md-2">
+                                    <div class="col-12 col-md-8 position-relative z-2 pe-md-2">
+                                        <h2 class="hero-title fw-bold mb-2">
+                                            <span class="d-block">Больше возможностей</span>
+                                            <span class="d-block">с картой FinBank</span>
+                                        </h2>
+                                        <p class="hero-subtitle opacity-75 mb-3 mb-md-4">
+                                            Кешбэк до 10% на любимые категории
+                                        </p>
                                         <button class="btn btn-light text-primary fw-semibold px-4 py-2 rounded-3"
                                                 data-bs-toggle="modal" data-bs-target="#cardModal">
                                             Оформить карту
                                         </button>
                                     </div>
-                                    <div class="col-12 col-md-5 d-none d-md-flex justify-content-end position-relative z-2">
-                                        <!-- Декоративная 3D-карта -->
+                                    <div class="col-12 col-md-4 d-none d-md-flex justify-content-end position-relative z-2">
                                         <div class="promo-card-wrap position-relative">
                                             <i class="bi bi-gift-fill promo-gift-icon"></i>
                                             <div class="bank-card-visual shadow-lg">
-                                                <div class="d-flex justify-content-between align-items-start mb-4">
+                                                <div class="d-flex justify-content-between align-items-start mb-3">
                                                     <span class="fw-bold fs-6">FinBank</span>
                                                     <i class="bi bi-broadcast"></i>
                                                 </div>
-                                                <div class="card-chip mb-3"></div>
+                                                <div class="card-chip mb-2"></div>
                                                 <div class="d-flex justify-content-between align-items-end">
                                                     <span class="small opacity-75">•••• 4569</span>
                                                     <span class="fw-bold fst-italic fs-5">VISA</span>
@@ -198,13 +199,18 @@
                                 </div>
                             </div>
                         </div>
+
                         <!-- Слайд 2 -->
                         <div class="carousel-item">
-                            <div class="hero-banner hero-banner-alt p-4 p-md-5 text-white">
-                                <div class="row align-items-center">
-                                    <div class="col-12 col-md-8">
-                                        <h2 class="fw-bold mb-2 display-6 lh-sm">Вклады до 18% годовых</h2>
-                                        <p class="opacity-75 mb-4">Управляйте накоплениями и получайте доход каждый месяц</p>
+                            <div class="hero-banner hero-banner-alt position-relative text-white">
+                                <div class="row align-items-center w-100 g-3 g-md-2">
+                                    <div class="col-12 col-md-8 position-relative z-2 pe-md-2">
+                                        <h2 class="hero-title fw-bold mb-2">
+                                            <span class="d-block">Вклады до 18% годовых</span>
+                                        </h2>
+                                        <p class="hero-subtitle opacity-75 mb-3 mb-md-4">
+                                            Управляйте накоплениями и получайте доход каждый месяц
+                                        </p>
                                         <button class="btn btn-light text-primary fw-semibold px-4 py-2 rounded-3"
                                                 data-bs-toggle="modal" data-bs-target="#cardModal">
                                             Открыть вклад
@@ -214,6 +220,7 @@
                             </div>
                         </div>
                     </div>
+
                     <button class="carousel-control-prev d-none d-md-flex" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
                         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                         <span class="visually-hidden">Назад</span>
@@ -277,49 +284,35 @@
                 <div class="card border-0 shadow-sm rounded-4 mb-4">
                     <div class="card-body p-3 p-md-4">
                         <h6 class="fw-bold mb-3">Быстрые действия</h6>
-                        <div class="row row-cols-4 row-cols-sm-7 g-2 text-center">
-                            <div class="col">
-                                <a href="#" class="quick-action" data-bs-toggle="modal" data-bs-target="#cardModal">
-                                    <span class="quick-icon bg-primary-subtle text-primary"><i class="bi bi-arrow-left-right"></i></span>
-                                    <span>Переводы</span>
-                                </a>
-                            </div>
-                            <div class="col">
-                                <a href="#" class="quick-action" data-bs-toggle="modal" data-bs-target="#cardModal">
-                                    <span class="quick-icon bg-purple-subtle text-purple"><i class="bi bi-qr-code-scan"></i></span>
-                                    <span>Оплатить</span>
-                                </a>
-                            </div>
-                            <div class="col">
-                                <a href="#" class="quick-action">
-                                    <span class="quick-icon bg-success-subtle text-success"><i class="bi bi-phone"></i></span>
-                                    <span>Связь</span>
-                                </a>
-                            </div>
-                            <div class="col">
-                                <a href="#" class="quick-action">
-                                    <span class="quick-icon bg-warning-subtle text-warning"><i class="bi bi-lightning-charge"></i></span>
-                                    <span>ЖКХ</span>
-                                </a>
-                            </div>
-                            <div class="col">
-                                <a href="#" class="quick-action">
-                                    <span class="quick-icon bg-danger-subtle text-danger"><i class="bi bi-bank"></i></span>
-                                    <span>Госуслуги</span>
-                                </a>
-                            </div>
-                            <div class="col">
-                                <a href="#" class="quick-action">
-                                    <span class="quick-icon bg-info-subtle text-info"><i class="bi bi-bus-front"></i></span>
-                                    <span>Транспорт</span>
-                                </a>
-                            </div>
-                            <div class="col">
-                                <a href="#" class="quick-action">
-                                    <span class="quick-icon bg-secondary-subtle text-secondary"><i class="bi bi-three-dots"></i></span>
-                                    <span>Ещё</span>
-                                </a>
-                            </div>
+                        <div class="quick-actions-grid text-center">
+                            <a href="#" class="quick-action" data-bs-toggle="modal" data-bs-target="#cardModal">
+                                <span class="quick-icon bg-primary-subtle text-primary"><i class="bi bi-arrow-left-right"></i></span>
+                                <span>Переводы</span>
+                            </a>
+                            <a href="#" class="quick-action" data-bs-toggle="modal" data-bs-target="#cardModal">
+                                <span class="quick-icon bg-purple-subtle text-purple"><i class="bi bi-qr-code-scan"></i></span>
+                                <span>Оплатить</span>
+                            </a>
+                            <a href="#" class="quick-action">
+                                <span class="quick-icon bg-success-subtle text-success"><i class="bi bi-phone"></i></span>
+                                <span>Связь</span>
+                            </a>
+                            <a href="#" class="quick-action">
+                                <span class="quick-icon bg-warning-subtle text-warning"><i class="bi bi-lightning-charge"></i></span>
+                                <span>ЖКХ</span>
+                            </a>
+                            <a href="#" class="quick-action">
+                                <span class="quick-icon bg-danger-subtle text-danger"><i class="bi bi-bank"></i></span>
+                                <span>Госуслуги</span>
+                            </a>
+                            <a href="#" class="quick-action">
+                                <span class="quick-icon bg-info-subtle text-info"><i class="bi bi-bus-front"></i></span>
+                                <span>Транспорт</span>
+                            </a>
+                            <a href="#" class="quick-action">
+                                <span class="quick-icon bg-secondary-subtle text-secondary"><i class="bi bi-three-dots"></i></span>
+                                <span>Ещё</span>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -336,7 +329,6 @@
                                 </div>
 
                                 <div class="list-group list-group-flush">
-                                    <!-- Операция 1 -->
                                     <div class="list-group-item px-0 py-2 border-light d-flex justify-content-between align-items-center">
                                         <div class="d-flex align-items-center gap-2 gap-sm-3">
                                             <span class="op-icon bg-primary-subtle text-primary"><i class="bi bi-arrow-up-right"></i></span>
@@ -351,7 +343,6 @@
                                         </div>
                                     </div>
 
-                                    <!-- Операция 2 -->
                                     <div class="list-group-item px-0 py-2 border-light d-flex justify-content-between align-items-center">
                                         <div class="d-flex align-items-center gap-2 gap-sm-3">
                                             <span class="op-icon bg-warning-subtle text-warning"><i class="bi bi-bag"></i></span>
@@ -366,7 +357,6 @@
                                         </div>
                                     </div>
 
-                                    <!-- Операция 3 -->
                                     <div class="list-group-item px-0 py-2 border-light d-flex justify-content-between align-items-center">
                                         <div class="d-flex align-items-center gap-2 gap-sm-3">
                                             <span class="op-icon bg-danger-subtle text-danger"><i class="bi bi-phone"></i></span>
@@ -381,7 +371,6 @@
                                         </div>
                                     </div>
 
-                                    <!-- Операция 4 -->
                                     <div class="list-group-item px-0 py-2 border-light d-flex justify-content-between align-items-center">
                                         <div class="d-flex align-items-center gap-2 gap-sm-3">
                                             <span class="op-icon bg-success-subtle text-success"><i class="bi bi-arrow-down-left"></i></span>
@@ -396,7 +385,6 @@
                                         </div>
                                     </div>
 
-                                    <!-- Операция 5 -->
                                     <div class="list-group-item px-0 py-2 border-0 d-flex justify-content-between align-items-center">
                                         <div class="d-flex align-items-center gap-2 gap-sm-3">
                                             <span class="op-icon bg-info-subtle text-info"><i class="bi bi-capsule"></i></span>
@@ -421,8 +409,7 @@
                             <div class="card-body p-3 p-md-4">
                                 <h6 class="fw-bold mb-3">Расходы за месяц</h6>
 
-                                <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
-                                    <!-- Donut chart на CSS/SVG -->
+                                <div class="d-flex align-items-center gap-2 gap-sm-3 mb-3 expense-chart-row">
                                     <div class="donut-chart position-relative flex-shrink-0">
                                         <svg viewBox="0 0 42 42" class="w-100 h-100">
                                             <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#e2e8f0" stroke-width="5"></circle>
@@ -433,32 +420,31 @@
                                             <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#06b6d4" stroke-width="5" stroke-dasharray="20 80" stroke-dashoffset="45"></circle>
                                         </svg>
                                         <div class="donut-center text-center">
-                                            <div class="fw-bold small">32 450 ₽</div>
+                                            <div class="fw-bold tiny">32 450 ₽</div>
                                             <div class="text-muted tiny">Расходы</div>
                                         </div>
                                     </div>
 
-                                    <!-- Легенда -->
-                                    <div class="flex-grow-1 small">
+                                    <div class="flex-grow-1 expense-legend small">
                                         <div class="d-flex justify-content-between mb-1">
-                                            <span><i class="bi bi-circle-fill text-primary me-1 tiny"></i>Продукты</span>
-                                            <span class="fw-semibold">35%</span>
+                                            <span class="text-truncate"><i class="bi bi-circle-fill text-primary me-1 tiny"></i>Продукты</span>
+                                            <span class="fw-semibold ms-1">35%</span>
                                         </div>
                                         <div class="d-flex justify-content-between mb-1">
-                                            <span><i class="bi bi-circle-fill text-warning me-1 tiny"></i>Транспорт</span>
-                                            <span class="fw-semibold">20%</span>
+                                            <span class="text-truncate"><i class="bi bi-circle-fill text-warning me-1 tiny"></i>Транспорт</span>
+                                            <span class="fw-semibold ms-1">20%</span>
                                         </div>
                                         <div class="d-flex justify-content-between mb-1">
-                                            <span><i class="bi bi-circle-fill text-success me-1 tiny"></i>Кафе и рестораны</span>
-                                            <span class="fw-semibold">15%</span>
+                                            <span class="text-truncate"><i class="bi bi-circle-fill text-success me-1 tiny"></i>Кафе</span>
+                                            <span class="fw-semibold ms-1">15%</span>
                                         </div>
                                         <div class="d-flex justify-content-between mb-1">
-                                            <span><i class="bi bi-circle-fill text-danger me-1 tiny"></i>Развлечения</span>
-                                            <span class="fw-semibold">10%</span>
+                                            <span class="text-truncate"><i class="bi bi-circle-fill text-danger me-1 tiny"></i>Развлечения</span>
+                                            <span class="fw-semibold ms-1">10%</span>
                                         </div>
                                         <div class="d-flex justify-content-between">
-                                            <span><i class="bi bi-circle-fill text-info me-1 tiny"></i>Другое</span>
-                                            <span class="fw-semibold">20%</span>
+                                            <span class="text-truncate"><i class="bi bi-circle-fill text-info me-1 tiny"></i>Другое</span>
+                                            <span class="fw-semibold ms-1">20%</span>
                                         </div>
                                     </div>
                                 </div>
@@ -533,7 +519,6 @@
                                     <span class="badge bg-primary-subtle text-primary">Visa</span>
                                 </div>
 
-                                <!-- Визуал карты -->
                                 <div class="bank-card-visual bank-card-dark shadow-sm mb-3">
                                     <div class="d-flex justify-content-between align-items-start mb-3">
                                         <span class="fw-bold">FinBank</span>
@@ -640,7 +625,6 @@
     <footer class="bg-footer text-light pt-5 pb-4 mt-4">
         <div class="container-xxl">
             <div class="row g-4">
-                <!-- Бренд -->
                 <div class="col-12 col-lg-3">
                     <a class="d-inline-flex align-items-center gap-2 text-white text-decoration-none fw-bold fs-5 mb-2" href="#">
                         <span class="brand-logo d-inline-flex align-items-center justify-content-center rounded-3 bg-primary text-white">
@@ -658,7 +642,6 @@
                     </div>
                 </div>
 
-                <!-- Продукты -->
                 <div class="col-6 col-md-3 col-lg-2">
                     <h6 class="fw-bold mb-3 text-white">Продукты</h6>
                     <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
@@ -670,7 +653,6 @@
                     </ul>
                 </div>
 
-                <!-- Компания -->
                 <div class="col-6 col-md-3 col-lg-2">
                     <h6 class="fw-bold mb-3 text-white">Компания</h6>
                     <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
@@ -681,7 +663,6 @@
                     </ul>
                 </div>
 
-                <!-- Поддержка -->
                 <div class="col-6 col-md-3 col-lg-2">
                     <h6 class="fw-bold mb-3 text-white">Поддержка</h6>
                     <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
@@ -692,7 +673,6 @@
                     </ul>
                 </div>
 
-                <!-- Мобильное приложение -->
                 <div class="col-12 col-md-6 col-lg-3">
                     <h6 class="fw-bold mb-3 text-white">Мобильное приложение</h6>
                     <div class="d-flex flex-wrap gap-2">

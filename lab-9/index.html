@@ -12,7 +12,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- ЛЕВАЯ НАВИГАЦИОННАЯ ПАНЕЛЬ (САЙДБАР) -->
+    <!-- ЛЕВАЯ НАВИГАЦИОННАЯ ПАНЕЛЬ -->
     <aside class="sidebar" id="sidebar">
       <div class="brand">
         <div class="brand-logo">
@@ -87,11 +87,10 @@
 
     <!-- ОСНОВНАЯ РАБОЧАЯ ОБЛАСТЬ -->
     <div class="main-wrapper">
-      <!-- ВЕРХНИЙ ХЕДЕР (1, 3) -->
+      <!-- ВЕРХНИЙ ХЕДЕР -->
       <header class="topbar">
         <div class="topbar-left">
           <div class="page-title-wrap">
-            <span class="section-num-badge" title="Элемент 1: Заголовок страницы">1</span>
             <div>
               <h1 id="pageTitle">Панель управления</h1>
               <p id="pageSubtitle">Добро пожаловать, Иван! Вот обзор ключевых показателей вашего отеля.</p>
@@ -102,10 +101,7 @@
         <div class="topbar-right">
           <div class="date-picker-pill" id="dateRangePill" title="Период отображения">
             <i class="fa-regular fa-calendar"></i>
-            <span id="dateRangeText">13 – 19 октября 2026</span>
-            <button class="icon-btn-sm" id="btnToggleHelp" title="Показать/скрыть описание элементов">
-              <i class="fa-solid fa-circle-info"></i>
-            </button>
+            <span id="dateRangeText">13 – 19 октября 2026 г.</span>
           </div>
 
           <button class="notification-btn" id="btnNotifications" title="Уведомления">
@@ -124,7 +120,7 @@
         </div>
       </header>
 
-      <!-- УВЕДОМЛЕНИЕ / СООБЩЕНИЕ ВАЛИДАЦИИ -->
+      <!-- ГЛОБАЛЬНОЕ СООБЩЕНИЕ ВАЛИДАЦИИ -->
       <div id="globalAlert" class="global-alert hidden" role="alert"></div>
 
       <!-- ОСНОВНОЙ КОНТЕНТ -->
@@ -134,7 +130,6 @@
           <div class="kpi-card kpi-purple" data-kpi="occupancy" tabindex="0">
             <div class="kpi-top">
               <div class="kpi-icon"><i class="fa-solid fa-bed"></i></div>
-              <span class="section-num-badge">4</span>
             </div>
             <div class="kpi-label">Загрузка отеля</div>
             <div class="kpi-value" id="kpiOccupancy">74%</div>
@@ -187,12 +182,11 @@
           <div class="card occupancy-card" id="sectionOccupancy">
             <div class="card-header">
               <div class="card-title-group">
-                <span class="section-num-badge">6</span>
                 <h2>Занятость номеров</h2>
               </div>
               <div class="month-switcher">
                 <button class="icon-btn-sm" id="btnPrevWeek" title="Предыдущая неделя"><i class="fa-solid fa-chevron-left"></i></button>
-                <span id="calendarMonthLabel">Октябрь 2026</span>
+                <span id="calendarMonthLabel">Октябрь 2026 г.</span>
                 <button class="icon-btn-sm" id="btnNextWeek" title="Следующая неделя"><i class="fa-solid fa-chevron-right"></i></button>
               </div>
             </div>
@@ -204,12 +198,8 @@
             </div>
 
             <div class="gantt-wrapper">
-              <div class="gantt-days-header" id="ganttDaysHeader">
-                <!-- Генерируется JS -->
-              </div>
-              <div class="gantt-rows" id="ganttRows">
-                <!-- Генерируется JS -->
-              </div>
+              <div class="gantt-days-header" id="ganttDaysHeader"></div>
+              <div class="gantt-rows" id="ganttRows"></div>
             </div>
 
             <div class="gantt-hint">
@@ -222,25 +212,21 @@
           <div class="card bookings-card" id="sectionBookings">
             <div class="card-header">
               <div class="card-title-group">
-                <span class="section-num-badge">7</span>
                 <h2>Последние бронирования</h2>
               </div>
               <button class="link-btn" id="btnAllBookings">Все бронирования <i class="fa-solid fa-arrow-right"></i></button>
             </div>
 
-            <div class="recent-bookings-list" id="recentBookingsList">
-              <!-- Генерируется JS -->
-            </div>
+            <div class="recent-bookings-list" id="recentBookingsList"></div>
           </div>
         </section>
 
         <!-- БЛОК ГРАФИКОВ: ВЫРУЧКА, ИСТОЧНИКИ, МОБИЛЬНАЯ ВЕРСИЯ -->
         <section class="charts-grid">
-          <!-- 5/8. ВЫРУЧКА -->
+          <!-- 8. ВЫРУЧКА -->
           <div class="card revenue-card" id="sectionRevenue">
             <div class="card-header">
               <div class="card-title-group">
-                <span class="section-num-badge">8</span>
                 <h2>Выручка</h2>
               </div>
               <select id="revenueModeSelect" class="select-control" aria-label="Режим графика выручки">
@@ -254,9 +240,7 @@
                 <div class="revenue-total" id="chartRevenueTotal">1 245 680 ₽</div>
                 <div class="revenue-sub">за выбранную неделю</div>
               </div>
-              <div class="line-chart-wrap" id="lineChartWrap">
-                <!-- SVG график генерируется JS -->
-              </div>
+              <div class="line-chart-wrap" id="lineChartWrap"></div>
             </div>
           </div>
 
@@ -264,7 +248,6 @@
           <div class="card sources-card" id="sectionSources">
             <div class="card-header">
               <div class="card-title-group">
-                <span class="section-num-badge">5/9</span>
                 <h2>Источники бронирований</h2>
               </div>
             </div>
@@ -277,17 +260,14 @@
                   <div class="donut-center-sub">Всего за неделю</div>
                 </div>
               </div>
-              <div class="sources-legend" id="sourcesLegend">
-                <!-- Генерируется JS -->
-              </div>
+              <div class="sources-legend" id="sourcesLegend"></div>
             </div>
           </div>
 
-          <!-- 6/12. АДАПТИВНАЯ ВЕРСИЯ (МОБИЛЬНЫЙ ПРЕВЬЮ-ВИДЖЕТ) -->
+          <!-- 12. АДАПТИВНАЯ ВЕРСИЯ (МОБИЛЬНЫЙ ПРЕВЬЮ-ВИДЖЕТ) -->
           <div class="card mobile-preview-card" id="sectionMobilePreview">
             <div class="card-header">
               <div class="card-title-group">
-                <span class="section-num-badge">12</span>
                 <h2>Адаптивная версия</h2>
               </div>
               <span class="pill-tag">Mobile Preview</span>
@@ -319,9 +299,7 @@
                   <span>Бронирования</span>
                   <span class="phone-link" id="mobileAddBookingBtn">+ Добавить</span>
                 </div>
-                <div class="phone-bookings" id="mobileBookingsPreview">
-                  <!-- Генерируется JS -->
-                </div>
+                <div class="phone-bookings" id="mobileBookingsPreview"></div>
                 <div class="phone-bottom-nav">
                   <span class="active"><i class="fa-solid fa-house"></i> Главная</span>
                   <span><i class="fa-regular fa-calendar"></i> Брони</span>
@@ -339,7 +317,6 @@
           <div class="card guests-card" id="sectionGuests">
             <div class="card-header">
               <div class="card-title-group">
-                <span class="section-num-badge">10</span>
                 <h2>Список гостей (сейчас в отеле)</h2>
               </div>
               <div class="card-actions">
@@ -361,9 +338,7 @@
                     <th>Действие</th>
                   </tr>
                 </thead>
-                <tbody id="guestsTableBody">
-                  <!-- Генерируется JS -->
-                </tbody>
+                <tbody id="guestsTableBody"></tbody>
               </table>
             </div>
           </div>
@@ -372,14 +347,13 @@
           <div class="card room-status-card" id="sectionRoomStatuses">
             <div class="card-header">
               <div class="card-title-group">
-                <span class="section-num-badge">11</span>
                 <h2>Статусы номеров</h2>
               </div>
               <button class="link-btn" id="btnManageRooms">Все номера <i class="fa-solid fa-arrow-right"></i></button>
             </div>
 
             <div class="room-status-grid" id="roomStatusGrid">
-              <button class="status-tile tile-free active" data-status-filter="free">
+              <button class="status-tile tile-free" data-status-filter="free">
                 <div class="tile-icon"><i class="fa-solid fa-bed"></i></div>
                 <div class="tile-info">
                   <span class="tile-label">Свободен</span>
@@ -415,69 +389,6 @@
         </section>
       </main>
     </div>
-
-    <!-- ПРАВАЯ СПРАВОЧНАЯ ПАНЕЛЬ (ОПИСАНИЕ ЭЛЕМЕНТОВ И СОСТОЯНИЙ ИЗ МАКЕТА) -->
-    <aside class="info-sidebar" id="infoSidebar">
-      <div class="info-sidebar-header">
-        <h2>Описание элементов</h2>
-        <button class="icon-btn-sm" id="btnCloseHelp" title="Скрыть панель"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-
-      <div class="info-scroll">
-        <div class="info-group">
-          <h3>Элементы интерфейса</h3>
-          <ol class="element-desc-list">
-            <li><strong>Заголовок страницы</strong><span>Приветствие и краткое описание раздела.</span></li>
-            <li><strong>Навигационное меню</strong><span>Переход между разделами: Панель, Бронирования, Номера, Гости, Тарифы, Услуги, Финансы, Аналитика, Отзывы, Настройки.</span></li>
-            <li><strong>Уведомления и профиль</strong><span>Показ уведомлений и данных администратора.</span></li>
-            <li><strong>Ключевые показатели</strong><span>Загрузка, выручка, заезды, средний рейтинг — обновляются динамически.</span></li>
-            <li><strong>Блок выручки</strong><span>График выручки с выбором режима отображения.</span></li>
-            <li><strong>Занятость номеров</strong><span>Календарная сетка бронирований по датам и номерам.</span></li>
-            <li><strong>Последние бронирования</strong><span>Список последних заявок со статусами и быстрыми действиями.</span></li>
-            <li><strong>График выручки</strong><span>Линейный график по дням недели.</span></li>
-            <li><strong>Источники бронирований</strong><span>Круговая диаграмма распределения каналов.</span></li>
-            <li><strong>Список гостей</strong><span>Таблица текущих постояльцев с поиском и выселением.</span></li>
-            <li><strong>Статусы номеров</strong><span>Сводка по фонду с фильтрацией по клику.</span></li>
-            <li><strong>Адаптивная версия</strong><span>Мобильное превью интерфейса.</span></li>
-            <li><strong>Дополнительные действия</strong><span>Добавление, изменение статусов и удаление записей.</span></li>
-          </ol>
-        </div>
-
-        <div class="info-group">
-          <h3>Состояния элементов</h3>
-          <div class="states-demo-grid">
-            <div class="state-box">
-              <span class="state-title">Обычный</span>
-              <div class="demo-row normal">
-                <input type="checkbox" disabled />
-                <span>🍎 Яблоки / Номер 101</span>
-                <span class="badge badge-blue">Стандарт</span>
-              </div>
-            </div>
-
-            <div class="state-box">
-              <span class="state-title">Выбранный / Подтвержден</span>
-              <div class="demo-row selected">
-                <input type="checkbox" checked disabled />
-                <span>🍎 Номер 101</span>
-                <span class="badge badge-green">Подтверждено</span>
-              </div>
-            </div>
-
-            <div class="state-box">
-              <span class="state-title">Пустой ввод (ошибка)</span>
-              <input type="text" class="demo-input error" placeholder="Введите имя гостя..." readonly />
-              <span class="error-hint">Введите название / имя гостя</span>
-            </div>
-
-            <div class="state-box">
-              <span class="state-title">Заполненное поле</span>
-              <input type="text" class="demo-input valid" value="Апельсины / Иванов А." readonly />
-            </div>
-          </div>
-        </div>
-      </div>
-    </aside>
   </div>
 
   <!-- МОДАЛЬНОЕ ОКНО: ДОБАВЛЕНИЕ / РЕДАКТИРОВАНИЕ БРОНИРОВАНИЯ -->
@@ -564,7 +475,7 @@
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО: ВСЕ БРОНИРОВАНИЯ / УПРАВЛЕНИЕ НОМЕРАМИ / СМЕНА ОТЕЛЯ -->
+  <!-- ИНФО-МОДАЛКА: ВСЕ БРОНИ / НОМЕРА / СМЕНА ОТЕЛЯ -->
   <div class="modal-backdrop hidden" id="infoModalBackdrop">
     <div class="modal modal-lg" role="dialog" aria-modal="true">
       <div class="modal-header">
@@ -575,7 +486,6 @@
     </div>
   </div>
 
-  <!-- КОНТЕЙНЕР ТОСТ-УВЕДОМЛЕНИЙ -->
   <div class="toast-container" id="toastContainer"></div>
 
   <script src="js/script.js"></script>

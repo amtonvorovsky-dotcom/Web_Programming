@@ -6,11 +6,16 @@
     --fb-purple: #7c3aed;
 }
 
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
 body.bg-app {
     background-color: var(--fb-bg);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     color: #1e293b;
-    overflow-x: hidden;
 }
 
 .fw-extrabold {
@@ -71,27 +76,116 @@ body.bg-app {
     box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
 }
 
-/* Главный баннер */
+/* ================= ГЛАВНЫЙ БАННЕР / CAROUSEL ================= */
+
 .hero-banner {
     background: linear-gradient(135deg, #4f46e5 0%, #6366f1 45%, #3b82f6 100%);
     min-height: 220px;
+    padding: 1.35rem 1.25rem 2.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .hero-banner-alt {
     background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 60%, #0ea5e9 100%);
 }
 
-/* Визуал банковской карты */
+.hero-title {
+    font-size: clamp(1.3rem, 3.4vw, 1.6rem);
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+}
+
+.hero-subtitle {
+    font-size: 0.9rem;
+}
+
+/* Одинаковая минимальная высота слайдов, без обрезания контента */
+#heroCarousel .carousel-item {
+    min-height: 220px;
+}
+
+#heroCarousel .hero-banner {
+    min-height: inherit;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    #heroCarousel .carousel-item {
+        min-height: 246px;
+    }
+
+    #heroCarousel .hero-banner {
+        padding: 1.75rem 4.5rem;
+    }
+
+    .hero-title {
+        font-size: clamp(1.45rem, 1.9vw, 1.95rem);
+        line-height: 1.2;
+    }
+
+    .hero-subtitle {
+        font-size: 0.95rem;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    #heroCarousel .hero-banner {
+        padding: 1.85rem 4.5rem;
+    }
+}
+
+/* Компактные круглые стрелки, не наезжающие на текст */
+#heroCarousel .carousel-control-prev,
+#heroCarousel .carousel-control-next {
+    width: 34px;
+    height: 34px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(15, 23, 42, 0.38);
+    border-radius: 50%;
+    opacity: 1;
+    z-index: 5;
+    transition: background-color 0.2s ease;
+}
+
+#heroCarousel .carousel-control-prev {
+    left: 12px;
+}
+
+#heroCarousel .carousel-control-next {
+    right: 12px;
+}
+
+#heroCarousel .carousel-control-prev:hover,
+#heroCarousel .carousel-control-next:hover {
+    background-color: rgba(15, 23, 42, 0.65);
+}
+
+#heroCarousel .carousel-control-prev-icon,
+#heroCarousel .carousel-control-next-icon {
+    width: 0.85rem;
+    height: 0.85rem;
+}
+
+#heroCarousel .carousel-indicators {
+    margin-bottom: 0.55rem;
+    z-index: 4;
+}
+
+/* Визуал банковской карты на баннере */
 .promo-card-wrap {
-    width: 210px;
-    height: 135px;
+    width: 185px;
+    height: 118px;
+    flex-shrink: 0;
 }
 
 .bank-card-visual {
     width: 100%;
     height: 100%;
     border-radius: 16px;
-    padding: 14px 16px;
+    padding: 12px 14px;
     color: #fff;
     background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%);
     display: flex;
@@ -115,11 +209,12 @@ body.bg-app {
 .bank-card-dark {
     width: 100%;
     height: 138px;
+    padding: 14px 16px;
 }
 
 .card-chip {
-    width: 32px;
-    height: 22px;
+    width: 30px;
+    height: 20px;
     border-radius: 6px;
     background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%);
     opacity: 0.9;
@@ -127,9 +222,9 @@ body.bg-app {
 
 .promo-gift-icon {
     position: absolute;
-    top: -14px;
-    right: -12px;
-    font-size: 1.6rem;
+    top: -12px;
+    right: -10px;
+    font-size: 1.45rem;
     color: #fbbf24;
     transform: rotate(15deg);
     z-index: 2;
@@ -137,19 +232,20 @@ body.bg-app {
 
 .promo-coin {
     position: absolute;
-    bottom: -10px;
-    left: -14px;
-    width: 38px;
-    height: 38px;
+    bottom: -9px;
+    left: -12px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     background: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.1rem;
+    font-size: 1rem;
 }
 
-/* Иконки показателей и операций */
+/* ================= ИКОНКИ И КАРТОЧКИ ================= */
+
 .stat-icon {
     width: 40px;
     height: 40px;
@@ -174,7 +270,19 @@ body.bg-app {
 .bg-purple-subtle { background-color: #ede9fe !important; }
 .text-purple { color: #7c3aed !important; }
 
-/* Быстрые действия */
+/* Быстрые действия: 4 в ряд на мобильном, 7 в ряд на md+ */
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem 0.5rem;
+}
+
+@media (min-width: 768px) {
+    .quick-actions-grid {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+}
+
 .quick-action {
     display: flex;
     flex-direction: column;
@@ -185,6 +293,7 @@ body.bg-app {
     font-size: 0.78rem;
     font-weight: 500;
     transition: transform 0.15s ease;
+    min-width: 0;
 }
 
 .quick-action:hover {
@@ -202,13 +311,19 @@ body.bg-app {
     font-size: 1.2rem;
 }
 
-/* Donut chart */
+/* ================= ДИАГРАММА РАСХОДОВ ================= */
+
 .donut-chart {
-    width: 112px;
-    height: 112px;
+    width: 108px;
+    height: 108px;
+    flex: 0 0 108px;
+    max-width: 108px;
 }
 
 .donut-chart svg {
+    width: 100%;
+    height: 100%;
+    display: block;
     transform: rotate(-90deg);
 }
 
@@ -219,6 +334,27 @@ body.bg-app {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    line-height: 1.15;
+    pointer-events: none;
+}
+
+.expense-legend {
+    min-width: 0;
+}
+
+.expense-legend .text-truncate {
+    max-width: 130px;
+}
+
+@media (max-width: 400px) {
+    .donut-chart {
+        width: 92px;
+        height: 92px;
+        flex: 0 0 92px;
+    }
+    .expense-legend .text-truncate {
+        max-width: 105px;
+    }
 }
 
 .progress-sm {
@@ -276,15 +412,4 @@ body.bg-app {
 .social-link:hover {
     background-color: var(--fb-primary);
     color: #fff;
-}
-
-/* Адаптивность */
-@media (max-width: 575.98px) {
-    .hero-banner {
-        min-height: 190px;
-    }
-    .donut-chart {
-        width: 96px;
-        height: 96px;
-    }
 }
